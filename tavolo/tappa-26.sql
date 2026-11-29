@@ -13,7 +13,10 @@ begin
   if not tavolo_e_membro() then raise exception 'Non fai parte del tavolo'; end if;
   select * into t from tavolo_tiri where id = p_tiro;
   if t.id is null then raise exception 'Tiro non trovato'; end if;
-  if t.creato < now() - interval '3 minutes' then raise exception 'Questo tiro è di qualche minuto fa: non si può più ritirare'; end if;
+  -- vale finché nessuno tira di nuovo (i tiri nascosti degli altri non contano)
+  if exists (select 1 from tavolo_tiri u where u.id > t.id and (not u.privato or u.autore = t.autore)) then
+    raise exception 'Dopo questo tiro qualcuno ha già tirato: non si può più ritirare';
+  end if;
   m := regexp_match(coalesce(t.motivo, ''), ' · TS ([A-Z]{3}) CD (\d+)');
   if m is null then raise exception 'Questo non è un tiro salvezza chiesto dal tavolo'; end if;
   -- la richiesta a cui risponde quel tiro: stessa caratteristica, stessa CD, stesso risultato, fallita e non ancora ritirata

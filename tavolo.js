@@ -4300,10 +4300,10 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     return t || true;
   }
   /* ---------- ✨ punti ispirazione nei tiri ----------
-     dopo un d20 il giocatore (o il DM) può spendere un punto e ritirarlo: il bottone compare solo a loro, per un minuto
-     e solo sull'ultimo d20 di quel personaggio. Attacchi e tiri salvezza chiesti dal tavolo solo se falliti; gli altri
+     dopo un d20 il giocatore (o il DM) può spendere un punto e ritirarlo: il bottone compare solo a loro e resta finché
+     nessuno fa un altro tiro. Attacchi e tiri salvezza chiesti dal tavolo solo se falliti; gli altri
      tiri sempre (il sito non sa se riescono). In chat a tutti resta il messaggio col vecchio risultato barrato. */
-  const RITIRO = '✨ ritirato con ispirazione', RIT_MS = 60000, TAG_RIT = /\s*⟦rit:(\d+)(?::(\d+))?⟧/;
+  const RITIRO = '✨ ritirato con ispirazione', TAG_RIT = /\s*⟦rit:(\d+)(?::(\d+))?⟧/;
   // la scheda del personaggio che ha tirato: quella scritta nel motivo, se no quella di chi ha tirato
   function schedaTiro(t) {
     if (!T.schede) return null;
@@ -4322,21 +4322,20 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
   }
   const d20 = f => /^(1d20|2d20k[hl]1)(?!\d)/i.test(String(f || '').replace(/\s+/g, ''));
   function ritirabile(t, R = ritiri()) {
-    const arr = T.arrivo?.get(t.id); if (!arr || Date.now() - arr > RIT_MS || !d20(t.formula)) return null;
+    // vale finché nessuno tira di nuovo (i tiri nascosti degli altri non contano): se il DM cancella un tiro fatto per sbaglio, torna
+    if (!d20(t.formula) || T.tiri.some(u => u.id > t.id && (!u.privato || u.autore === t.autore))) return null;
     const mo = String(t.motivo || ''); if (mo.includes(RITIRO) || /iniziativa|conferma del critico/i.test(mo) || R.vecchi.has(t.id) || R.nuovi.has(t.id)) return null;
     const tt = tipoTiro(mo); if (tt && ['dan', 'ext'].includes(tt.k)) return null;
     let k = 'libero';
     if (tt?.k === 'att' && /^🎯/u.test(mo)) { if (tt.es?.[0] !== 'no') return null; k = 'att'; }
     else if (tt?.k === 'ts') { const cd = +(/ · TS [A-Z]{3} CD (\d+)/.exec(mo)?.[1]); if (!cd || t.totale >= cd) return null; k = 'ts'; }
     const s = schedaTiro(t); if (!s || !ispDi(s) || (!isDM() && s.giocatore !== T.me?.giocatore)) return null;
-    // vale solo l'ultimo d20 di quel personaggio
-    if (T.tiri.some(u => u.id > t.id && d20(u.formula) && schedaTiro(u)?.id === s.id)) return null;
     return { s, k, tt };
   }
   function bottIsp(t, R) {
     const r = ritirabile(t, R); if (!r) return '';
     const n = ispDi(r.s), di = isDM() && r.s.giocatore !== T.me?.giocatore ? ` di ${esc(r.s.nome || '')}` : '';
-    return `<div class="isp-rit"><button type="button" data-ritira="${t.id}">✨ Usa un punto ispirazione e ritira</button><small>${n} ${n === 1 ? 'punto' : 'punti'}${di} · vale per un minuto</small></div>`;
+    return `<div class="isp-rit"><button type="button" data-ritira="${t.id}">✨ Usa un punto ispirazione e ritira</button><small>${n} ${n === 1 ? 'punto' : 'punti'}${di} · finché nessuno tira</small></div>`;
   }
   const ispMsg = m => TAG_RIT.test(m.testo || '') || /^✨ .+ usa un punto ispirazione/.test(m.testo || '');
   const segnoRit = (t, R) => R.vecchi.has(t.id) ? ' ritirato' : '';
@@ -4400,7 +4399,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
   // una scheda cambiata (punti ispirazione dati o spesi): bottoni e interruttore si aggiornano
   function aggiornaIsp() {
     disegnaIspV();
-    if (T.arrivo && [...T.arrivo.values()].some(v => Date.now() - v < RIT_MS)) disegnaLog();
+    const u = (T.tiri || []).reduce((m, x) => !m || x.id > m.id ? x : m, null); if (u && d20(u.formula)) disegnaLog();
   }
   // 20 o 1 naturale su un tiro di d20
   function esito(t) {
@@ -4559,7 +4558,6 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     if ($('#tv-dice')?.hidden && m.autore !== T.me.uid) { $('#tv-ctab')?.classList.add('nuovo'); nonLetti(true); toast(`${m.nome}${m.per ? ' (sussurro)' : ''}: ${m.testo.replace(/\s*⟦voto:\w+⟧/, '').replace(TAG_RIT, '').replace(/~~/g, '').slice(0, 120)}`); }
   }
   function nuovoTiro(t) {
-    if (d20(t.formula)) { (T.arrivo ??= new Map()).set(t.id, Date.now()); setTimeout(disegnaLog, RIT_MS + 300); }
     disegnaLog(); lancia(t);
     if (!$('#tv-dice') || $('#tv-dice').hidden) { $('#tv-ctab')?.classList.add('nuovo'); if (t.autore !== T.me?.uid) nonLetti(true); toast(`${t.nome}${t.motivo ? ' (' + t.motivo + ')' : ''}: ${t.formula} = ${t.totale}`); }
   }
