@@ -1209,6 +1209,17 @@ body:has(.tv-wrap.con-hud) #toasts{bottom:var(--tv-avvisi,110px)}
 .tv-dk .md{-moz-appearance:textfield;appearance:textfield}.tv-dk .md::-webkit-inner-spin-button,.tv-dk .md::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .tv-dk .sgr{all:unset;box-sizing:border-box;cursor:pointer;height:30px;padding:0 7px;border-radius:9px;border:1px solid var(--line2);background:var(--paper);display:flex;align-items:center;justify-content:center;font:700 .72rem var(--body);color:var(--ink2);white-space:nowrap;flex:none}
 .tv-dk .sgr.on{background:#6b3fa0;border-color:#6b3fa0;color:#fff}
+#tv-tdp.tv-dpop{position:absolute;top:auto;left:8px;right:8px;bottom:calc(100% + 8px);width:auto;max-height:min(600px,calc(100vh - 160px));overflow:auto;z-index:40;padding-bottom:4px}
+.tv-dk{position:relative}
+.tv-dk .in .tv-dbt{flex:none;background:var(--paper);border:1px solid var(--line2);box-sizing:border-box;color:var(--wine);position:relative}
+.tv-dk .in .tv-dbt svg{width:24px;height:24px;fill:#7d253018;stroke:var(--wine);stroke-width:1.6;stroke-linejoin:round}
+.tv-dk .in .tv-dbt:hover,.tv-dk .in .tv-dbt[aria-expanded=true]{background:linear-gradient(var(--acc2),var(--acc));border-color:transparent}
+.tv-dk .in .tv-dbt:hover svg,.tv-dk .in .tv-dbt[aria-expanded=true] svg{stroke:#fff;fill:#ffffff22}
+.tv-dk .in .tv-dbt.isp::after{content:'✨';position:absolute;top:-7px;right:-7px;font-size:.8rem}
+:root[data-theme=dark] .tv-dk .in .tv-dbt svg{stroke:var(--gold2)}
+#tv-tdp .tv-ispv{display:block;margin:0 10px 8px;width:calc(100% - 20px);border-color:#d4a72c;color:#f0cf6a;background:#d4a72c14}
+#tv-tdp .tv-ispv[hidden]{display:none}
+#tv-tdp .tv-ispv.on{background:linear-gradient(135deg,#d4a72c,#b8860b);color:#fff;border-style:solid}
 .tv-dk .tv-ispv{all:unset;box-sizing:border-box;cursor:pointer;min-height:30px;padding:4px 10px;border-radius:9px;border:1px dashed #b8860b;background:#b8860b14;color:#8a6510;font:700 .78rem var(--body);text-align:center}
 .tv-dk .tv-ispv[hidden]{display:none}
 .tv-dk .tv-ispv.on{border-style:solid;background:linear-gradient(135deg,#d4a72c,#b8860b);color:#fff;box-shadow:0 0 0 2px #b8860b44,0 0 12px #e7c25a66}
@@ -1939,7 +1950,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     T.pag = false; T.diceInit = false; T.scal = undefined; T.drag = null; T.online = []; T.live = false; T.tool = 'muovi';
     setView(`<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Tavolo</h1>
       <div class="tv"><nav class="tv-rail" id="tv-rail" aria-label="Strumenti del tavolo"><span class="sp"></span><span class="tv-on" id="tv-on" title="Connessione…"></span></nav>
-      <div class="tv-wrap"><div class="tv-stage" id="tv-stage"><div class="tv-empty"><div><p>Apro il tavolo…</p></div></div></div><div class="tv-strip" id="tv-strip" hidden></div><div class="tv-hud" id="tv-hud" hidden></div><div class="tv-top" id="tv-top"></div><div class="tv-mbar" id="tv-mbar" hidden></div><div class="tv-ts" id="tv-ts" hidden></div><div class="tv-tdp" id="tv-tdp" hidden></div><div class="tv-sp" id="tv-sp" hidden></div><button type="button" class="tv-ctab" id="tv-ctab" data-act="tv-dadi"></button></div>
+      <div class="tv-wrap"><div class="tv-stage" id="tv-stage"><div class="tv-empty"><div><p>Apro il tavolo…</p></div></div></div><div class="tv-strip" id="tv-strip" hidden></div><div class="tv-hud" id="tv-hud" hidden></div><div class="tv-top" id="tv-top"></div><div class="tv-mbar" id="tv-mbar" hidden></div><div class="tv-ts" id="tv-ts" hidden></div><div class="tv-sp" id="tv-sp" hidden></div><button type="button" class="tv-ctab" id="tv-ctab" data-act="tv-dadi"></button></div>
       <aside class="tv-chat" id="tv-dice" hidden></aside><div class="tv-pages" id="tv-pages" hidden></div></div>`);
     suggerimenti($('.tv'));
     const fit = () => {
@@ -2242,7 +2253,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     // i giocatori: quattro strumenti (e la chat, sul telefono). Il resto sta nel menu del token e nel ⋯ della tabella del turno
     if (gio) {
       const nl = T.nonLetti || 0, aperta = !$('#tv-dice')?.hidden;
-      r.innerHTML = b('tv-sel', 'Seleziona e muovi il tuo token (S)', 'sel', T.tool === 'muovi').replace('Seleziona</span>', 'Muovi</span>') + b('tv-righello', 'Righello (R)', 'rig', T.tool === 'righello') + b('tv-tiradadi', 'Tiradadi', 'dado', !$('#tv-tdp')?.hidden)
+      r.innerHTML = b('tv-sel', 'Seleziona e muovi il tuo token (S)', 'sel', T.tool === 'muovi').replace('Seleziona</span>', 'Muovi</span>') + b('tv-righello', 'Righello (R)', 'rig', T.tool === 'righello')
         + b('tv-mia', 'La tua scheda', 'sch', aperta && !!T.stab).replace('</span>', 'Scheda</span>')
         + (T.cons?.size ? b('tv-ricevuti', 'Oggetti e dispense ricevuti', 'bott', false).replace('</button>', T.nuoveC ? `<em class="nl">${T.nuoveC > 9 ? '9+' : T.nuoveC}</em></button>` : '</button>') : '')
         + b('tv-dadi', 'Chat', 'chat', aperta && !T.stab).replace('class="', 'class="tel ').replace('</button>', nl ? `<em class="nl">${nl > 9 ? '9+' : nl}</em></button>` : '</button>')
@@ -2250,7 +2261,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
       return;
     }
     let h = b('tv-sel', 'Seleziona e sposta i token (S)', 'sel', T.tool === 'muovi') + b('tv-mano', 'Sposta la mappa (M)', 'mano', T.tool === 'mano')
-      + b('tv-righello', 'Righello (R)', 'rig', T.tool === 'righello') + b('tv-tiradadi', 'Tiradadi', 'dado', !$('#tv-tdp')?.hidden)
+      + b('tv-righello', 'Righello (R)', 'rig', T.tool === 'righello')
       + b('tv-turno', isDM() ? 'Modifica l\'ordine del turno' : 'Ordine del turno: barra o tabella classica', 'tur', isDM() ? !!T.turnoEd : turnoVert()) + b('tv-schede', 'Schede dei personaggi e dei PNG', 'sch', !$('#tv-sp')?.hidden)
       + b('tv-dadi', 'Chat e dadi', 'chat', !$('#tv-dice')?.hidden).replace('class="', 'class="tel '); // solo sul telefono, al posto della linguetta
     const bSc = (isDM() && window.__scaletta ? b('tv-scaletta', 'Scaletta della sessione: la vedi solo tu', 'scal', !!T.scal && !$('#tv-dice')?.hidden) : '')
@@ -2284,7 +2295,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
       'tv-pagine': () => pannelloMappe($('#tv-pages').hidden), 'tv-nuova': () => dlgNuovaScena(),
       'tv-token': () => dlgToken(), 'tv-griglia': () => dlgGriglia(),
       'tv-turno': () => apriTurno(!T.turnoEd), 'tv-schede': () => apriSchede($('#tv-sp').hidden),
-      'tv-tiradadi': () => { const p = $('#tv-tdp'); p.hidden = !p.hidden; if (!p.hidden) { disegnaTdp(); $('#tv-sp').hidden = true; if (T.turnoEd) apriTurno(false); if (matchMedia('(max-width:820px)').matches) apriChat(false); } disegnaRail(); },
+      'tv-tiradadi': () => apriTdp(),
       'tv-liv-seg': () => livello('segnalini'), 'tv-liv-mas': () => livello('master'), 'tv-maschera': () => strumento(T.tool === 'maschera' ? 'muovi' : 'maschera'), 'tv-muri': () => strumento(T.tool === 'muri' ? 'muovi' : 'muri'), 'tv-difficile': () => strumento(T.tool === 'difficile' ? 'muovi' : 'difficile'), 'tv-effetti': () => strumento(T.tool === 'effetti' ? 'muovi' : 'effetti'), 'tv-segni': () => strumento(T.tool === 'segni' ? 'muovi' : 'segni'),
       ...dadiActs()
     };
@@ -4013,17 +4024,26 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     if (!parti.length && adv) parti.push('2d20' + adv);
     return parti.length ? parti.join('+') + piuMod(mod) : '';
   }
+  // il tiradadi si apre dall'icona 🎲 accanto alla casella della chat, sopra la chat
+  function apriTdp(apri) {
+    const p = $('#tv-tdp'); if (!p) return; apri = apri ?? p.hidden;
+    if (apri && $('#tv-dice')?.hidden) apriChat(true);
+    p.hidden = !apri; T.tdpAperto = apri; $('#tv-dice .tv-dbt')?.setAttribute('aria-expanded', apri);
+    if (apri) { disegnaTdp(); const sp = $('#tv-sp'); if (sp && matchMedia('(max-width:820px)').matches) sp.hidden = true; if (T.turnoEd) apriTurno(false); }
+    disegnaRail();
+  }
   function disegnaTdp() {
     const p = $('#tv-tdp'); if (!p || p.hidden) return;
     const mod = p.querySelector('[data-k=mod]')?.value || '', mot = p.querySelector('[data-k=mot]')?.value || '';
     const c = T.tdc || (T.tdc = {}), adv = T.tdadv || '', f = formulaTdp(Math.trunc(+mod || 0));
     if (T.tdmio) return disegnaMioDado(p);
-    p.innerHTML = `<div class="hd"><b>Tiradadi</b><span class="hdx"><button type="button" class="mio" data-k="mio" title="Scegli lo stile e la misura dei tuoi dadi">${svgDado(20, '', coloreDi(T.me?.uid), mioDado().s === 'auto' ? null : mioDado().s)}Il mio dado</button><button type="button" data-act="tv-tiradadi" aria-label="Chiudi">✕</button></span></div>
+    p.innerHTML = `<div class="hd"><b>Dadi</b><span class="hdx"><button type="button" class="mio" data-k="mio" title="Scegli lo stile e la misura dei tuoi dadi">${svgDado(20, '', coloreDi(T.me?.uid), mioDado().s === 'auto' ? null : mioDado().s)}Il mio dado</button><button type="button" data-act="tv-tiradadi" aria-label="Chiudi">✕</button></span></div>
       <div class="tabs"><button type="button" data-v="0" class="${T.tdpriv ? '' : 'on'}">Tutti</button><button type="button" data-v="1" class="${T.tdpriv ? 'on' : ''}">${isDM() ? '🙈 Solo io' : '🙈 Solo al DM'}</button></div>
       <div class="dz">${DADI.map(n => `<button type="button" data-f="${n}" class="${c[n] ? 'on' : ''}" title="Aggiungi 1d${n}">${dado(n)}d${n}${c[n] ? `<em>${c[n]}</em><span class="meno" data-meno="${n}" role="button" aria-label="Togli 1d${n}">−</span>` : ''}</button>`).join('')}</div>
       <div class="fx"><code class="${f ? '' : 'vuota'}">${f ? esc(f.replace(/\+/g, ' + ').replace(/kh1/g, ' vant.').replace(/kl1/g, ' svant.')) : 'Tocca i dadi per comporre il tiro'}</code><span>+</span><input type="number" data-k="mod" placeholder="0" aria-label="Modificatore" value="${esc(mod)}"></div>
       <div class="adv">${[['', 'Normale'], ['kh1', 'Vantaggio'], ['kl1', 'Svantaggio']].map(([v, l]) => `<button type="button" data-adv="${v}" class="${adv === v ? 'on' : ''}" title="${v ? 'Vale per un solo d20' : ''}">${l}</button>`).join('')}</div>
       <div class="mot"><input type="text" data-k="mot" placeholder="Per cosa? (facoltativo)" maxlength="80" value="${esc(mot)}"></div>
+      ${isDM() ? '' : '<button type="button" class="tv-ispv" data-k="ispv" hidden></button>'}
       <div class="go"><button type="button" class="tv-b sec" data-k="svuota">Svuota</button><button type="button" class="tv-b pri" data-k="tira" ${f ? '' : 'disabled'}>🎲 Tira ${f ? esc(f) : ''}</button></div>`;
     p.querySelector('[data-k=mio]').onclick = () => { T.tdmio = true; disegnaTdp(); };
     p.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { T.tdpriv = b.dataset.v === '1'; disegnaTdp(); segnaPriv(); });
@@ -4034,10 +4054,12 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     p.querySelectorAll('[data-adv]').forEach(b => b.onclick = () => { T.tdadv = b.dataset.adv; disegnaTdp(); });
     p.querySelector('[data-k=mod]').oninput = () => { const g = p.querySelector('[data-k=tira]'), x = formulaTdp(Math.trunc(+p.querySelector('[data-k=mod]').value || 0)); p.querySelector('.fx code').textContent = x ? x.replace(/\+/g, ' + ').replace(/kh1/g, ' vant.').replace(/kl1/g, ' svant.') : 'Tocca i dadi per comporre il tiro'; g.textContent = '🎲 Tira ' + x; g.disabled = !x; };
     p.querySelector('[data-k=svuota]').onclick = () => { T.tdc = {}; T.tdadv = ''; disegnaTdp(); };
+    const ib = p.querySelector('[data-k=ispv]'); if (ib) { ib.onclick = () => { T.ispV = !T.ispV; disegnaIspV(); toast(T.ispV ? '✨ Il prossimo d20 che tiri avrà vantaggio: il punto ispirazione si scala quando parte.' : 'Ispirazione spenta: il punto resta.'); }; disegnaIspV(); }
     p.querySelector('[data-k=tira]').onclick = async () => {
       const x = formulaTdp(Math.trunc(+p.querySelector('[data-k=mod]').value || 0)); if (!x) return;
       const mt = p.querySelector('[data-k=mot]'), ad = T.tdadv && /k[hl]1/.test(x) ? (T.tdadv === 'kh1' ? 'vantaggio' : 'svantaggio') : null;
-      if (await tira(x, ad, T.tdpriv, mt.value.trim())) { T.tdc = {}; T.tdadv = ''; mt.value = ''; p.querySelector('[data-k=mod]').value = ''; disegnaTdp(); }
+      // tirato: il tiradadi si chiude e in chat si vede il risultato
+      if (await tira(x, ad, T.tdpriv, mt.value.trim())) { T.tdc = {}; T.tdadv = ''; mt.value = ''; p.querySelector('[data-k=mod]').value = ''; apriTdp(false); }
     };
   }
 
@@ -4086,22 +4108,15 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     T.diceInit = true;
     const tabSc = isDM() && window.__scaletta, tabAs = isDM() && window.__assistente, tabSh = !isDM() && !!T.schede;
     box.innerHTML = `<i class="tv-crz" data-k="crz" title="Trascina per allargare o stringere la chat" aria-hidden="true"></i><div class="tv-dh">${tabSc || tabAs ? `<span class="tv-dtab" role="tablist"><button type="button" role="tab" data-act="tv-chatab">Chat</button>${tabSc ? '<button type="button" role="tab" data-act="tv-scaletta">Scaletta</button>' : ''}${tabAs ? '<button type="button" role="tab" data-act="tv-assist">✨ Assistente</button>' : ''}</span>` : tabSh ? '<span class="tv-dtab" role="tablist"><button type="button" role="tab" data-act="tv-chatab">Chat</button><button type="button" role="tab" data-act="tv-schtab">Scheda</button></span>' : '<span>Chat</span>'}<span class="dx"><button type="button" class="tv-cx tv-anim ${animazioni() ? 'on' : ''}" data-act="tv-anim" title="Animazioni degli attacchi: ${animazioni() ? 'accese' : 'spente'}" aria-label="Animazioni degli attacchi" aria-pressed="${animazioni()}">✨</button>${isDM() ? '<button type="button" class="tv-cx tv-svuota" data-act="tv-svuota" title="Svuota la chat: cancella tutti i messaggi e i tiri, per tutti" aria-label="Svuota la chat">🗑</button>' : '<button type="button" class="tv-cx" data-act="tv-dadi" title="Chiudi la chat" aria-label="Chiudi la chat">✕</button>'}</span></div><div class="tv-log" id="tv-log"></div>${tabSc ? '<div class="tv-scal" id="tv-scal"></div>' : ''}${tabAs ? '<div class="tv-asst" id="tv-asst"></div>' : ''}${tabSh ? '<div class="tv-schc" id="tv-schc"></div>' : ''}
-      <div class="tv-dk"><div class="dd">${DADI.map(f => `<button type="button" data-df="${f}" title="Tira 1d${f}${f === 20 ? ' (con il vantaggio scelto sotto)' : ''}">${dado(f)}d${f}</button>`).join('')}</div>
-      <div class="op"><span class="sg" title="Vale per il d20">${[['', 'Normale'], ['kh1', 'Vantaggio'], ['kl1', 'Svantaggio']].map(([v, l]) => `<button type="button" data-cadv="${v}" class="${(T.cadv || '') === v ? 'on' : ''}">${l}</button>`).join('')}</span><input class="md" type="number" data-k="cmod" placeholder="+0" aria-label="Modificatore" value="${esc(T.cmod || '')}"><button type="button" class="sgr ${T.tdpriv ? 'on' : ''}" data-k="cpriv">${T.tdpriv ? '🙈 Nascosto' : '👁 Tutti'}</button></div>
-      ${isDM() ? '' : '<button type="button" class="tv-ispv" data-k="ispv" hidden></button>'}
-      <div class="in"><input type="text" id="tv-f" placeholder="Scrivi… (@nome per taggare)" autocomplete="off" aria-label="Scrivi un messaggio"><button type="button" data-act="tv-tira" title="Invia" aria-label="Invia">➤</button></div>
+      <div class="tv-dk"><div class="tv-tdp tv-dpop" id="tv-tdp" role="dialog" aria-label="Dadi" hidden></div>
+      <div class="in"><button type="button" class="tv-dbt" data-act="tv-tiradadi" title="Dadi: componi il tiro e tira" aria-label="Dadi" aria-expanded="false">${dado(20)}</button><input type="text" id="tv-f" placeholder="Scrivi… (@nome per taggare)" autocomplete="off" aria-label="Scrivi un messaggio"><button type="button" data-act="tv-tira" title="Invia" aria-label="Invia">➤</button></div>
       <label class="sus" title="Il messaggio lo leggete solo tu e chi tagghi con @"><input type="checkbox" id="tv-sus"${T.sus ? ' checked' : ''}><span>🤫 Sussurro</span><small id="tv-susa"></small></label></div>`;
     tagChat($('#tv-f'));
     $('#tv-log').onclick = e => { const rb = e.target.closest('[data-ritira]'); if (rb) return ritiraIsp(+rb.dataset.ritira, rb); const vb = e.target.closest('[data-voto]'); if (vb) { const [id, v] = vb.dataset.voto.split(':'); return vota(id, v); } const b = e.target.closest('[data-del]'); if (b) cancella(b.dataset.del).catch(err => toast(err.message, 'err')); };
-    const dk = box.querySelector('.tv-dk'), cm = dk.querySelector('[data-k=cmod]');
-    cm.oninput = () => { T.cmod = cm.value; };
-    dk.querySelectorAll('[data-cadv]').forEach(b => b.onclick = () => { T.cadv = b.dataset.cadv; dk.querySelectorAll('[data-cadv]').forEach(x => x.classList.toggle('on', x === b)); });
-    dk.querySelector('[data-k=cpriv]').onclick = () => { T.tdpriv = !T.tdpriv; segnaPriv(); disegnaTdp(); };
-    const ib = dk.querySelector('[data-k=ispv]'); if (ib) { ib.onclick = () => { T.ispV = !T.ispV; disegnaIspV(); toast(T.ispV ? '✨ Il prossimo d20 che tiri avrà vantaggio: il punto ispirazione si scala quando parte.' : 'Ispirazione spenta: il punto resta.'); }; disegnaIspV(); }
-    dk.querySelectorAll('[data-df]').forEach(b => b.onclick = () => {
-      const f = +b.dataset.df, adv = f === 20 ? T.cadv || '' : '';
-      tira((adv ? '2d20' + adv : '1d' + f) + piuMod(Math.trunc(+cm.value || 0)), adv ? (adv === 'kh1' ? 'vantaggio' : 'svantaggio') : null, T.tdpriv, '');
-    });
+    // il tiradadi resta aperto se lo era (la chat si ridisegna cambiando scena)
+    if (T.tdpAperto) apriTdp(true);
+    box.querySelector('.tv-dk').onkeydown = e => { if (e.key === 'Escape' && !$('#tv-tdp').hidden) { e.stopPropagation(); apriTdp(false); box.querySelector('.tv-dbt')?.focus(); } };
+    disegnaIspV();
     segnaPriv(); disegnaBarra(); disegnaLog();
     if (T.scal === undefined) T.scal = !!(isDM() && window.__scaletta?.daAprire());
     if (T.scal && isDM()) apriScaletta(true); else disegnaScaletta();
@@ -4390,8 +4405,9 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     annuncia(`✨ ${iv.s.nome || 'Un personaggio'} usa un punto ispirazione: ${iv.adv === 1 ? 'vantaggio' : 'annulla lo svantaggio'} a ${cosa}.`).catch(() => { });
   }
   function disegnaIspV() {
-    const b = $('#tv-dice [data-k=ispv]'); if (!b) return;
     const s = miaScheda(), n = s ? ispDi(s) : 0; if (!n && T.ispV) T.ispV = false;
+    $('#tv-dice .tv-dbt')?.classList.toggle('isp', !!T.ispV);
+    const b = $('#tv-dice [data-k=ispv]'); if (!b) return;
     b.hidden = !n; b.classList.toggle('on', !!T.ispV); b.setAttribute('aria-pressed', !!T.ispV);
     b.textContent = T.ispV ? '✨ Vantaggio al prossimo d20' : `✨ Usa l'ispirazione: vantaggio (${n})`;
     b.title = T.ispV ? 'Acceso: il prossimo d20 che tiri ha vantaggio e scala un punto ispirazione. Tocca per spegnere' : 'Usa un punto ispirazione prima di tirare: il prossimo d20 avrà vantaggio';
