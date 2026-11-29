@@ -707,10 +707,18 @@ dialog.tv-pag .tv-sch .at .riga.az .tp{flex:1 1 0}
 .tv-oppd .opp-l .btn{display:flex;align-items:center;gap:12px;height:auto;padding:10px 14px;text-align:left;justify-content:flex-start;text-transform:none;letter-spacing:0}
 .tv-oppd .opp-l .ic{font-size:1.4rem;width:28px;text-align:center}.tv-oppd .opp-l .tx{display:flex;flex-direction:column;gap:2px}
 .tv-oppd .opp-l b{font-size:1rem}.tv-oppd .opp-l small{font-size:.78rem;opacity:.8;font-weight:400}.tv-oppd .opp-l .btn.primary small{color:inherit;opacity:.85}
-.tv-liv{background:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:12px 0}
-.tv-liv .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;height:auto}
-.tv-liv .btn b{font-size:1.15rem}.tv-liv .btn small{font-size:.7rem;opacity:.85;white-space:nowrap}
-.tv-liv .btn:disabled{opacity:.4}
+.tv-livd h3 small{font-family:var(--body);font-size:.85rem;font-weight:400;opacity:.75;margin-left:6px}
+.tv-slots{display:grid;gap:6px;margin:4px 0 12px;max-height:50vh;overflow-y:auto}
+.tv-sr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line2);background:var(--paper2);border-radius:10px;padding:8px 12px}
+.tv-sr b{font-family:var(--display);font-size:1.3rem;color:var(--gold)}
+.tv-sr .ef{min-width:0;font-size:1rem}.tv-sr .ef small{display:block;font-size:.8rem;opacity:.75}
+.tv-sr .pp{display:flex;flex-wrap:wrap;gap:4px;max-width:110px;justify-content:flex-end}
+.tv-sr .pp i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--gold);display:block}.tv-sr .pp i.on{background:var(--gold);border-color:var(--gold)}
+.tv-sr[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(90deg,#c9a24b33,#c9a24b0a);box-shadow:inset 3px 0 0 var(--gold)}
+.tv-sr:disabled{opacity:.45;cursor:not-allowed}.tv-sr:disabled .ef small{color:var(--wine);opacity:1}
+.tv-sr:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tv-go{display:block;width:100%;padding:12px;font-size:1.02rem;height:auto}
+@media (max-width:600px){dialog.dlg.tv-livd{margin:auto 0 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}dialog.dlg.tv-livd form{padding:16px}dialog.dlg.tv-livd menu{display:flex}dialog.dlg.tv-livd menu .btn{flex:1}}
 .tv-sch .spl .st .alt{font:italic 400 .78rem var(--body);font-variant:normal;letter-spacing:0;opacity:.7}
 .tv-sch .srdA{margin:14px 4px 2px;font-size:.68rem;line-height:1.35;opacity:.6}
 .tv-sch .srdb{margin:4px 0}
@@ -5472,25 +5480,39 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     const lv = num(sp?.livello) || 0, d = String(sp?.danni || '').replace(/\s+/g, ''), p = piuInc(sp);
     return liv > lv && lv && p && /\d/.test(d) ? `${d}+${p[1] * (Math.min(liv, 9) - lv)}d${p[2]}` : d;
   }
-  // con quale slot si lancia: solo i livelli dall'incantesimo in su che hanno slot in scheda (null: annullato)
+  // i danni a quel livello in forma leggibile: «8d6+1d6» diventa «9d6» quando il dado è lo stesso
+  function danniLeggibili(sp, liv) {
+    const d = danniInc(sp, liv), m = d.match(/^(\d+)d(\d+)([+-]\d+)?\+(\d+)d(\d+)$/);
+    const t = m && m[2] === m[5] ? `${+m[1] + +m[4]}d${m[2]}${m[3] || ''}` : d;
+    return t && /\d/.test(t) ? t + (sp.tipo_danni ? ' ' + String(sp.tipo_danni).toLowerCase() : '') : '';
+  }
+  // con quale slot si lancia: una riga per livello con gli slot rimasti (pallini) e i danni già calcolati.
+  // Toccare una riga sceglie soltanto; lancia il tasto grande. Già scelto il livello più basso con slot liberi.
+  // Risolve col livello, con -livello se si lancia senza slot liberi (la conferma è già stata data), null se annullato.
   function sceltaLivello(s, sp) {
     const lv = num(sp.livello) || 0; if (!lv) return Promise.resolve(0);
     const L = []; for (let i = lv; i <= 9; i++) { const tot = num(s.dati['slot_' + i]) || 0; if (tot) L.push([i, Math.max(tot - (num(s.dati['usati_' + i]) || 0), 0), tot]); }
     if (!L.length) return Promise.resolve(lv);
-    const p = piuInc(sp), liberi = L.some(([, r]) => r > 0);
+    const primo = L.find(([, r]) => r > 0)?.[0], nome = esc(sp.nome || 'Incantesimo');
+    const pallini = (r, tot) => `<span class="pp" aria-hidden="true">${Array.from({ length: Math.min(tot, 9) }, (_, k) => `<i${k < r ? ' class="on"' : ''}></i>`).join('')}</span>`;
+    const riga = ([i, r, tot]) => { const dn = danniLeggibili(sp, i); return `<button type="button" class="tv-sr" data-l="${i}" aria-pressed="${i === primo}"${r ? '' : ' disabled'}><b>${i}°</b><span class="ef">${dn ? esc(dn) : i === lv ? 'livello base' : 'potenziato'}<small>${r ? `${r} ${r === 1 ? 'slot rimasto' : 'slot rimasti'} su ${tot}` : 'slot finiti'}</small></span>${pallini(r, tot)}</button>`; };
+    const testo = l => { const dn = danniLeggibili(sp, l); return `Lancia al ${l}° livello${dn ? ' · ' + esc(dn.split(' ')[0]) : ''}`; };
     return new Promise(res => {
-      const d = openDlg(`<form method="dialog"><h3>✨ ${esc(sp.nome || 'Incantesimo')}</h3><p class="hint">Incantesimo di ${lv}° livello: con quale slot lo lanci?${p && /\d/.test(sp.danni || '') ? ` Ogni livello in più aggiunge ${esc(p[1] + 'd' + p[2])} ai danni.` : ''}</p>
-        <div class="tv-liv">${L.map(([i, r, tot]) => `<button value="${i}" class="btn ${i === lv ? 'primary' : 'ghost'}"${r ? '' : ' disabled'}><b>${i}°</b><small>${r} di ${tot} slot</small>${i > lv && p && /\d/.test(sp.danni || '') ? `<small>${esc(danniInc(sp, i))}</small>` : ''}</button>`).join('')}</div>
-        ${liberi ? '' : `<p class="hint">Non hai più slot liberi.</p>`}
-        <menu><button value="cancel" class="btn ghost">Annulla</button>${liberi ? '' : `<button value="senza" class="btn">Lancia lo stesso (${lv}°)</button>`}</menu></form>`, 'tv-livd');
-      d.addEventListener('close', () => res(d.returnValue === 'senza' ? lv : /^\d$/.test(d.returnValue) ? +d.returnValue : null));
+      const d = openDlg(`<form method="dialog"><h3>✨ ${nome} <small>${lv}° livello${s.nome ? ' · ' + esc(s.nome) : ''}</small></h3>
+        <div class="tv-slots">${L.map(riga).join('')}</div>
+        ${primo ? `<button value="${primo}" class="btn primary tv-go" data-go>${testo(primo)}</button>` : `<p class="hint">Hai finito gli slot da ${lv}° livello in su.</p><button value="senza" class="btn tv-go">Lancia lo stesso (${lv}° livello)</button>`}
+        <menu><button value="cancel" class="btn ghost">Annulla</button></menu></form>`, 'tv-livd');
+      const go = d.querySelector('[data-go]');
+      d.querySelectorAll('.tv-sr').forEach(r => r.onclick = () => { d.querySelectorAll('.tv-sr').forEach(x => x.setAttribute('aria-pressed', x === r)); go.value = r.dataset.l; go.innerHTML = testo(+r.dataset.l); });
+      go?.focus();
+      d.addEventListener('close', () => res(d.returnValue === 'senza' ? -lv : /^\d$/.test(d.returnValue) ? +d.returnValue : null));
     });
   }
   async function lanciaInc(s, inc, tok) {
     const sp = s.dati.incantesimi?.[inc]; if (!sp) return;
-    const liv = await sceltaLivello(s, sp); if (liv == null) return;
-    const lv = liv || num(sp.livello) || 0, tot = num(s.dati['slot_' + lv]) || 0, usati = num(s.dati['usati_' + lv]) || 0;
-    if (lv && tot && usati >= tot && !await ask(`Non hai più slot di ${lv}° livello. Lanciare lo stesso **${sp.nome || 'l\'incantesimo'}**?`, { ok: 'Lancia', title: 'Slot finiti' })) return;
+    const sc = await sceltaLivello(s, sp); if (sc == null) return;
+    const liv = Math.abs(sc), lv = liv || num(sp.livello) || 0, tot = num(s.dati['slot_' + lv]) || 0, usati = num(s.dati['usati_' + lv]) || 0;
+    if (sc >= 0 && lv && tot && usati >= tot && !await ask(`Non hai più slot di ${lv}° livello. Lanciare lo stesso **${sp.nome || 'l\'incantesimo'}**?`, { ok: 'Lancia', title: 'Slot finiti' })) return;
     // si sceglie il bersaglio sulla mappa per tutti gli incantesimi che arrivano su qualcuno (non quelli su di sé)
     const at = attDaInc(s, sp), pa = portata(at), su = /^\s*(s[eé]|personale|incantatore)\b/i.test(sp.portata || '');
     const mira = !!(pa.area || !su && (String(sp.portata || '').trim() || sp.ts || sp.attacco || String(sp.danni || '').trim()));
