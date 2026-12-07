@@ -1071,7 +1071,7 @@ dialog.dlg.tv-side.tv-sw.tv-scuro{background:#1d1814;color:#efe5d0;border-color:
   html.in-tavolo.tv-mi header.top{padding:14px 8px!important;overflow:hidden auto;scrollbar-width:none}
   html.in-tavolo.tv-mi header.top .brand{padding:0 0 10px!important;margin:0 0 6px!important}
   html.in-tavolo.tv-mi header.top .brand::before{width:40px!important;height:40px!important;margin:0 auto!important;border-radius:10px}
-  html.in-tavolo.tv-mi header.top .brand>span,html.in-tavolo.tv-mi header.top .srch,html.in-tavolo.tv-mi #nav a>span,html.in-tavolo.tv-mi #tools .tl,html.in-tavolo.tv-mi #tools .tr{display:none!important}
+  html.in-tavolo.tv-mi header.top .brand>span,html.in-tavolo.tv-mi header.top .srch,html.in-tavolo.tv-mi #nav a>span,html.in-tavolo.tv-mi #tools .ttog .tl,html.in-tavolo.tv-mi #tools .ttog .tr{display:none!important}
   html.in-tavolo.tv-mi #nav a{justify-content:center;padding:10px 0!important}
   html.in-tavolo.tv-mi header.top #themeBtn{position:static!important;align-self:center;order:5;margin-top:6px}
   html.in-tavolo.tv-mi header.top #tools .ttog{justify-content:center;padding:8px 0;min-width:0;width:100%}
