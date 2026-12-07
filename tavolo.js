@@ -224,7 +224,7 @@ dialog.dlg.tv-side.tv-sw.tv-incol{position:relative;inset:auto;margin:0;width:10
 .tv-card .chi small{color:#b8a78a;font-size:.75rem;align-self:center}
 .tv-ph .diviso{display:flex;align-items:center;gap:6px;font-size:.88rem;color:#f2d27a;background:#f2b51d1f;border:1px solid #f2b51d55;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .tv-porta-sf{position:fixed;inset:0;z-index:29}
-.tv-pop.porta{position:fixed;z-index:30;width:300px;max-height:calc(100% - 16px)}
+.tv-pop.nuovo.porta{position:fixed;z-index:31;width:300px;max-height:calc(100% - 16px)}
 .tv-pop.porta .hd .ic{font-size:1.4rem;flex:none}
 .tv-pop.porta .lst{display:flex;flex-direction:column;padding:4px 0}
 .tv-pop.porta label{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer}
@@ -2465,8 +2465,10 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     pop.querySelector('[data-k=ok]').onclick = async () => { const v = scelti(); if (!v.length) return; via(); await porta(id, v).catch(e => toast(e.message, 'err')); };
     // accanto al pulsante (sul telefono è un foglio che sale dal basso, lo fa il CSS)
     if (anc && !matchMedia('(max-width:600px)').matches) {
-      const r = anc.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
-      pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right + 8 + w > innerWidth ? r.left - w + r.width : r.right + 8)) + 'px';
+      // sotto il pulsante, senza finire sopra la chat né sulla sua linguetta
+      const r = anc.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, stg = $('.tv-stage')?.getBoundingClientRect();
+      const dx = stg && stg.width > w + 40 ? stg.right - 28 : innerWidth - 8;
+      pop.style.left = Math.max(8, Math.min(dx - w, r.left)) + 'px';
       pop.style.top = Math.max(8, Math.min(innerHeight - h - 8, r.bottom + 6)) + 'px';
     }
     pop.querySelector('[data-k=ok]').focus();
