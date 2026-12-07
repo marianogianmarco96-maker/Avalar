@@ -219,6 +219,29 @@ dialog.dlg.tv-side.tv-sw.tv-incol{position:relative;inset:auto;margin:0;width:10
 .tv-card.trasc{opacity:.55;border-color:#e7cf9a;border-style:dashed;transform:scale(.97)}
 .tv-card.nuova{border:2px dashed #e7cf9a55;background:transparent;align-items:center;justify-content:center;min-height:120px;color:#e7cf9a;font-family:var(--display);gap:6px}
 .tv-card.nuova span{font-size:1.8rem;line-height:1}
+.tv-card .chi{display:flex;gap:4px;padding:0 9px 9px;margin-top:-2px;flex-wrap:wrap;min-height:22px}
+.tv-card .chi i,.tv-pop.porta i.av{width:22px;height:22px;border-radius:50%;background:var(--c) center/cover no-repeat;border:1.5px solid var(--gold2);font:700 .62rem var(--display);font-style:normal;color:#fff;display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none}
+.tv-card .chi small{color:#b8a78a;font-size:.75rem;align-self:center}
+.tv-ph .diviso{display:flex;align-items:center;gap:6px;font-size:.88rem;color:#f2d27a;background:#f2b51d1f;border:1px solid #f2b51d55;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.tv-porta-sf{position:fixed;inset:0;z-index:29}
+.tv-pop.porta{position:fixed;z-index:30;width:300px;max-height:calc(100% - 16px)}
+.tv-pop.porta .hd .ic{font-size:1.4rem;flex:none}
+.tv-pop.porta .lst{display:flex;flex-direction:column;padding:4px 0}
+.tv-pop.porta label{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer}
+.tv-pop.porta label:hover{background:#ffffff0d}
+.tv-pop.porta label.qui{opacity:.55;cursor:default}
+.tv-pop.porta input{width:18px;height:18px;accent-color:#a8323f;margin:0;flex:none}
+.tv-pop.porta i.av{width:30px;height:30px;font-size:.75rem}
+.tv-pop.porta .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.tv-pop.porta .t b{font:600 .95rem var(--body);color:var(--pan-ink);padding:0}
+.tv-pop.porta .t small{color:var(--pan-mute);font-size:.75rem}
+.tv-pop.porta .tt{display:flex;gap:14px;padding:8px 12px 0;font-size:.82rem}
+.tv-pop.porta .tt button{all:unset;cursor:pointer;color:#d9b8ff;font-weight:600}
+.tv-pop.porta .nota{margin:4px 12px 0;padding:8px 10px;border-radius:8px;background:#ffffff0a;color:var(--pan-mute);font-size:.78rem;line-height:1.35}
+.tv-pop.porta .fine{display:flex;gap:8px;padding:10px 12px 12px}
+.tv-pop.porta .fine .tv-b{flex:1;width:auto}
+.tv-pop.porta .fine .tv-b:disabled{opacity:.5;cursor:default}
+@media (max-width:600px){.tv-porta-sf{background:#0009}.tv-pop.porta{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-width:none;border-radius:16px 16px 0 0;max-height:85%;padding-bottom:env(safe-area-inset-bottom,0px)}.tv-ph .diviso{order:5;width:100%;justify-content:center;white-space:normal}}
 @media (hover:none){.tv-card .acts{opacity:1}}
 .tv-pop{position:absolute;z-index:8;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border:1px solid var(--gold);border-radius:8px;box-shadow:0 10px 30px #000a;padding:8px;display:flex;flex-direction:column;gap:5px;min-width:190px}
 .tv-pop b{font-family:var(--display);color:var(--wine);padding:2px 4px 4px}
@@ -1943,6 +1966,19 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
   const scena = () => T.pag ? null : T.scene.get(T.vista) || null;
   const puoMuovere = t => isDM() || (t.giocatore && t.giocatore === T.me.giocatore);
   const iniziali = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
+  // party diviso (tavolo/tappa-27.sql): chi il DM ha portato su un'altra mappa sta in stato.divisi { giocatore: id della scena }
+  const divisi = () => T.stato?.divisi && typeof T.stato.divisi === 'object' ? T.stato.divisi : {};
+  const giocatoriTavolo = () => (T.membri || []).filter(m => m.ruolo === 'giocatore' && m.giocatore);
+  const scenaDi = g => { const s = g && divisi()[g]; return s && (!isDM() || T.scene.has(s)) ? s : T.stato?.scena || null; };
+  const miaScena = () => isDM() ? T.stato?.scena || null : scenaDi(T.me?.giocatore);
+  const chiSu = id => giocatoriTavolo().filter(m => scenaDi(m.giocatore) === id);
+  const partyDiviso = () => new Set(giocatoriTavolo().map(m => scenaDi(m.giocatore))).size > 1;
+  // come si presenta un giocatore: il suo personaggio (dal token) e, sotto, il nome dell'account
+  function voltoGioc(m) {
+    const tk = [...T.tok.values()].filter(t => t.giocatore === m.giocatore && !t.nascosto), t = tk.find(x => x.scena === scenaDi(m.giocatore)) || tk[0];
+    return { nome: t?.nome || m.nome || m.giocatore, colore: t?.colore || '#7d2530', immagine: t?.immagine || m.immagine || null };
+  }
+  const tondino = (v, cl = '') => `<i class="${cl}" style="--c:${esc(v.colore)};${v.immagine ? `background-image:url('${String(v.immagine).replace(/'/g, '%27')}')` : ''}" title="${esc(v.nome)}">${v.immagine ? '' : esc(iniziali(v.nome))}</i>`;
 
   /* ---------- pagina ---------- */
   route(/^\/tavolo$/, async () => {
@@ -2041,7 +2077,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     // senza tavolo/tappa-20.sql niente consegne di oggetti e dispense
     T.cons = co.error ? null : new Map(co.data.map(x => [x.id, x]));
     T.salvOk = !sv.error; T.salv = new Map(sv.error ? [] : sv.data.map(x => [x.id, x])); disegnaSalvezze();
-    if (!isDM() || !T.scene.has(T.vista)) T.vista = T.stato.scena;
+    if (!isDM() || !T.scene.has(T.vista)) T.vista = miaScena();
   }
 
   /* ---------- tempo reale ---------- */
@@ -2067,7 +2103,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     // schede di PNG che il DM ha appena mostrato o nascosto: i giocatori ricaricano l'elenco
     ch.on('broadcast', { event: 'schede' }, () => { if (!isDM() && T.schede) ricaricaSchede(); });
     pg('tavolo_scene', p => {
-      if (p.eventType === 'DELETE') { T.scene.delete(p.old.id); if (T.vista === p.old.id) T.vista = T.stato.scena; }
+      if (p.eventType === 'DELETE') { T.scene.delete(p.old.id); if (T.vista === p.old.id) T.vista = miaScena(); }
       else {
         const prima = T.scene.get(p.new.id); T.scene.set(p.new.id, p.new); if (prima?.mappa !== p.new.mappa) T.url.delete(prima?.mappa);
         const solo = prima && Object.keys(p.new).every(k => ['difficile', 'effetti'].includes(k) || JSON.stringify(prima[k]) === JSON.stringify(p.new[k]));
@@ -2077,13 +2113,13 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
       if (isDM() && !$('#tv-pages')?.hidden) pannelloMappe(true);
     });
     pg('tavolo_stato', async p => {
-      const prima = T.stato.scena, primoTurno = T.stato.turno; T.stato = p.new;
+      const prima = miaScena(), primiDivisi = JSON.stringify(divisi()), primoTurno = T.stato.turno; T.stato = p.new;
       if (primoTurno !== T.stato.turno || p.old?.round !== p.new.round) { disegnaTurno(); disegnaToken(); disegnaEffetti(); scadenzeEffetti(); if (primoTurno !== T.stato.turno) { legInizioTurno(); if (T.mira && !T.mira.opp) { fineMira(); toast('Il turno è passato: l\'attacco che stavi mirando è annullato.'); } } }
-      if (prima === T.stato.scena) return;
-      if (isDM()) { disegnaBarra(); return; }
+      if (isDM()) { if (prima !== miaScena() || primiDivisi !== JSON.stringify(divisi())) { disegnaBarra(); disegnaTop(); if (!$('#tv-pages')?.hidden) pannelloMappe(true); } return; }
+      if (prima === miaScena()) return;
       // i giocatori seguono il DM nella nuova scena: scena e token arrivano solo ora che è attiva
-      await carica().catch(() => { }); T.vista = T.stato.scena; disegnaBarra(); mostraScena(true);
-      if (scena()) toast('Il DM vi ha portati in: ' + scena().nome);
+      await carica().catch(() => { }); T.vista = miaScena(); disegnaBarra(); mostraScena(true);
+      if (scena()) toast((T.stato.divisi?.[T.me.giocatore] || partyDiviso() ? 'Il DM ti ha portato in: ' : 'Il DM vi ha portati in: ') + scena().nome);
     });
     pg('tavolo_tiri', p => { if (T.tiri.some(x => x.id === p.new.id)) return; T.tiri.push(p.new); if (T.tiri.length > 120) T.tiri.shift(); nuovoTiro(p.new); }, 'INSERT');
     pg('tavolo_tiri', p => { T.tiri = T.tiri.filter(x => x.id !== p.old.id); disegnaLog(); }, 'DELETE');
@@ -2106,7 +2142,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     pg('tavolo_segnalini', p => {
       if (!T.segn) return;
       if (p.eventType === 'DELETE') T.segn = T.segn.filter(x => x.id !== p.old.id);
-      else if (!isDM() && (p.new.nascosto || p.new.scena !== T.stato.scena)) T.segn = T.segn.filter(x => x.id !== p.new.id);
+      else if (!isDM() && (p.new.nascosto || p.new.scena !== miaScena())) T.segn = T.segn.filter(x => x.id !== p.new.id);
       else { const i = T.segn.findIndex(x => x.id === p.new.id); if (i >= 0) T.segn[i] = { ...T.segn[i], ...p.new }; else { T.segn.push(p.new); if (!isDM()) T.sgApp = p.new.id; } }
       disegnaSegnalini(); if (T.tool === 'segni') barraMaschera();
     });
@@ -2274,11 +2310,19 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     h += `<span class="tv-cnt" id="tv-cnt">${T.online.length > 1 ? T.online.length : ''}</span><span class="tv-on ${T.live ? 'ok' : ''}" id="tv-on" title="${T.live ? esc('Al tavolo ora: ' + T.online.join(', ')) : 'Connessione…'}"></span>`;
     r.innerHTML = h;
   }
+  // in alto, accanto al nome della mappa: chi c'è e il pulsante per portarci i giocatori
+  function chipGiocatori(sc, att) {
+    const G = giocatoriTavolo(), q = G.length ? chiSu(sc.id) : sc.id === att ? [1] : [];
+    const tutti = G.length ? q.length === G.length : q.length > 0;
+    if (tutti) return '<span class="qui" title="I giocatori sono su questa mappa">I giocatori sono qui</span>';
+    const nomi = q.map(m => voltoGioc(m).nome);
+    return `${nomi.length ? `<span class="qui" title="Su questa mappa ci sono ${esc(nomi.join(', '))}">Qui: ${esc(nomi.join(', '))}</span>` : ''}<button type="button" class="btn sm primary" data-act="tv-porta">Porta qui i giocatori</button>`;
+  }
   function disegnaTop() {
     const t = $('#tv-top'); if (!t) return;
     const sc = scena(), att = T.stato?.scena;
     let h = '';
-    if (sc) h += `<div class="tv-chip"><button type="button" class="tv-back" data-act="tv-esci" aria-label="Esci dal tavolo" title="Esci dal tavolo">‹</button><b>${esc(sc.nome)}</b>${isDM() ? (sc.id === att ? '<span class="qui" title="I giocatori sono su questa mappa">I giocatori sono qui</span>' : '<button type="button" class="btn sm primary" data-act="tv-porta">Porta qui i giocatori</button>') : ''}</div>`;
+    if (sc) h += `<div class="tv-chip"><button type="button" class="tv-back" data-act="tv-esci" aria-label="Esci dal tavolo" title="Esci dal tavolo">‹</button><b>${esc(sc.nome)}</b>${isDM() ? chipGiocatori(sc, att) : ''}</div>`;
     if (isDM() && sc && T.livello === 'master') h = '<div class="tv-liv" title="I token che aggiungi e sposti ora li vedi solo tu">👑 Livello Master</div>' + h;
     if (isDM()) h += `<button type="button" class="tv-pgbtn" data-act="tv-pagine" data-tip="Mappe" aria-label="Mappe">${svg('pag')}<span>Mappe</span></button>`;
     t.innerHTML = h;
@@ -2291,7 +2335,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
       'tv-scaletta': () => apriScaletta(!(T.scal && !$('#tv-dice').hidden)), 'tv-chatab': () => { apriAssistente(false); apriScaletta(false); apriSchedaTab(false); },
       'tv-assist': () => apriAssistente(!(T.asst && !$('#tv-dice').hidden)), 'tv-fine': () => { location.hash = '#/fine-sessione'; }, 'tv-schtab': () => apriSchedaTab(true),
       'tv-bottino': () => dlgConsegna(), 'tv-ricevuti': () => dlgRicevuti(),
-      'tv-porta': () => porta(T.vista), 'tv-esci': () => { location.hash = '#/'; },
+      'tv-porta': a => sceltaPorta(T.vista, a), 'tv-esci': () => { location.hash = '#/'; },
       'tv-pagine': () => pannelloMappe($('#tv-pages').hidden), 'tv-nuova': () => dlgNuovaScena(),
       'tv-token': () => dlgToken(), 'tv-griglia': () => dlgGriglia(),
       'tv-turno': () => apriTurno(!T.turnoEd), 'tv-schede': () => apriSchede($('#tv-sp').hidden),
@@ -2347,14 +2391,85 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     root.addEventListener('pointerout', e => { if (e.target.closest('[data-tip]')) via(); });
     root.addEventListener('pointerdown', via);
   }
-  async function porta(id) {
+  // porta i giocatori su una mappa: tutti (il party si riunisce lì) o solo quelli in «quali», gli altri restano dove sono
+  async function porta(id, quali) {
     const s = T.scene.get(id); if (!s) return;
-    // cambiando mappa il combattimento di quella vecchia finisce: sulla nuova si tira di nuovo l'iniziativa
+    const G = giocatoriTavolo().map(m => m.giocatore);
+    const vanno = quali ? quali.filter(g => G.includes(g) && scenaDi(g) !== id) : G.filter(g => scenaDi(g) !== id);
+    const tutti = !quali || G.every(g => vanno.includes(g) || scenaDi(g) === id);
+    if (quali && !vanno.length) return;
+    if (!tutti && !('divisi' in T.stato)) return toast('Per spostare solo alcuni giocatori esegui tavolo/tappa-27.sql in Supabase.', 'err');
+    const { base, dv } = tutti ? { base: id, dv: {} } : disposizione(new Map(G.map(g => [g, vanno.includes(g) ? id : scenaDi(g)])), T.stato.scena);
     const cs = scenaCombattimento();
-    if (cs && cs !== id && await svuotaTurno()) toast(`Combattimento su «${T.scene.get(cs)?.nome || 'la mappa di prima'}» finito: l'ordine del turno è stato svuotato.`);
-    chk(await SB.from('tavolo_stato').update({ scena: id }).eq('id', 1));
-    T.stato.scena = id; disegnaTop(); if (!$('#tv-pages').hidden) pannelloMappe(true);
-    toast('I giocatori ora vedono: ' + s.nome);
+    if (cs && cs !== id) {
+      if (tutti) {
+        // cambiando mappa il combattimento di quella vecchia finisce: sulla nuova si tira di nuovo l'iniziativa
+        if (await svuotaTurno()) toast(`Combattimento su «${T.scene.get(cs)?.nome || 'la mappa di prima'}» finito: l'ordine del turno è stato svuotato.`);
+      } else await esconoDalTurno(cs, vanno);
+    }
+    chk(await SB.from('tavolo_stato').update('divisi' in T.stato ? { scena: base, divisi: dv } : { scena: base }).eq('id', 1));
+    T.stato.scena = base; if ('divisi' in T.stato) T.stato.divisi = dv;
+    disegnaTop(); disegnaBarra(); if (!$('#tv-pages').hidden) pannelloMappe(true);
+    toast(tutti ? 'I giocatori ora vedono: ' + s.nome : `${vanno.map(g => voltoGioc(giocatoriTavolo().find(m => m.giocatore === g))).map(v => v.nome).join(', ')} ${vanno.length > 1 ? 'ora sono' : 'ora è'} in: ${s.nome}`);
+  }
+  // dove sta ognuno (giocatore → scena) diventa: la mappa del party e chi sta altrove. Se sulla mappa del party non resta
+  // nessuno, diventa mappa del party quella dove ce ne sono di più
+  function disposizione(dove, base) {
+    const L = [...dove.values()].filter(Boolean);
+    if (!base || !L.includes(base)) { const n = new Map(); for (const d of L) n.set(d, (n.get(d) || 0) + 1); base = [...n].sort((a, b) => b[1] - a[1])[0]?.[0] || base; }
+    const dv = {}; for (const [g, d] of dove) if (d && d !== base) dv[g] = d;
+    return { base, dv };
+  }
+  // chi lascia la mappa del combattimento esce dall'ordine del turno; gli altri continuano a combattere
+  async function esconoDalTurno(cs, gioc) {
+    const via = T.turno.filter(x => { const t = x.token && T.tok.get(x.token); return t ? t.scena === cs && gioc.includes(t.giocatore) : gioc.includes(x.giocatore); });
+    if (!via.length) return;
+    if (via.some(x => x.id === T.stato?.turno) && T.turno.length > via.length) { const r = await SB.rpc('tavolo_turno_avanti'); if (r.error) toast(r.error.message, 'err'); }
+    const r = await SB.from('tavolo_turno').delete().in('id', via.map(x => x.id)); if (r.error) return toast(r.error.message, 'err');
+    T.turno = T.turno.filter(x => !via.includes(x)); if (!T.turno.length) await svuotaTurno();
+    disegnaTurno(); disegnaToken(); manda('turno', {});
+  }
+  // la finestra «Chi porti qui?»: si apre dal 🔖 di una mappa (o da «Porta qui» in alto) accanto al pulsante
+  function sceltaPorta(id, anc) {
+    const s = T.scene.get(id); if (!s) return;
+    chiudiPop();
+    const G = giocatoriTavolo();
+    if (!G.length) return porta(id).catch(e => toast(e.message, 'err'));
+    const nomeSc = x => esc(T.scene.get(x)?.nome || 'nessuna mappa');
+    const pop = document.createElement('div'); pop.className = 'tv-pop nuovo porta'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Chi porti su questa mappa');
+    pop.innerHTML = `<div class="hd"><span class="ic" aria-hidden="true">🔖</span><div class="nm"><b>Chi porti in «${esc(s.nome)}»?</b><small>Chi non scegli resta dov'è</small></div><button type="button" class="x" data-k="chiudi" aria-label="Chiudi">✕</button></div>
+      <div class="tt"><button type="button" data-k="tutti">Tutti</button><button type="button" data-k="nessuno">Nessuno</button></div>
+      <div class="lst">${G.map(m => { const v = voltoGioc(m), qui = scenaDi(m.giocatore) === id; return `<label class="${qui ? 'qui' : ''}"><input type="checkbox" value="${esc(m.giocatore)}" ${qui ? 'checked disabled' : 'checked'}>${tondino(v, 'av')}<span class="t"><b>${esc(v.nome)}</b><small>${qui ? 'è già qui' : 'ora in «' + nomeSc(scenaDi(m.giocatore)) + '»'}</small></span></label>`; }).join('')}</div>
+      <div class="nota" hidden></div>
+      <div class="fine"><button type="button" class="tv-b pri" data-k="ok"></button><button type="button" class="tv-b sec" data-k="no">Annulla</button></div>`;
+    const sfondo = document.createElement('div'); sfondo.className = 'tv-porta-sf';
+    const via = () => { pop.remove(); sfondo.remove(); };
+    ($('.tv') || document.body).append(sfondo, pop);
+    const scelti = () => [...pop.querySelectorAll('input:not(:disabled):checked')].map(i => i.value);
+    const agg = () => {
+      const v = scelti(), ok = pop.querySelector('[data-k=ok]'); ok.disabled = !v.length; ok.textContent = `🔖 Porta qui${v.length ? ` (${v.length})` : ''}`;
+      const cs = scenaCombattimento(), nota = pop.querySelector('.nota');
+      const esce = cs && cs !== id ? v.filter(g => scenaDi(g) === cs) : [];
+      const tutti = G.every(m => v.includes(m.giocatore) || scenaDi(m.giocatore) === id);
+      nota.hidden = !esce.length;
+      if (esce.length) {
+        const nm = g => voltoGioc(G.find(m => m.giocatore === g)).nome, resta = G.filter(m => scenaDi(m.giocatore) === cs && !v.includes(m.giocatore)).map(m => nm(m.giocatore));
+        nota.textContent = tutti ? `⚔ In «${T.scene.get(cs)?.nome}» c'è un combattimento: portando tutti, finisce e l'ordine del turno si svuota.` : `⚔ In «${T.scene.get(cs)?.nome}» c'è un combattimento: ${esce.map(nm).join(', ')} ${esce.length > 1 ? 'escono' : 'esce'} dall'ordine del turno${resta.length ? `, ${resta.join(', ')} ${resta.length > 1 ? 'continuano' : 'continua'} a combattere` : ''}.`;
+      }
+    };
+    pop.querySelectorAll('input').forEach(i => i.onchange = agg); agg();
+    pop.querySelector('[data-k=tutti]').onclick = () => { pop.querySelectorAll('input:not(:disabled)').forEach(i => i.checked = true); agg(); };
+    pop.querySelector('[data-k=nessuno]').onclick = () => { pop.querySelectorAll('input:not(:disabled)').forEach(i => i.checked = false); agg(); };
+    pop.querySelector('[data-k=chiudi]').onclick = pop.querySelector('[data-k=no]').onclick = via; sfondo.onclick = via;
+    pop.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); via(); } });
+    pop.querySelector('[data-k=ok]').onclick = async () => { const v = scelti(); if (!v.length) return; via(); await porta(id, v).catch(e => toast(e.message, 'err')); };
+    // accanto al pulsante (sul telefono è un foglio che sale dal basso, lo fa il CSS)
+    if (anc && !matchMedia('(max-width:600px)').matches) {
+      const r = anc.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+      pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right + 8 + w > innerWidth ? r.left - w + r.width : r.right + 8)) + 'px';
+      pop.style.top = Math.max(8, Math.min(innerHeight - h - 8, r.bottom + 6)) + 'px';
+    }
+    pop.querySelector('[data-k=ok]').focus();
   }
 
   /* ---------- pannello delle mappe (DM): si preparano prima e si cambia al volo ---------- */
@@ -2437,12 +2552,16 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     if (!apri) { T.trascMappe = false; p.hidden = true; return; }
     if (T.trascMappe) return;
     chiudiPop();
-    const sc = scena(), att = T.stato.scena, q = p.querySelector('input[type=search]')?.value || '';
-    const card = s => `<div class="tv-card ${s.id === T.vista ? 'cur' : ''}" role="button" tabindex="0" data-id="${s.id}"><span class="im" data-mini="${s.id}"></span>${s.id === att ? '<span class="seg" title="I giocatori sono qui"></span>' : ''}
-      <span class="nm">${esc(s.nome)}</span><span class="acts">${s.id === att ? '' : '<button type="button" data-k="porta" title="Porta qui i giocatori" aria-label="Porta qui i giocatori">🔖</button>'}<button type="button" data-k="nome" title="Rinomina" aria-label="Rinomina">✎</button><button type="button" data-k="sposta" class="sposta" title="Trascina per spostare la mappa" aria-label="Sposta la mappa">⠿</button><button type="button" data-k="via" title="Elimina" aria-label="Elimina">✕</button></span></div>`;
+    const sc = scena(), att = T.stato.scena, q = p.querySelector('input[type=search]')?.value || '', G = giocatoriTavolo(), div = partyDiviso();
+    // con il party diviso sotto ogni mappa ci sono i tondini di chi c'è
+    const qui = id => G.length ? chiSu(id) : id === att ? [null] : [], tutti = id => G.length ? qui(id).length === G.length : id === att;
+    const chi = id => !div ? '' : `<span class="chi">${qui(id).map(m => tondino(voltoGioc(m))).join('') || '<small>nessuno</small>'}</span>`;
+    const card = s => `<div class="tv-card ${s.id === T.vista ? 'cur' : ''}" role="button" tabindex="0" data-id="${s.id}"><span class="im" data-mini="${s.id}"></span>${qui(s.id).length ? `<span class="seg" title="${tutti(s.id) ? 'I giocatori sono qui' : 'Qui ci sono ' + esc(qui(s.id).map(m => voltoGioc(m).nome).join(', '))}"></span>` : ''}
+      <span class="nm">${esc(s.nome)}</span>${chi(s.id)}<span class="acts">${tutti(s.id) ? '' : '<button type="button" data-k="porta" title="Porta qui i giocatori: scegli chi" aria-label="Porta qui i giocatori">🔖</button>'}<button type="button" data-k="nome" title="Rinomina" aria-label="Rinomina">✎</button><button type="button" data-k="sposta" class="sposta" title="Trascina per spostare la mappa" aria-label="Sposta la mappa">⠿</button><button type="button" data-k="via" title="Elimina" aria-label="Elimina">✕</button></span></div>`;
     p.innerHTML = `<div class="tv-ph"><div class="cur">${sc ? `<span class="ph" data-mini="${sc.id}"></span><b>${esc(sc.nome)}</b><button type="button" class="lnk" data-k="imp">⚙ Impostazioni della pagina</button>` : '<b>Mappe</b>'}</div>
+      ${div ? `<span class="diviso" title="I giocatori sono su mappe diverse: con 🔖 scegli chi portare dove">⚑ Party diviso: ${[...new Set(G.map(m => scenaDi(m.giocatore)))].map(id => `${esc(T.scene.get(id)?.nome || '?')} ${chiSu(id).length}`).join(' · ')}</span>` : ''}
       <input type="search" placeholder="Cerca…" aria-label="Cerca una mappa" value="${esc(q)}">
-      <label title="Se è spuntato, quando apri una mappa ci vanno anche i giocatori"><input type="checkbox" data-k="segui" ${segue() ? 'checked' : ''}> I giocatori mi seguono</label>
+      <label title="Se è spuntato, quando apri una mappa ci vanno anche i giocatori (tutti: se il party è diviso, si riunisce)"><input type="checkbox" data-k="segui" ${segue() ? 'checked' : ''}> I giocatori mi seguono</label>
       <button type="button" class="btn primary" data-k="nuova">+ Crea pagina</button><button type="button" class="x" data-k="chiudi" aria-label="Chiudi">✕</button></div>
       <div class="tv-pgrid">${sceneInOrdine().map(card).join('')}<button type="button" class="tv-card nuova" data-k="nuova"><span>+</span>Nuova mappa</button></div>`;
     p.hidden = false;
@@ -2459,11 +2578,11 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
       const s = T.scene.get(c.dataset.id);
       const apriMappa = async () => {
         T.vista = s.id; pannelloMappe(false); disegnaBarra(); mostraScena(true);
-        if (segue() && T.stato.scena !== s.id) await porta(s.id).catch(e => toast(e.message, 'err'));
+        if (segue() && !tutti(s.id)) await porta(s.id).catch(e => toast(e.message, 'err'));
       };
       c.onclick = e => { if (!e.target.closest('.acts')) apriMappa(); };
       c.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); apriMappa(); } };
-      const pt = c.querySelector('[data-k=porta]'); if (pt) pt.onclick = () => porta(s.id).catch(e => toast(e.message, 'err'));
+      const pt = c.querySelector('[data-k=porta]'); if (pt) pt.onclick = e => { e.stopPropagation(); sceltaPorta(s.id, pt); };
       c.querySelector('[data-k=nome]').onclick = async () => {
         const n = prompt('Nome della mappa', s.nome); if (!n?.trim()) return;
         const r = await SB.from('tavolo_scene').update({ nome: n.trim().slice(0, 80) }).eq('id', s.id).select().single(); if (r.error) return toast(r.error.message, 'err');
@@ -2475,6 +2594,8 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
         if (s.mappa) SB.storage.from(BUCKET).remove([s.mappa, miniPath(s.mappa)]).catch(() => { });
         T.scene.delete(s.id); for (const t of [...T.tok.values()]) if (t.scena === s.id) T.tok.delete(t.id);
         if (T.stato.scena === s.id) T.stato.scena = null;
+        // chi era stato portato su questa mappa torna sulla mappa del party
+        const dv = divisi(); if (Object.values(dv).includes(s.id)) { T.stato.divisi = Object.fromEntries(Object.entries(dv).filter(([, v]) => v !== s.id)); SB.from('tavolo_stato').update({ divisi: T.stato.divisi }).eq('id', 1).then(() => { }); }
         if (T.vista === s.id) { T.vista = T.stato.scena || sceneInOrdine()[0]?.id || null; mostraScena(true); }
         pannelloMappe(true); disegnaBarra();
       };
@@ -3258,7 +3379,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
   }
 
   /* ---------- menu del token (DM) ---------- */
-  function chiudiPop() { document.querySelectorAll('.tv-pop').forEach(p => p.remove()); }
+  function chiudiPop() { document.querySelectorAll('.tv-pop,.tv-porta-sf').forEach(p => p.remove()); }
   // i menu sulla mappa restano dentro lo schermo: se si allungano (grandezza, chi lo muove…) risalgono, e se non c'è posto scorrono
   function adattaPop(pop) {
     const st = pop.parentElement; if (!st) return;
