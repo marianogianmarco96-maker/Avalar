@@ -224,7 +224,7 @@ dialog.dlg.tv-side.tv-sw.tv-incol{position:relative;inset:auto;margin:0;width:10
 .tv-card .chi small{color:#b8a78a;font-size:.75rem;align-self:center}
 .tv-ph .diviso{display:flex;align-items:center;gap:6px;font-size:.88rem;color:#f2d27a;background:#f2b51d1f;border:1px solid #f2b51d55;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .tv-porta-sf{position:fixed;inset:0;z-index:29}
-.tv-pop.porta{position:fixed;z-index:30;width:300px;max-height:calc(100% - 16px)}
+.tv-pop.nuovo.porta{position:fixed;z-index:31;width:300px;max-height:calc(100% - 16px)}
 .tv-pop.porta .hd .ic{font-size:1.4rem;flex:none}
 .tv-pop.porta .lst{display:flex;flex-direction:column;padding:4px 0}
 .tv-pop.porta label{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer}
@@ -812,6 +812,7 @@ dialog.tv-pag .tv-sch .at .riga.az .tp{flex:1 1 0}
 /* in alto: nome della mappa e livello */
 .tv-chip{border-radius:12px;padding:5px 6px 5px 12px}
 .tv-liv{border-radius:12px;background:#2c1d3bdd;border-color:#b98cff55}
+.tv-mneb{cursor:pointer;background:#1d2a33e6;border-color:#9ec3d688;font:600 .85rem/1.2 var(--body)}.tv-mneb:hover{filter:brightness(1.2)}.tv-mneb span{opacity:.7}
 .tv-pgbtn{border-radius:12px;background:var(--pan);color:var(--pan-ink);border:1px solid var(--pan-b);box-shadow:var(--ombra)}
 .tv-pgbtn:hover{background:#2a211c;color:#fff}
 /* menu del token */
@@ -2324,6 +2325,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     let h = '';
     if (sc) h += `<div class="tv-chip"><button type="button" class="tv-back" data-act="tv-esci" aria-label="Esci dal tavolo" title="Esci dal tavolo">‹</button><b>${esc(sc.nome)}</b>${isDM() ? chipGiocatori(sc, att) : ''}</div>`;
     if (isDM() && sc && T.livello === 'master') h = '<div class="tv-liv" title="I token che aggiungi e sposti ora li vedi solo tu">👑 Livello Master</div>' + h;
+    if (isDM() && sc && provaNebbia() && T.muri) h += '<button type="button" class="tv-liv tv-mneb" data-act="tv-nebbia-via" title="La nebbia la vedi come i giocatori: tocca per nasconderla (solo a te)">🌫 Nebbia visibile <span aria-hidden="true">✕</span></button>';
     if (isDM()) h += `<button type="button" class="tv-pgbtn" data-act="tv-pagine" data-tip="Mappe" aria-label="Mappe">${svg('pag')}<span>Mappe</span></button>`;
     t.innerHTML = h;
   }
@@ -2335,7 +2337,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
       'tv-scaletta': () => apriScaletta(!(T.scal && !$('#tv-dice').hidden)), 'tv-chatab': () => { apriAssistente(false); apriScaletta(false); apriSchedaTab(false); },
       'tv-assist': () => apriAssistente(!(T.asst && !$('#tv-dice').hidden)), 'tv-fine': () => { location.hash = '#/fine-sessione'; }, 'tv-schtab': () => apriSchedaTab(true),
       'tv-bottino': () => dlgConsegna(), 'tv-ricevuti': () => dlgRicevuti(),
-      'tv-porta': a => sceltaPorta(T.vista, a), 'tv-esci': () => { location.hash = '#/'; },
+      'tv-porta': a => sceltaPorta(T.vista, a), 'tv-nebbia-via': () => cambiaMostraNebbia(false), 'tv-esci': () => { location.hash = '#/'; },
       'tv-pagine': () => pannelloMappe($('#tv-pages').hidden), 'tv-nuova': () => dlgNuovaScena(),
       'tv-token': () => dlgToken(), 'tv-griglia': () => dlgGriglia(),
       'tv-turno': () => apriTurno(!T.turnoEd), 'tv-schede': () => apriSchede($('#tv-sp').hidden),
@@ -2345,7 +2347,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     };
   }
   // livelli come su Roll20: Segnalini (li vedono tutti) e Master (solo il DM). Si lavora su uno alla volta
-  function livello(l) { T.livello = l; chiudiPop(); const sl = document.querySelector('dialog.tv-side [name=liv]'); if (sl) sl.value = l; disegnaRail(); disegnaTop(); disegnaToken(); }
+  function livello(l) { T.livello = l; chiudiPop(); const sl = document.querySelector('dialog.tv-side [name=liv]'); if (sl) sl.value = l; disegnaRail(); disegnaTop(); disegnaToken(); disegnaMuri(); }
   function strumento(t) {
     const prima = T.tool; T.tool = t; if (T.mira && t !== 'muovi') fineMira();
     // le barre degli strumenti del DM stanno in alto a sinistra: chiudo i pannelli che le coprirebbero
@@ -2465,8 +2467,10 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     pop.querySelector('[data-k=ok]').onclick = async () => { const v = scelti(); if (!v.length) return; via(); await porta(id, v).catch(e => toast(e.message, 'err')); };
     // accanto al pulsante (sul telefono è un foglio che sale dal basso, lo fa il CSS)
     if (anc && !matchMedia('(max-width:600px)').matches) {
-      const r = anc.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
-      pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right + 8 + w > innerWidth ? r.left - w + r.width : r.right + 8)) + 'px';
+      // sotto il pulsante, senza finire sopra la chat né sulla sua linguetta
+      const r = anc.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, stg = $('.tv-stage')?.getBoundingClientRect();
+      const dx = stg && stg.width > w + 40 ? stg.right - 28 : innerWidth - 8;
+      pop.style.left = Math.max(8, Math.min(dx - w, r.left)) + 'px';
       pop.style.top = Math.max(8, Math.min(innerHeight - h - 8, r.bottom + 6)) + 'px';
     }
     pop.querySelector('[data-k=ok]').focus();
@@ -2896,7 +2900,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     });
     // il cerchio del pennello della maschera segue il mouse
     st.addEventListener('pointermove', e => {
-      if (provaNebbia() && !T.drag) { T.provaPt = mondo(st, e); programmaMaschera(); }
+      if (provaMouse() && !T.drag) { T.provaPt = mondo(st, e); programmaMaschera(); }
       const on = isDM() && T.tool === 'maschera' && T.mforma === 'pennello' && e.pointerType === 'mouse';
       if (!on && !T.pcur) return;
       T.pcur = on ? mondo(st, e) : null; disegnaRighelli();
@@ -5079,7 +5083,16 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
   const chiuso = m => !m.porta || !m.aperta;
   // il DM vede la nebbia come la maschera: sopra la mappa, con la sua opacità
   // «Prova la nebbia» (DM, strumento Muri): la vede come un giocatore, da dove punta il mouse, anche se la nebbia è ancora spenta
-  const provaNebbia = () => isDM() && !!T.provaNebbia && T.tool === 'muri';
+  // «Mostra la nebbia» (solo DM): resta accesa anche fuori da Muri, finché non la spegne; in Muri si guarda dal mouse
+  const MOSTRA = 'tavolo-mostra-nebbia';
+  const mostraNebbia = () => { if (T.provaNebbia == null) { try { T.provaNebbia = localStorage.getItem(MOSTRA) === '1'; } catch { T.provaNebbia = false; } } return T.provaNebbia; };
+  function cambiaMostraNebbia(on) {
+    T.provaNebbia = on; try { localStorage.setItem(MOSTRA, on ? '1' : '0'); } catch { }
+    if (on && !T.provaPt) { const st = $('#tv-stage')?.getBoundingClientRect(); if (st) T.provaPt = { x: (st.width / 2 - T.view.x) / T.view.z, y: (st.height / 2 - T.view.y) / T.view.z }; }
+    programmaMaschera(); disegnaTop(); barraMaschera();
+  }
+  const provaNebbia = () => isDM() && mostraNebbia();
+  const provaMouse = () => provaNebbia() && T.tool === 'muri';
   const nebbiaQui = sc => (!!sc?.visuale || provaNebbia()) && !!T.muri;
   function distSeg(px, py, s) {
     const vx = s[2] - s[0], vy = s[3] - s[1], l2 = vx * vx + vy * vy, q = l2 ? clamp(((px - s[0]) * vx + (py - s[1]) * vy) / l2, 0, 1) : 0;
@@ -5143,7 +5156,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
   // chi guarda: per il giocatore i suoi token (con la vista di gruppo anche quelli dei compagni), per il DM tutti quelli dei giocatori
   function occhi(sc) {
     const tutti = isDM() || sc.vista_condivisa, d = T.drag;
-    const pv = provaNebbia() && T.provaPt ? [{ id: 'prova', x: clamp(T.provaPt.x, 0, sc.larghezza), y: clamp(T.provaPt.y, 0, sc.altezza), r: 0 }] : [];
+    const pv = provaMouse() && T.provaPt ? [{ id: 'prova', x: clamp(T.provaPt.x, 0, sc.larghezza), y: clamp(T.provaPt.y, 0, sc.altezza), r: 0 }] : [];
     return pv.concat([...T.tok.values()].filter(t => t.scena === sc.id && t.giocatore && !t.nascosto && (tutti || t.giocatore === T.me.giocatore)).map(t => {
       const l = t.misura * sc.griglia;
       let x = t.x + l / 2, y = t.y + l / 2;
@@ -5199,7 +5212,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     } else g.fillStyle = '#000';
     g.fill(); g.restore();
   }
-  const chiaveVista = sc => [sc.id, sc.visuale, provaNebbia(), sc.nebbia, sc.cono, sc.esplora, sc.vista_condivisa, sc.griglia, sc.metri, sc.larghezza, sc.altezza, T.wver, isDM(), T.esp?.v, nebbiaQui(sc) ? occhi(sc).map(o => `${o.id}:${Math.round(o.x)}:${Math.round(o.y)}:${Math.round(o.r)}`).join() : ''].join('|');
+  const chiaveVista = sc => [sc.id, sc.visuale, provaNebbia(), provaMouse(), sc.nebbia, sc.cono, sc.esplora, sc.vista_condivisa, sc.griglia, sc.metri, sc.larghezza, sc.altezza, T.wver, isDM(), T.esp?.v, nebbiaQui(sc) ? occhi(sc).map(o => `${o.id}:${Math.round(o.x)}:${Math.round(o.y)}:${Math.round(o.r)}`).join() : ''].join('|');
   // le zone già viste restano in penombra: le ricorda il browser di ogni giocatore
   function esplorato(sc) {
     if (T.esp?.id === sc.id) return T.esp;
@@ -5235,7 +5248,8 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
   }
   function disegnaMuri() {
     const w = $('#tv-walls'), pb = $('#tv-porte'), sc = scena(); if (!w || !pb || !sc) return;
-    const lista = muriScena(sc), edit = isDM() && T.tool === 'muri';
+    // nel livello Master il DM vede muri e porte disegnati, e le porte si aprono e chiudono con un clic
+    const lista = muriScena(sc), edit = isDM() && (T.tool === 'muri' || T.livello === 'master');
     const porte = lista.filter(m => m.porta && (isDM() ? sc.visuale || edit : sc.visuale && inVista(m)));
     const ln = (m, c) => `<line class="${c}" x1="${m.punti[0]}" y1="${m.punti[1]}" x2="${m.punti[2]}" y2="${m.punti[3]}"/>`;
     w.innerHTML = (edit ? lista.filter(m => !m.porta).map(m => ln(m, 'mu' + (m.tipo ? ' ' + m.tipo : ''))).join('') : '') + porte.map(m => ln(m, 'po' + (m.aperta ? ' ap' : ''))).join('');
@@ -5397,7 +5411,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     b.innerHTML = `<div class="g">${sw('visuale', sc.visuale, 'Nebbia automatica', 'I giocatori vedono solo ciò che vedono i loro token: i muri fermano la vista')}</div>
       <div class="g seg">${bt('muro', 'muro', 'Muro di stanza', T.mtool === 'muro', 'Pareti delle stanze: fermano vista e passo, e con la nebbia automatica la stanza chiusa resta buia finché qualcuno non ci guarda dentro. Trascina, oppure clicca punto per punto (doppio clic o Esc per finire)')}${bt('porta', 'porta', 'Porta', T.mtool === 'porta', 'Disegna una porta sopra un muro: si aggancia al muro e da aperta lascia passare')}${bt('gomma', 'gomma', 'Gomma', T.mtool === 'gomma', 'Clicca o passa sui muri per cancellarli')}</div>
       <div class="g seg" title="Coperture: contano negli attacchi, non fanno nebbia">${bt('pieno', 'muro', 'Muro di copertura', T.mtool === 'pieno', 'Copertura totale: colonne, rocce, edifici visti da fuori. Ferma il passo e gli attacchi, ma non fa nebbia né ombra')}${bt('meta', 'muro', 'Muretto ½', T.mtool === 'meta', 'Copertura a metà (+2 CA): muretti, tavoli, botti, ringhiere. Non ferma la vista né il passo')}${bt('tre', 'muro', 'Feritoia ¾', T.mtool === 'tre', 'Copertura a tre quarti (+5 CA): feritoie, banconi alti, tronchi spessi. Non ferma la vista né il passo')}</div>
-      <div class="g">${bt('prova', 'occhio', 'Prova la nebbia', !!T.provaNebbia, 'Solo per te: vedi la nebbia come un giocatore, dal punto dove tieni il mouse. Portalo dentro e fuori da una stanza per controllare che sia chiusa bene. Si spegne uscendo da Muri')}</div>
+      <div class="g">${bt('prova', 'occhio', 'Mostra la nebbia', provaNebbia(), 'Solo per te: vedi la nebbia come i giocatori. Qui in Muri guardi dal punto dove tieni il mouse, per controllare che le stanze siano chiuse bene; fuori da Muri la vedi come la vede il party. Resta accesa finché non la spegni')}</div>
       <div class="g">${bt('griglia', 'gri', '', aggancioGriglia(), 'Aggancia i punti agli angoli delle caselle (tieni Alt per staccarli)')}${bt('annulla', 'undo', '', false, 'Annulla l\'ultimo muro', !T.mfatti.some(id => T.muri.some(m => m.id === id)))}</div>
       <div class="g sl" title="Solo per te: i giocatori la vedono sempre nera">${svg('luna')}<input type="range" class="tv-rg" data-w="tono" min="0.1" max="0.95" step="0.05" value="${tono()}" aria-label="Opacità della nebbia (solo per te)"><output data-w="tv">${Math.round(tono() * 100)}%</output></div>
       <div class="g">${sw('cono', sc.cono !== false, 'Cono d\'ombra', 'Acceso: i muri proiettano l\'ombra e non si vede cosa c\'è dietro. Spento: restano buie solo le stanze chiuse in cui il token non è')}${sw('esplora', sc.esplora !== false, 'Zone viste', 'I posti già visti restano in penombra')}${sw('vista_condivisa', !!sc.vista_condivisa, 'Vista di gruppo', 'Ogni giocatore vede anche ciò che vedono i compagni')}</div>
@@ -5420,10 +5434,8 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
       else if (k === 'annulla') { const id = [...T.mfatti].reverse().find(i => T.muri.some(m => m.id === i)), m = T.muri.find(x => x.id === id); if (m) { T.mfatti = T.mfatti.filter(i => i !== id); await cancellaMuro(m); await chiudiVarco(id); } }
       else if (k === 'claude') return chiediCoperture(sc);
       else if (k === 'prova') {
-        T.provaNebbia = !T.provaNebbia;
-        if (T.provaNebbia && !T.provaPt) { const st = $('#tv-stage').getBoundingClientRect(); T.provaPt = { x: (st.width / 2 - T.view.x) / T.view.z, y: (st.height / 2 - T.view.y) / T.view.z }; }
-        programmaMaschera();
-        if (T.provaNebbia) toast(sc.visuale ? 'Prova della nebbia: muovi il mouse sulla mappa, vedi da lì come un giocatore.' : 'Prova della nebbia: la vedi solo tu, i giocatori no finché non accendi «Nebbia automatica». Muovi il mouse sulla mappa.');
+        cambiaMostraNebbia(!provaNebbia());
+        if (T.provaNebbia) toast(sc.visuale ? 'Nebbia visibile: resta così finché non la spegni. Qui in Muri guardi dal mouse, fuori la vedi come il party.' : 'Nebbia visibile solo a te: i giocatori non la vedono finché non accendi «Nebbia automatica».');
       }
       else if (k === 'dimentica') {
         if (!await ask('Le zone già esplorate tornano buie per tutti i giocatori. Continuare?', { ok: 'Dimentica', title: 'Zone viste' })) return;
