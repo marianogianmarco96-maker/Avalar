@@ -4892,8 +4892,8 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     if (nebbia) {
       // nebbia automatica: tutto buio, tranne ciò che vedono i token (e, in penombra, ciò che hanno già visto)
       g.fillStyle = NERO; g.fillRect(0, 0, sc.larghezza, sc.altezza);
-      const segs = muriScena(sc).filter(m => chiuso(m) && !m.tipo).map(m => m.punti), cono = sc.cono !== false;
-      const viste = occhi(sc).map(o => cono ? { ...o, pts: poligono(o, segs, sc) } : { ...o, ombre: ombre(o, segs, sc) });
+      const segs = muriScena(sc).filter(m => chiuso(m) && !m.tipo).map(m => allunga(m.punti, tolleranza(sc))), cono = sc.cono !== false;
+      const viste = occhi(sc).map(o => cono ? { ...o, pts: poligono(o, segs, sc) } : { ...o, zona: zona(o, segs, sc) });
       g.globalCompositeOperation = 'destination-out';
       if (!isDM() && sc.esplora !== false) {
         const e = esplorato(sc); segnaEsplorato(e, viste);
@@ -5186,21 +5186,75 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     }
     return pts;
   }
-  // senza cono d'ombra: dietro ogni muro c'è la sua «ombra», e resta buio solo dove se ne sommano un numero dispari
-  // (dentro una stanza chiusa vista da fuori, o fuori dalla stanza vista da dentro); dietro la stanza si torna a vedere
-  function ombre(o, segs, sc) {
-    const K = 4 * (sc.larghezza + sc.altezza), R = o.r || Infinity, fuori = (x, y) => { const l = Math.hypot(x - o.x, y - o.y) || 1; return [x + (x - o.x) / l * K, y + (y - o.y) / l * K]; };
-    return segs.filter(m => !o.r || distSeg(o.x, o.y, m) < R).map(([ax, ay, bx, by]) => [ax, ay, bx, by, ...fuori(bx, by), ...fuori(ax, ay)]);
+  // i muri disegnati a mano spesso non si toccano per pochi pixel: li allungo un poco, così la stanza resta chiusa
+  const tolleranza = sc => Math.max(4, (sc.griglia || 70) * 0.08);
+  function allunga([ax, ay, bx, by], e) {
+    const l = Math.hypot(bx - ax, by - ay); if (!l) return [ax, ay, bx, by];
+    const ux = (bx - ax) / l * e, uy = (by - ay) / l * e; return [ax - ux, ay - uy, bx + ux, by + uy];
+  }
+  // senza cono d'ombra: il token vede tutta la zona in cui si trova (la stanza, o il fuori se è all'aperto);
+  // le stanze chiuse in cui non è restano buie, anche quelle che confinano con altre stanze.
+  // Muri disegnati su una griglia piccola, poi un riempimento a partire dal token.
+  function zona(o, segs, sc) {
+    const k = Math.min(1, 768 / Math.max(sc.larghezza, sc.altezza)), W = Math.max(1, Math.ceil(sc.larghezza * k)), H = Math.max(1, Math.ceil(sc.altezza * k));
+    const chiave = sc.id + '|' + W + 'x' + H + '|' + segs.map(q => q.map(Math.round).join(',')).join(';');
+    let z = T.zone;
+    if (!z || z.chiave !== chiave) {
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.setTransform(k, 0, 0, k, 0, 0);
+      g.lineCap = 'round'; g.lineWidth = Math.max(2 / k, tolleranza(sc)); g.strokeStyle = '#000'; g.beginPath();
+      for (const q of segs) { g.moveTo(q[0], q[1]); g.lineTo(q[2], q[3]); }
+      g.stroke();
+      const d = g.getImageData(0, 0, W, H).data, muro = new Uint8Array(W * H);
+      for (let i = 0; i < W * H; i++) muro[i] = d[i * 4 + 3] > 40 ? 1 : 0;
+      z = T.zone = { chiave, W, H, k, muro, gonfia: Math.max(1, Math.ceil(g.lineWidth * k / 2) + 1), riemp: new Map() };
+    }
+    const { W: w, H: h, muro } = z;
+    // il punto di partenza: la casella del token, o la più vicina libera se il token sta proprio sul muro
+    let cx = clamp(Math.floor(o.x * z.k), 0, w - 1), cy = clamp(Math.floor(o.y * z.k), 0, h - 1);
+    if (muro[cy * w + cx]) {
+      let best = null;
+      for (let r = 1; r <= 6 && !best; r++) for (let dy = -r; dy <= r && !best; dy++) for (let dx = -r; dx <= r; dx++) { const x = cx + dx, y = cy + dy; if (x >= 0 && y >= 0 && x < w && y < h && !muro[y * w + x]) { best = [x, y]; break; } }
+      if (best) [cx, cy] = best;
+    }
+    const start = cy * w + cx;
+    // più token nella stessa zona: il riempimento si fa una volta sola
+    let tela = [...z.riemp.values()].find(r => r.celle[start])?.tela;
+    if (!tela) {
+      const celle = new Uint8Array(w * h), coda = new Int32Array(w * h); let a = 0, b = 0;
+      if (!muro[start]) { celle[start] = 1; coda[b++] = start; }
+      while (a < b) {
+        const i = coda[a++], x = i % w;
+        if (x > 0 && !celle[i - 1] && !muro[i - 1]) { celle[i - 1] = 1; coda[b++] = i - 1; }
+        if (x < w - 1 && !celle[i + 1] && !muro[i + 1]) { celle[i + 1] = 1; coda[b++] = i + 1; }
+        if (i >= w && !celle[i - w] && !muro[i - w]) { celle[i - w] = 1; coda[b++] = i - w; }
+        if (i < w * (h - 1) && !celle[i + w] && !muro[i + w]) { celle[i + w] = 1; coda[b++] = i + w; }
+      }
+      // la zona si allarga sopra i suoi muri, così le pareti della stanza si vedono
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'), img = g.createImageData(w, h), px = img.data, G = z.gonfia;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = y * w + x; let on = celle[i];
+        if (!on && muro[i]) for (let dy = -G; dy <= G && !on; dy++) for (let dx = -G; dx <= G; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < w && Y < h && celle[Y * w + X]) { on = 1; break; } }
+        if (on) px[i * 4 + 3] = 255;
+      }
+      g.putImageData(img, 0, 0); tela = c;
+      if (z.riemp.size > 12) z.riemp.clear();
+      z.riemp.set(start, { celle, tela });
+    }
+    return tela;
   }
   // toglie dalla tela la zona vista (con la vista limitata, sfumata verso il bordo)
   function buca(g, o) {
-    if (o.ombre) {
-      const R = o.r || Infinity, x0 = Math.max(0, o.x - R), y0 = Math.max(0, o.y - R), x1 = Math.min(1e7, o.x + R), y1 = Math.min(1e7, o.y + R);
-      g.save(); g.beginPath(); g.rect(x0, y0, Math.min(x1 - x0, 1e7), Math.min(y1 - y0, 1e7));
-      for (const q of o.ombre) { g.moveTo(q[0], q[1]); for (let i = 2; i < 8; i += 2) g.lineTo(q[i], q[i + 1]); g.closePath(); }
-      if (o.r) { g.clip('evenodd'); const gr = g.createRadialGradient(o.x, o.y, o.r * 0.8, o.x, o.y, o.r); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(o.x, o.y, o.r, 0, Math.PI * 2); g.fill(); }
-      else { g.fillStyle = '#000'; g.fill('evenodd'); }
-      g.restore(); return;
+    if (o.zona) {
+      const sc = scena(), W = sc?.larghezza || o.zona.width, H = sc?.altezza || o.zona.height;
+      if (!o.r) { g.drawImage(o.zona, 0, 0, W, H); return; }
+      // vista limitata: la zona, sfumata verso il bordo del raggio
+      const c = document.createElement('canvas'); c.width = o.zona.width; c.height = o.zona.height;
+      const h = c.getContext('2d'), kx = c.width / W; h.drawImage(o.zona, 0, 0); h.globalCompositeOperation = 'destination-in';
+      const gr = h.createRadialGradient(o.x * kx, o.y * kx, o.r * 0.8 * kx, o.x * kx, o.y * kx, o.r * kx); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      h.fillStyle = gr; h.fillRect(0, 0, c.width, c.height);
+      g.drawImage(c, 0, 0, W, H); return;
     }
     if (o.pts.length < 6) return;
     g.save(); g.beginPath(); g.moveTo(o.pts[0], o.pts[1]);
