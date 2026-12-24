@@ -1012,3 +1012,40 @@ input[type=time]{padding:8px 10px;border:1px solid var(--line2);background:var(-
 :root[data-theme=dark] :is(input[type=time],input[type=date]){color-scheme:dark}
 @media (min-width:821px){.man-full{left:var(--sbw);top:0!important;bottom:0!important}html.man-open #tools{display:block}}
 @media (min-width:821px){#access{margin-left:calc(var(--sbw) + 16px)!important;margin-right:16px!important}}
+/* Home del DM: il luogo della prossima scena a tutta pagina, i quattro passi appoggiati sopra */
+#view:has(.hd-top){--hl:48px;padding:0 0 64px!important}.page:has(>.hd-top){max-width:none!important;padding:0}
+.page:has(>.hd-top)>:not(.hd-top){margin-left:var(--hl)!important;margin-right:var(--hl)!important}
+.hd-top{position:relative;isolation:isolate;overflow:hidden;margin:0 0 34px;padding:44px var(--hl) 36px;min-height:min(86vh,820px);display:grid;grid-template:"t a" auto ". ." 1fr "p p" auto/minmax(0,1fr) auto;gap:20px 32px;background:#121116;color:#edebf2}
+.hd-foto{position:absolute;inset:0;z-index:-2;background:var(--im) 50% 40%/cover;animation:hdfoto 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hdfoto{from{opacity:0;transform:scale(1.04)}}
+.hd-top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f0e13e0,#0f0e1380 38%,transparent 68%),linear-gradient(0deg,#0f0e13 4%,#0f0e13c4 32%,transparent 62%),linear-gradient(180deg,#0f0e1399,transparent 22%)}
+.hd-top .acts{grid-area:a;display:flex;gap:10px;align-items:flex-start}
+.hd-ti{grid-area:t;padding-top:clamp(0px,7vh,70px);text-shadow:0 2px 18px #000a}
+.hd-ti small{font:500 1.35rem/1.2 var(--title);color:#e6c274}
+.hd-ti h1,:root[data-theme=dark] .hd-ti h1{margin:6px 0 12px;max-width:13ch;font:500 clamp(2.6rem,5.4vw,5rem)/1.04 var(--title);color:#f3e3bd}
+.hd-ti p{margin:0;font-size:1.2rem;color:#edebf2}.hd-ti .hd-cambia{color:#f0cd80}
+.hd-luogo{grid-column:2;grid-row:2;align-self:end;text-align:right;color:#edebf2!important;text-decoration:none!important;text-shadow:0 1px 10px #000}
+.hd-luogo small{display:block;font-size:1rem;color:#d8d4e0}.hd-luogo b{font:500 1.35rem/1.25 var(--title)}.hd-luogo:hover b{color:#f0cd80}
+.hd-top .hd-passi{grid-area:p;background:#121116d9;border-color:#ffffff26;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 34px;align-items:center;padding:24px 34px}
+.hd-top .hd-passi .row{margin:0;flex-direction:column;align-items:stretch;gap:10px;flex-wrap:nowrap}
+.hd-top .hd-passi .es{height:84px;margin-bottom:4px}.hd-top .hd-passi .es>span{width:58px;height:67px;background:#4a4553;color:#b9b5c4}.hd-top .hd-passi li .es>span::before{background:#17151b}
+.hd-top .hd-passi li.ora .es>span{width:73px;height:84px;background:#d6aa57;color:#e6c274}.hd-top .hd-passi li.ora .es>span::before{background:#2e2615}
+.hd-top .hd-passi li.ok .es>span{background:#6fb7c0;color:#6fb7c0}
+.hd-top .hd-passi small{color:#b9b5c4}.hd-top .hd-passi li.ora b{color:#e6c274}
+.hd-top .btn:not(.primary){background:#8a7650;color:#f0dfb8}.hd-top .btn:not(.primary)::before{background:#1b1920}
+@media (max-width:1150px){.hd-top .hd-passi{grid-template-columns:minmax(0,1fr)}.hd-top .hd-passi .row{flex-direction:row;justify-content:center}}
+@media (max-width:1240px){#view:has(.hd-top){--hl:32px}}
+@media (max-width:820px){
+  #view:has(.hd-top){--hl:18px;padding-bottom:20px!important}
+  .hd-top{margin:0 0 24px;padding:0 var(--hl) 6px;min-height:0;grid-template:"t" minmax(300px,46vh) "l" auto "p" auto/minmax(0,1fr);gap:14px}
+  .hd-foto{bottom:auto;height:calc(46vh + 90px);min-height:390px}
+  .hd-top::after{height:calc(46vh + 90px);min-height:390px;bottom:auto;background:linear-gradient(0deg,#121116 2%,#121116b3 34%,#12111633 70%,#12111699)}
+  .hd-top .acts{display:none}.hd-ti{align-self:end;padding:0}.hd-ti h1{max-width:none}.hd-ti p{font-size:1.1rem}
+  .hd-luogo{grid-area:l;text-align:left;display:none}
+}
+@media (max-width:760px){.hd-top .hd-passi{padding:18px}.hd-top .hd-passi .row{flex-direction:column}.hd-top .hd-passi li .es{height:62px;margin:0}.hd-top .hd-passi li .es>span{width:48px;height:55px}.hd-top .hd-passi li.ora .es>span{width:54px;height:62px}}
+@media (prefers-reduced-motion:reduce){.hd-foto{animation:none}}
+.hd-ti h1.lu,:root[data-theme=dark] .hd-ti h1.lu{max-width:20ch;font-size:clamp(2.1rem,3.8vw,3.5rem)}
+.hd-a .card{margin:0}
+@media (max-width:1150px){.hd-b{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:821px) and (max-width:1240px){header.top .brand b{font-size:1.25rem}}
