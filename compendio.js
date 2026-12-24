@@ -155,7 +155,7 @@ dialog.dlg.cp-sheet form{padding:18px 22px}
 .cp-search input[type=search]:focus{box-shadow:0 0 0 3px #c9a24b33,0 0 22px #c9a24b22}
 .cp-sp tbody tr[data-cp-open] td:first-child{box-shadow:inset 3px 0 0 var(--tc)}
 .cp-sp .sch{display:inline-flex;align-items:center;gap:7px;color:var(--tc);font-weight:600}
-.cp-sp .sch::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--tc);box-shadow:0 0 8px var(--tc)}
+.cp-sp .sch::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--tc)}
 .cp-sp tbody tr[data-cp-open]:hover td,.cp-sp tbody tr[data-cp-open]:focus-visible td{background:color-mix(in srgb,var(--tc) 10%,var(--paper2))}
 .cp-sp tr.sep td{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 18%,var(--paper2)),var(--paper2) 60%);padding:10px 12px;color:var(--oro);font-size:1rem;border-top:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
 :root[data-theme=dark] .cp-sp tr.sep td{color:var(--gold2)}

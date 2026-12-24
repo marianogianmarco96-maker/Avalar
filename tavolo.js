@@ -52,6 +52,8 @@
 .tv-efx .ef-fuoco .base{animation:tvEfLuce 1.3s ease-in-out infinite}
 .tv-efx .ef-oscurita .base{animation:tvEfLuce 5s ease-in-out infinite}
 .tv-efx.fermo *{animation:none!important}
+.tv-world.muove{will-change:transform}
+.tv-world.muove .tv-efx *{animation-play-state:paused!important}
 .tv-efx .sel circle.man{fill:#e6c274;stroke:#121116;stroke-width:3}
 .tv-efx text{font:700 15px var(--body);fill:#fff;paint-order:stroke;stroke:#000c;stroke-width:4px}
 @keyframes tvEfSu{0%{transform:translateY(0) scale(1);opacity:0}12%{opacity:1}100%{transform:translateY(calc(var(--d) * -1)) scale(.35);opacity:0}}
@@ -765,7 +767,7 @@ dialog.tv-pag .tv-sch .at .riga.az .tp{flex:1 1 0}
 .tv-pick button small{color:var(--mute);font-size:.75rem}
 /* ---- aspetto: pannelli di vetro scuro, cursori, zoom e barra della maschera ---- */
 .tv{--pan:#121116e6;--pan2:#221f28;--pan-b:#e6c2742b;--pan-ink:#edebf2;--pan-mute:#a39faf;--acc:#8a2f3d;--acc2:#a3404e;--ombra:0 12px 32px #000000a6,inset 0 1px 0 #ffffff0f}
-.tv-tdp,.tv-sp,.tv-mbar,.tv-zoom,.tv-chip,.tv-liv{background:var(--pan);border:1px solid var(--pan-b);box-shadow:var(--ombra);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1)}
+.tv-tdp,.tv-sp,.tv-mbar,.tv-zoom,.tv-chip,.tv-liv{background:var(--pan);border:1px solid var(--pan-b);box-shadow:var(--ombra);}
 .tv-tdp,.tv-sp{border-radius:0;overflow:hidden}
 .tv-tdp .hd,.tv-th{background:linear-gradient(#ffffff0a,#ffffff00);border-bottom:1px solid #ffffff14}
 .tv-tdp .hd b,.tv-th b{font:600 .86rem/1.2 var(--display);color:var(--gold2)}
@@ -993,7 +995,7 @@ dialog.dlg.tv-side.tv-sw.tv-scuro{background:#17151b;color:#edebf2;border-color:
 .tv-rail .lbl{color:var(--gold2);opacity:.75}
 
 /* ordine del turno: striscia in alto */
-.tv-strip{position:absolute;left:12px;top:10px;z-index:9;display:flex;align-items:center;gap:10px;background:var(--pan);border:1px solid var(--pan-b);border-radius:0;padding:6px 8px 6px 12px;box-shadow:var(--ombra);color:var(--pan-ink);max-width:calc(100% - 340px);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tv-strip{position:absolute;left:12px;top:10px;z-index:9;display:flex;align-items:center;gap:10px;background:var(--pan);border:1px solid var(--pan-b);border-radius:0;padding:6px 8px 6px 12px;box-shadow:var(--ombra);color:var(--pan-ink);max-width:calc(100% - 340px);}
 .tv-strip[hidden]{display:none!important}
 .tv-strip .rd{display:flex;flex-direction:column;align-items:center;font:700 1.05rem/1 var(--display);color:var(--gold2);padding-right:10px;border-right:1px solid #ffffff1f;flex:none}
 .tv-strip .rd small{font:600 .74rem/1 var(--body);color:var(--pan-mute);margin-bottom:3px}
@@ -1135,7 +1137,7 @@ dialog.dlg.tv-side.tv-sw.tv-scuro{background:#17151b;color:#edebf2;border-color:
 .tv-wrap.con-turno .tv-tdp,.tv-wrap.con-turno .tv-sp{top:96px;max-height:calc(100% - 106px)}
 
 /* il pannello del turno, in basso al centro */
-.tv-hud{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:12px;background:var(--pan);border:1px solid #e6c27455;border-radius:0;padding:8px 10px 8px 8px;box-shadow:var(--ombra);color:var(--pan-ink);max-width:calc(100% - 24px);box-sizing:border-box;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tv-hud{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:12px;background:var(--pan);border:1px solid #e6c27455;border-radius:0;padding:8px 10px 8px 8px;box-shadow:var(--ombra);color:var(--pan-ink);max-width:calc(100% - 24px);box-sizing:border-box;}
 .tv-hud[hidden]{display:none!important}
 .tv-hud .fo{width:46px;height:46px;border-radius:50%;background:var(--c) center/cover no-repeat;border:3px solid var(--gold2);flex:none;display:flex;align-items:center;justify-content:center;font:700 .9rem var(--display);font-style:normal;color:#fff;box-sizing:border-box}
 .tv-hud .t{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -1158,7 +1160,7 @@ dialog.dlg.tv-side.tv-sw.tv-scuro{background:#17151b;color:#edebf2;border-color:
 .tv-hud .sh{display:none}
 .tv-hud .fz:hover,.tv-hud .fz:focus-visible{background:#d6aa5755;outline:none}
 /* menu delle azioni (Scatto, Disimpegno…): sta sopra a tutto, anche alla scheda */
-.tv-azm{position:fixed;z-index:1000;width:340px;max-width:calc(100vw - 12px);max-height:min(72vh,560px);overflow:auto;box-sizing:border-box;background:#17151bf7;color:#edebf2;border:1px solid #e6c27455;border-radius:0;box-shadow:0 12px 34px #000c;padding:6px;font:600 .86rem/1.2 var(--body);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tv-azm{position:fixed;z-index:1000;width:340px;max-width:calc(100vw - 12px);max-height:min(72vh,560px);overflow:auto;box-sizing:border-box;background:#17151bf7;color:#edebf2;border:1px solid #e6c27455;border-radius:0;box-shadow:0 12px 34px #000c;padding:6px;font:600 .86rem/1.2 var(--body);}
 .tv-azm h5{margin:8px 8px 4px;font:600 .80rem/1.3 var(--display);color:#e6c274}
 .tv-azm h5 small{letter-spacing:0;text-transform:none;font:italic 400 .76rem var(--body);color:#a39faf;margin-left:4px}
 .tv-azm .gz{display:grid;grid-template-columns:1fr 1fr;gap:2px}
@@ -1328,7 +1330,7 @@ body:has(.tv-wrap.con-hud) #toasts{bottom:var(--tv-avvisi,110px)}
 .tv-tdp .go .tv-b.pri{flex:1}
 
 /* menu del token */
-.tv-pop.nuovo{z-index:15;background:var(--pan);color:var(--pan-ink);border:1px solid var(--pan-b);border-radius:0;padding:0;width:290px;max-width:calc(100% - 12px);gap:0;overflow:hidden auto;max-height:calc(100% - 12px);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-sizing:border-box}
+.tv-pop.nuovo{z-index:15;background:var(--pan);color:var(--pan-ink);border:1px solid var(--pan-b);border-radius:0;padding:0;width:290px;max-width:calc(100% - 12px);gap:0;overflow:hidden auto;max-height:calc(100% - 12px);box-sizing:border-box}
 .tv-pop.nuovo .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#00000040;border-bottom:1px solid #ffffff14}
 .tv-pop.nuovo .hd>i{width:44px;height:44px;border-radius:50%;background:var(--c) center/cover no-repeat;border:2px solid var(--gold2);display:flex;align-items:center;justify-content:center;font:700 .95rem var(--display);font-style:normal;color:#fff;flex:none;box-sizing:border-box}
 .tv-pop.nuovo .hd .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -1743,7 +1745,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
 @keyframes tvfFade{from{opacity:0}}
 @keyframes tvfGira{to{rotate:360deg}}
 @keyframes tvfScende{0%{transform:scaleY(0);transform-origin:top;opacity:0}60%{opacity:1}100%{transform:scaleY(1);opacity:.55}}
-@keyframes tvfZoom{0%{transform:scale(3);opacity:0;filter:blur(8px)}100%{transform:scale(1);opacity:1;filter:none}}
+@keyframes tvfZoom{0%{transform:scale(3);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes tvfSale{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh);opacity:0}}
 @media (max-width:620px){.tv-festa .fnum{font-size:7rem}.tv-festa h2{font-size:1.35rem}.tv-festa .fbt button{font-size:.72rem;padding:9px 13px}}
 .tv-guida .ga.arca{padding:12px}
@@ -2711,9 +2713,18 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     T.view = { z, x: (r.width - sc.larghezza * z) / 2, y: su + (alt - sc.altezza * z) / 2 }; T.viewOk = true; applicaVista();
   }
   function applicaVista() {
-    const w = $('#tv-world'); if (w) { w.style.transform = `translate(${T.view.x}px,${T.view.y}px) scale(${T.view.z})`; w.style.setProperty('--z', T.view.z); }
-    const zp = $('#tv-zp'); if (zp) zp.textContent = Math.round(T.view.z * 100) + '%';
-    const zs = $('#tv-zs'); if (zs) { zs.style.setProperty('--p', (Math.log(T.view.z) - Z_MIN) / (Z_MAX - Z_MIN)); zs.setAttribute('aria-valuenow', Math.round(T.view.z * 100)); }
+    const w = $('#tv-world'), z = T.view.z;
+    if (w) {
+      w.style.transform = `translate(${T.view.x}px,${T.view.y}px) scale(${z})`;
+      // mentre la mappa si muove il browser sposta l'immagine già pronta, senza ridisegnarla, e gli effetti stanno fermi
+      if (!w._muove) w.classList.add('muove');
+      clearTimeout(w._muove); w._muove = setTimeout(() => { w._muove = 0; w.classList.remove('muove'); }, 180);
+    }
+    if (w && w._z !== z) {
+      w._z = z; w.style.setProperty('--z', z);
+      const zp = $('#tv-zp'); if (zp) zp.textContent = Math.round(z * 100) + '%';
+      const zs = $('#tv-zs'); if (zs) { zs.style.setProperty('--p', (Math.log(z) - Z_MIN) / (Z_MAX - Z_MIN)); zs.setAttribute('aria-valuenow', Math.round(z * 100)); }
+    }
     disegnaRighelli(); chiudiPop();
   }
   const Z_MIN = Math.log(0.05), Z_MAX = Math.log(6);
@@ -3084,12 +3095,12 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
   function svgEffetto(sc, e, sel) {
     const [, , c1, c2, c3] = EFFETTI[e.tipo] || EFFETTI.fuoco, R = raggioPx(sc, e), rnd = semeDi(e.id), id = 'ef' + String(e.id).replace(/\W/g, '');
     const quad = e.forma === 'quadrato', forma = quad ? `<rect x="${e.x - R}" y="${e.y - R}" width="${2 * R}" height="${2 * R}" rx="${R * 0.06}"/>` : `<circle cx="${e.x}" cy="${e.y}" r="${R}"/>`;
-    const n = Math.round(clamp(R * R / 700, 8, 70)), parti = [], scuro = e.tipo === 'oscurita', nube = e.tipo === 'gas' || e.tipo === 'nebbia', ki = intEff(e), op = o => Math.min(1, o * ki).toFixed(2);
+    const n = Math.round(clamp(R * R / 700, 8, matchMedia('(pointer:coarse)').matches ? 26 : 44)), parti = [], scuro = e.tipo === 'oscurita', nube = e.tipo === 'gas' || e.tipo === 'nebbia', ki = intEff(e), op = o => Math.min(1, o * ki).toFixed(2);
     // le particelle si animano in opacità (l'animazione vince sull'attributo): l'intensità le abbassa dal gruppo
     for (let i = 0; i < n; i++) {
       const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * R * 0.92, x = e.x + Math.cos(a) * d, y = e.y + Math.sin(a) * d, k = (0.6 + rnd() * 0.8) * 1.5, del = -(rnd() * 3).toFixed(2);
       if (e.tipo === 'fuoco') parti.push(`<path class="pf" style="--d:${(R * 0.2 * k).toFixed(1)}px;animation-delay:${del}s;animation-duration:${(1 + rnd()).toFixed(2)}s" d="M${x} ${y}q${-8 * k} ${-10 * k} 0 ${-26 * k}q${8 * k} ${16 * k} 0 ${26 * k}z" fill="${rnd() < 0.5 ? c2 : c1}"/>`);
-      else if (nube || scuro) parti.push(`<circle class="pg" style="--dx:${((rnd() - .5) * R * 0.35).toFixed(1)}px;--dy:${((rnd() - .5) * R * 0.35).toFixed(1)}px;animation-delay:${del * 2}s;animation-duration:${(6 + rnd() * 5).toFixed(1)}s" cx="${x}" cy="${y}" r="${(R * (0.16 + rnd() * 0.2)).toFixed(1)}" fill="${rnd() < 0.5 ? c1 : c3}" opacity="${scuro ? .9 : .5}"/>`);
+      else if (nube || scuro) parti.push(`<circle class="pg" style="--dx:${((rnd() - .5) * R * 0.35).toFixed(1)}px;--dy:${((rnd() - .5) * R * 0.35).toFixed(1)}px;animation-delay:${del * 2}s;animation-duration:${(6 + rnd() * 5).toFixed(1)}s" cx="${x}" cy="${y}" r="${(R * (0.24 + rnd() * 0.24)).toFixed(1)}" fill="url(#${id}${rnd() < 0.5 ? 'm' : 'n'})" opacity="${scuro ? .9 : .5}"/>`);
       else if (e.tipo === 'veleno' || e.tipo === 'acido') parti.push(`<circle class="pb" style="--d:${(R * 0.14 * k).toFixed(1)}px;animation-delay:${del}s;animation-duration:${(1.4 + rnd() * 1.4).toFixed(2)}s" cx="${x}" cy="${y}" r="${((3 + rnd() * 6) * k).toFixed(1)}" fill="${c1}" fill-opacity=".35" stroke="${c2}" stroke-width="2.5"/>`);
       else if (e.tipo === 'ghiaccio') parti.push(`<path class="pi" style="animation-delay:${del}s" d="M${x} ${y - 10 * k}l${4 * k} ${10 * k} ${-4 * k} ${10 * k} ${-4 * k} ${-10 * k}z" fill="${c2}" transform="rotate(${(rnd() * 360).toFixed(0)} ${x} ${y})"/>`);
       else if (e.tipo === 'fulmine' && i < n / 3) { let px = x, py = y - R * 0.3, dd = `M${px} ${py}`; for (let j = 0; j < 5; j++) { px += (rnd() - .5) * 34; py += 9 + rnd() * 14; dd += `L${px.toFixed(1)} ${py.toFixed(1)}`; } parti.push(`<path class="pl" style="animation-delay:${del}s;animation-duration:${(0.9 + rnd() * 1.6).toFixed(2)}s" d="${dd}" fill="none" stroke="${rnd() < .5 ? c1 : c2}" stroke-width="${((2 + rnd() * 2) * 1.5).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`); }
@@ -3097,9 +3108,9 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     // niente fusioni di colore né sfocature sul bordo: su Safari pesano tanto da far sparire anche i token
     const bordo = Math.max(3, R * 0.025);
     const st = scuro ? [.95, .92, .9] : nube ? [.6, .55, .5] : [.85, .7, .6];
-    return `<g class="ef ef-${e.tipo}${sel ? ' sel' : ''}" data-id="${esc(e.id)}"><defs><clipPath id="${id}c">${forma}</clipPath><radialGradient id="${id}g"><stop offset="0" stop-color="${c2}" stop-opacity="${op(st[0])}"/><stop offset=".55" stop-color="${c1}" stop-opacity="${op(st[1])}"/><stop offset="1" stop-color="${c3}" stop-opacity="${op(st[2])}"/></radialGradient><filter id="${id}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${(R * 0.06).toFixed(1)}"/></filter></defs>
+    return `<g class="ef ef-${e.tipo}${sel ? ' sel' : ''}" data-id="${esc(e.id)}"><defs><clipPath id="${id}c">${forma}</clipPath><radialGradient id="${id}g"><stop offset="0" stop-color="${c2}" stop-opacity="${op(st[0])}"/><stop offset=".55" stop-color="${c1}" stop-opacity="${op(st[1])}"/><stop offset="1" stop-color="${c3}" stop-opacity="${op(st[2])}"/></radialGradient>${nube || scuro ? [['m', c1], ['n', c3]].map(([k, c]) => `<radialGradient id="${id}${k}"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}" stop-opacity=".72"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('') : ''}</defs>
       ${forma.replace('/>', ` fill="none" stroke="${c1}" stroke-width="${(bordo * 4).toFixed(1)}" opacity="${op(.25)}"/>`)}${forma.replace('/>', ` fill="none" stroke="${c1}" stroke-width="${(bordo * 2.2).toFixed(1)}" opacity="${op(.4)}"/>`)}
-      <g clip-path="url(#${id}c)"><g class="base">${forma.replace('/>', ` fill="url(#${id}g)"/>`)}</g><g opacity="${Math.min(1, ki).toFixed(2)}"${nube || scuro ? ` filter="url(#${id}f)"` : ''}>${parti.join('')}</g></g>
+      <g clip-path="url(#${id}c)"><g class="base">${forma.replace('/>', ` fill="url(#${id}g)"/>`)}</g><g opacity="${Math.min(1, ki).toFixed(2)}">${parti.join('')}</g></g>
       ${forma.replace('/>', ` fill="none" stroke="${scuro ? c2 : c1}" stroke-width="${bordo.toFixed(1)}" opacity="${op(.95)}"/>`)}
       ${roundRestanti(e) ? `<text class="dur" x="${e.x}" y="${e.y + R + Math.max(16, sc.griglia * 0.28)}" text-anchor="middle">⏳ ${roundRestanti(e)} round</text>` : ''}
       ${sel ? `<g class="sel">${forma.replace('/>', ' fill="none" stroke="#f2b51d" stroke-width="3" stroke-dasharray="10 6"/>')}<circle class="man" cx="${e.x + R}" cy="${e.y}" r="${Math.max(8, sc.griglia * 0.14)}"/><text x="${e.x + R + 14}" y="${e.y - 12}">${String((+e.m || 3).toLocaleString('it-IT'))} m</text></g>` : ''}</g>`;
@@ -3423,7 +3434,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
   function disegnaRighelli() {
     const ov = $('#tv-ov'), sc = scena(); if (!ov || !sc) return;
     const v = T.view, S = p => [v.x + p.x * v.z, v.y + p.y * v.z];
-    ov.innerHTML = percorsoTurno(sc, S) + lineeCopertura(sc, S) + [...T.rulers.values()].map(r => {
+    const disegno = percorsoTurno(sc, S) + lineeCopertura(sc, S) + [...T.rulers.values()].map(r => {
       const [a, b] = r.pts, [ax, ay] = S(a), [bx, by] = S(b);
       // regola della 5ª edizione: ogni casella, anche in diagonale, conta 1
       const cas = Math.round(Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y)) / sc.griglia), m = (cas * sc.metri).toLocaleString('it-IT', { maximumFractionDigits: 1 });
@@ -3432,6 +3443,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
         <circle cx="${ax}" cy="${ay}" r="5" fill="${col}" stroke="#000" stroke-width="1.5"/><circle cx="${bx}" cy="${by}" r="6" fill="${col}" stroke="#000" stroke-width="1.5"/>
         <text x="${bx + 12}" y="${by - 12}">${esc(lbl)}</text>`;
     }).join('') + (T.al ? quadroAllinea(T.al, v) : '') + (T.pcur && T.tool === 'maschera' && T.mforma === 'pennello' ? `<circle cx="${v.x + T.pcur.x * v.z}" cy="${v.y + T.pcur.y * v.z}" r="${(T.mraggio || sc.griglia) * v.z}" fill="none" stroke="#f2b51d" stroke-width="2" stroke-dasharray="6 4"/>` : '') + (T.tool === 'muri' && isDM() ? anteprimaMuro(v) : '');
+    if (ov._h !== disegno) ov.innerHTML = ov._h = disegno;
   }
 
   /* ---------- menu del token (DM) ---------- */
@@ -4939,13 +4951,13 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
   // gli sbuffi si muovono piano, solo dove c'è nebbia (15 volte al secondo, a metà risoluzione)
   function animaNebbia() {
     if (T.fxraf) return;
-    let ultimo = 0;
+    let ultimo = 0; const tocco = matchMedia('(pointer:coarse)').matches, passo = tocco ? 95 : 66, div = tocco ? 3 : 2;
     const giro = ora => {
       const fx = $('#tv-fogfx'), c = $('#tv-fog'), sc = scena();
       if (!fx || !c || !sc || c.hidden || !T.fxOn) { if (fx) fx.hidden = true; T.fxraf = null; return; }
       T.fxraf = requestAnimationFrame(giro);
-      if (ora - ultimo < 66) return; ultimo = ora;
-      const W = Math.max(1, Math.round(c.width / 2)), H = Math.max(1, Math.round(c.height / 2));
+      if (ora - ultimo < passo) return; ultimo = ora;
+      const W = Math.max(1, Math.round(c.width / div)), H = Math.max(1, Math.round(c.height / div));
       if (fx.width !== W || fx.height !== H) { fx.width = W; fx.height = H; }
       const g = fx.getContext('2d'), tr = trameNebbia(stileNebbia(sc)), sz = Math.max(W, H) / 1.1, t = ora / 1000;
       g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
@@ -5136,7 +5148,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     if (m.forma === 'rett') {
       m.b = p; disegnaRighelli();
       const ov = $('#tv-ov'), v = T.view, x = v.x + Math.min(m.a.x, p.x) * v.z, y = v.y + Math.min(m.a.y, p.y) * v.z;
-      if (ov) ov.insertAdjacentHTML('beforeend', `<rect x="${x}" y="${y}" width="${Math.abs(p.x - m.a.x) * v.z}" height="${Math.abs(p.y - m.a.y) * v.z}" fill="${m.svela ? '#ffffff22' : '#00000066'}" stroke="#f2b51d" stroke-width="2" stroke-dasharray="8 5"/>`);
+      if (ov) ov._h = null, ov.insertAdjacentHTML('beforeend', `<rect x="${x}" y="${y}" width="${Math.abs(p.x - m.a.x) * v.z}" height="${Math.abs(p.y - m.a.y) * v.z}" fill="${m.svela ? '#ffffff22' : '#00000066'}" stroke="#f2b51d" stroke-width="2" stroke-dasharray="8 5"/>`);
       return;
     }
     const n = m.punti.length, dx = p.x - m.punti[n - 2], dy = p.y - m.punti[n - 1];
@@ -9507,13 +9519,13 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
      diventa ⬆; sulla pagina del suo personaggio il tasto Scheda ha un riflesso dorato e la scritta sotto. Sparisce appena sale. */
   const L = { s: null, ch: null, pg: null };
   const LCSS = `#tools .ttog.lvpend{border-color:#e0c071}
-#tools .ttog.lvpend .tav,#tools .ttog.lvpend .ti{animation:lvAnello 1.6s ease-out infinite;border-radius:50%}
-#tools .ttog.lvpend .tgear{background:linear-gradient(#f3d98a,#c9a24b);color:#561820;border-color:#fff;font-weight:900;animation:lvTimbro 1.6s ease-in-out infinite}
+#tools .ttog.lvpend .tav,#tools .ttog.lvpend .ti{animation:lvAnello 1.6s ease-out 4;border-radius:50%}
+#tools .ttog.lvpend .tgear{background:linear-gradient(#f3d98a,#c9a24b);color:#561820;border-color:#fff;font-weight:900;animation:lvTimbro 1.6s ease-in-out 4}
 @keyframes lvAnello{0%{box-shadow:0 0 0 0 #e0c071}100%{box-shadow:0 0 0 11px #e0c07100}}
 @keyframes lvTimbro{0%,30%,100%{transform:scale(1)}15%{transform:scale(1.35)}}
-.schtag.lvpend{overflow:hidden;border-color:#e0c071;animation:lvAlone 2.2s ease-in-out infinite}
-.schtag.lvpend:after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff6d6cc,transparent);animation:lvRiflesso 2.2s ease-in-out infinite;pointer-events:none}
-@keyframes lvRiflesso{0%{left:-60%}55%,100%{left:130%}}
+.schtag.lvpend{overflow:hidden;border-color:#e0c071;animation:lvAlone 2.2s ease-in-out 3}
+.schtag.lvpend:after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff6d6cc,transparent);animation:lvRiflesso 2.2s ease-in-out 3;pointer-events:none}
+@keyframes lvRiflesso{0%{transform:none}55%,100%{transform:translateX(475%)}}
 @keyframes lvAlone{0%,100%{box-shadow:0 2px 8px #0004}50%{box-shadow:0 0 16px 2px #e0c071aa,0 2px 8px #0004}}
 .schlv{position:absolute;top:50px;right:12px;z-index:3;font:italic 600 .88rem/1.2 var(--body);color:#e0c071;background:#2c0f14d9;padding:3px 9px;border-radius:8px;pointer-events:none;white-space:nowrap}
 .schtag[hidden]+.schlv,.schtag.on+.schlv{display:none}

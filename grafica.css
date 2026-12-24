@@ -557,7 +557,8 @@ fieldset.visf,.dmtool .visrow{border-radius:0}
    ===================================================================== */
 .tv{--pan:#17151bf2;--pan2:#221f28;--pan-b:#3a3442;--pan-ink:#edebf2;--pan-mute:#a39faf;--acc:#8a2f3d;--acc2:#a3404e;--gold2:#e6c274;--rail-ink:#edebf2;--ombra:0 14px 34px #000a;background:#0d0c11}
 .tv-stage{background:#0d0c11 radial-gradient(ellipse at 50% 45%,#1f1c26,#0b0a0e 75%)}
-.tv svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* le icone; i disegni sulla mappa (griglia, muri, righello, effetti) hanno i loro tratti */
+.tv svg:where(:not(.tv-grid,.tv-dif,.tv-efx,.tv-fx,.tv-walls,.tv-ov)){fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tv-map{box-shadow:0 0 0 1px #000,0 20px 80px #000}
 :is(.tv,.tv-azm) .tv-b,.tv-pop .tv-b,dialog .tv-b{height:38px;border-radius:0;font-size:.95rem;font-weight:700;clip-path:var(--punta);padding:0 18px}
 :is(.tv,.tv-azm) .tv-b.pri{background:linear-gradient(#f0cd80,#cf9f45);color:#1d1508;box-shadow:none}
