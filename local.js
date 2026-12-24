@@ -447,9 +447,11 @@
      Scarica di nuovo dal server i file del sito, scavalcando le copie del browser: se qualcosa è cambiato
      ricarica la pagina con la versione nuova, altrimenti lo dice. */
   function notice(t) {
+    document.getElementById('tools')?.classList.remove('open');
     let n = document.getElementById('upnote'); if (n) n.remove();
     n = document.createElement('div'); n.id = 'upnote'; n.setAttribute('role', 'status'); n.textContent = t;
-    n.style.cssText = 'position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9999;max-width:min(520px,92vw);background:#1a181f;color:#f5e6c4;padding:10px 16px;border-radius:8px;font:15px/1.35 var(--body);box-shadow:0 4px 16px #0006;text-align:center';
+    n.style.cssText = 'position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9999;width:max-content;max-width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:#1a181f;color:#f5e6c4;border:1px solid #d6aa57;padding:10px 16px;font:15px/1.35 var(--body);box-shadow:0 4px 16px #0006;text-align:center;cursor:pointer';
+    n.onclick = () => n.remove();
     document.body.append(n); setTimeout(() => n.remove(), 7000);
   }
   async function checkUpdate(btn) {

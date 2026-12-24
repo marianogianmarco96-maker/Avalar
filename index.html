@@ -565,6 +565,8 @@ a.chip[class*=" t-"]:hover{border-color:var(--tc)}
 @media (max-width:620px){.endnav{grid-template-columns:1fr;margin-bottom:60px}.endnav a.nx{order:-1}}
 /* menu Altro */
 .moreacts{position:relative;display:inline-block}
+.moreacts[open]{z-index:40}
+.mamenu.su{top:auto;bottom:calc(100% + 6px)}
 .moreacts>summary{list-style:none}
 .moreacts>summary::-webkit-details-marker{display:none}
 .moreacts[open]>summary{border-color:var(--gold);background:var(--paper)}
@@ -1488,6 +1490,16 @@ function parseLoose(raw) {
 // pulsanti del DM meno usati, raccolti in un menu (ai giocatori non compare)
 const moreActs = html => `<details class="moreacts"><summary class="btn">Altro ▾</summary><div class="mamenu">${html}</div></details>`;
 document.addEventListener('click', e => { for (const d of document.querySelectorAll('details.moreacts[open]')) if (!d.contains(e.target) || e.target.closest('.mamenu button,.mamenu a')) d.open = false; });
+// il menu «Altro» resta sempre dentro lo schermo: si sposta di lato, e si apre verso l'alto se sotto non ci sta
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.matches?.('details.moreacts')) return;
+  const m = d.querySelector('.mamenu'); if (!m) return; m.classList.remove('su'); m.style.translate = ''; if (!d.open) return;
+  const nav = $('#nav'), fondo = nav && nav.offsetHeight && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : innerHeight, sopra = $('header.top')?.getBoundingClientRect(), tetto = sopra && sopra.width > innerWidth / 2 ? sopra.bottom : 0;
+  let r = m.getBoundingClientRect(); const s = d.getBoundingClientRect();
+  if (r.bottom > fondo - 8 && s.top - r.height - 6 > tetto) m.classList.add('su');
+  r = m.getBoundingClientRect(); const lato = innerWidth > 900 ? 0 : 12, dx = r.left < lato ? lato - r.left : r.right > innerWidth - lato ? innerWidth - lato - r.right : 0;
+  if (dx) m.style.translate = dx + 'px 0';
+}, true);
 const ongoingPill = s => s.ongoing ? ' <span class="pill warn ongoing" title="La sessione si è interrotta a metà e continua la prossima volta">in corso</span>' : '';
 const lightSession = (s, oldS) => ({
   n: s.n, title: s.title ?? oldS?.title ?? '', date: s.date ?? oldS?.date ?? '', gameDate: s.gameDate ?? oldS?.gameDate ?? '',

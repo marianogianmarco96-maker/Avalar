@@ -97,7 +97,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--gold)}
 label.f>span{font:500 1rem/1.3 var(--display);letter-spacing:0;text-transform:none;color:var(--ink2)}
 dialog.dlg{border-radius:0;border-color:var(--gold);background:var(--paper);box-shadow:0 30px 80px #000c}
-dialog.dlg::backdrop{background:#0b0a0edd}
+dialog.dlg::backdrop,dialog.segdlg::backdrop{background:#0b0a0edd}
+dialog.segdlg{box-shadow:0 30px 80px #000c}
+/* finestre più alte dello schermo: Annulla e Salva restano in vista */
+dialog.dlg form>menu:last-child{position:sticky;bottom:0;z-index:3;margin:14px -24px -20px;padding:10px 24px 16px;background:var(--paper)}
+dialog.dlg.tv-side form>menu:last-child{margin:14px -16px -14px;padding:10px 16px 14px}
+dialog.dlg.cp-sheet form>menu:last-child{margin:14px -22px -18px;padding:10px 22px 16px}
+@media (max-width:600px){dialog.dlg.tv-livd form>menu:last-child{margin:14px -16px -16px;padding:10px 16px 16px}}
+@media (max-width:620px){dialog.dlg.cp-sheet form>menu:last-child{margin:14px -16px calc(-18px - env(safe-area-inset-bottom,0px));padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}}
 dialog.dlg h3{font-size:1.4rem;color:var(--titolo)}
 .toast{border-radius:0;background:#1a181f;color:#f0dfb8;border-color:#d6aa57;font-size:.94rem;padding:8px 14px}
 .toast.err{background:#5a1c27;border-color:#c2434f;color:#fff}
@@ -1049,3 +1056,23 @@ input[type=time]{padding:8px 10px;border:1px solid var(--line2);background:var(-
 .hd-a .card{margin:0}
 @media (max-width:1150px){.hd-b{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:821px) and (max-width:1240px){header.top .brand b{font-size:1.25rem}}
+/* parola cercata e avviso sulla mappa mentre si aggiunge un segnaposto */
+#view mark{background:#d6aa5766;color:inherit;border-radius:2px;padding:0 1px}
+@media (max-width:760px){.stage .hud{left:8px;right:58px;bottom:8px;max-width:none;width:auto;white-space:normal;transform:none;padding:6px 9px;background:#0b0a0ee0;text-align:left}}
+/* finestre senza modulo dentro: il margine lo dà la finestra */
+dialog.dlg.tv-ricd,dialog.dlg.tv-poz{padding:20px 24px}
+dialog.dlg.tv-cons .tvc-h{margin:0;padding:12px 12px 12px 18px}dialog.dlg.tv-cons .tvc-h h3{margin:0}dialog.dlg.tv-cons .tvc{border-width:1px 0 0}
+#askdlg::backdrop{background:#0b0a0edd}
+:root[data-theme=dark] .pill.ispz .isp-dai{color:#f0c878}
+dialog.dlg.tv-cons .tvc .dx .btn{color:#f3e3bd}
+/* Tavolo su finestre strette con la chat aperta: la barra resta su due righe, con meno riquadri */
+.tv-hud.micro{padding:34px 12px 10px;column-gap:10px;grid-template-columns:auto minmax(104px,132px) minmax(0,1fr) auto auto}
+.tv-hud.micro .ri{width:64px;height:74px}.tv-hud.micro .fin{width:84px;height:97px;font-size:.98rem}.tv-hud.micro .fin.att b{max-width:74px;font-size:1rem}
+.tv-hud.micro .chi{padding-bottom:4px}.tv-hud.micro .chi .no{font-size:1.25rem}.tv-hud.micro :is(.pf,.ca){font-size:.98rem}
+.tv-hud.micro .mv .ba,.tv-hud.micro .mv svg,.tv-hud.micro .cs small{display:none}.tv-hud.micro .mv{font-size:.95rem}
+.tv-hud.nano :is(.ri,.mv){display:none}.tv-hud.nano{grid-template-columns:minmax(96px,120px) minmax(0,1fr) auto;grid-template-areas:"chi su fin" "chi sl fin"}
+.tv-hud.micro .cs .es{width:52px;height:60px}.tv-hud.micro .cs b{font-size:.95rem}
+@media (min-width:821px){
+  .tv-mbar{left:calc((100% - var(--dx,0px)) / 2);max-width:min(880px,calc(100% - var(--dx,0px) - 24px))}
+  .tv.gio .tv-mbar{left:calc((100% - var(--dx,0px) + 92px) / 2);max-width:min(880px,calc(100% - var(--dx,0px) - 116px))}
+}

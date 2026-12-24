@@ -244,7 +244,7 @@ dialog.dlg.tv-side.tv-sw.tv-incol{position:relative;inset:auto;margin:0;width:10
 .tv-pop.porta .fine .tv-b:disabled{opacity:.5;cursor:default}
 @media (max-width:600px){.tv-porta-sf{background:#0009}.tv-pop.porta{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-width:none;border-radius:0;max-height:85%;padding-bottom:env(safe-area-inset-bottom,0px)}.tv-ph .diviso{order:5;width:100%;justify-content:center;white-space:normal}}
 @media (hover:none){.tv-card .acts{opacity:1}}
-.tv-pop{position:absolute;z-index:8;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border:1px solid var(--gold);border-radius:0;box-shadow:0 10px 30px #000a;padding:8px;display:flex;flex-direction:column;gap:5px;min-width:190px}
+.tv-pop{position:absolute;z-index:15;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border:1px solid var(--gold);border-radius:0;box-shadow:0 10px 30px #000a;padding:8px;display:flex;flex-direction:column;gap:5px;min-width:190px}
 .tv-pop b{font-family:var(--display);color:var(--wine);padding:2px 4px 4px}
 :root[data-theme=dark] .tv-pop b{color:var(--gold2)}
 .tv-pop .btn{justify-content:flex-start}
@@ -265,15 +265,15 @@ dialog.dlg.tv-side.tv-sw.tv-incol{position:relative;inset:auto;margin:0;width:10
 .tv-pick button:hover,.tv-pick button:focus-visible{border-color:var(--gold);background:var(--paper2)}
 .tv-forme{display:grid;gap:8px;margin:10px 0}
 .tv-forme button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:0;border:1px solid var(--line2);background:var(--paper2)}
-.tv-forme button b{font-family:var(--display);color:var(--wine)}
+.tv-forme button b{font-family:var(--display);color:var(--oro)}
 .tv-forme button small{opacity:.8;line-height:1.3}
 .tv-forme button.cons{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .tv-dafoto{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:0;border:2px dashed var(--line2);background:var(--paper2);cursor:pointer;margin-bottom:8px}
-.tv-dafoto b{font-family:var(--display);color:var(--wine)}
+.tv-dafoto b{font-family:var(--display);color:var(--oro)}
 .tv-dafoto small{opacity:.8;line-height:1.3}
 .tv-dafoto.su{border-color:var(--gold);background:var(--paper)}
 .tv-dafoto.va{cursor:progress;border-style:solid;border-color:var(--gold)}
-.tv-dafoto .st{font-weight:700;font-size:.85rem;color:var(--wine)}
+.tv-dafoto .st{font-weight:700;font-size:.85rem;color:var(--oro)}
 .tv-dafoto .st:empty{display:none}
 .tv-forme button:hover,.tv-forme button:focus-visible{border-color:var(--gold)}
 .tv-pick i{width:58px;height:58px;border-radius:50%;background:var(--c,#8a2f3d) center/cover no-repeat;border:2px solid var(--c,#8a2f3d);box-shadow:0 1px 4px #0006;display:flex;align-items:center;justify-content:center;font:700 1.3rem var(--display);color:#fff;font-style:normal}
@@ -583,7 +583,7 @@ dialog.tv-sw>.rz:hover{background-color:#8a2f3d33}
 .tv-sch .trt .sw2{display:inline-flex;align-items:center;gap:3px;cursor:pointer;font:700 .78rem var(--body);padding:1px 7px;border-radius:0;border:1px solid var(--ul);color:var(--k2);vertical-align:middle;margin-left:4px}
 .tv-sch .trt .sw2 input{width:auto;margin:0;accent-color:#8a2f3d}
 .tv-sch .trt .sw2.on{background:#8a2f3d;border-color:#8a2f3d;color:#fff}
-.tv-sch .effc{display:inline-block;font:700 .7rem var(--body);padding:2px 8px;border-radius:999px;background:#b4541c1a;color:#b4541c;white-space:nowrap;vertical-align:middle}
+.tv-sch .effc{display:inline-block;font:700 .7rem var(--body);padding:2px 8px;border-radius:999px;background:#b4541c1a;color:#b4541c;max-width:100%;box-sizing:border-box;vertical-align:middle}
 .tv-sch .effc.off{opacity:.5;text-decoration:line-through}
 .tv-scuro .tv-sch .effc{color:#f0b48f}
 .tv-sch .pvr label.eff{flex:1 1 100%;flex-direction:column;align-items:stretch}.tv-sch .pvr label.eff select{width:100%}
@@ -630,9 +630,10 @@ dialog.tv-sw>.rz:hover{background-color:#8a2f3d33}
 .tv-sch .poz .pz{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:.8rem}
 .tv-sch .poz .pz span{flex:1}.tv-sch .poz .pz small{text-transform:none;letter-spacing:0;font-weight:400}
 .tv-sch .poz input{width:42px;border:1px solid var(--ul);border-radius:0}
-dialog.tv-poz menu{display:grid;gap:8px;padding:0;margin:12px 0 0}
-dialog.tv-poz menu .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
-dialog.tv-poz menu small{font-weight:400;opacity:.8}
+dialog.dlg.tv-poz menu{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch;gap:10px;padding:0;margin:14px 0 0}
+dialog.dlg.tv-poz menu .btn.ghost{grid-column:1/-1}
+dialog.tv-poz menu .btn{display:flex;flex-direction:column;align-items:center;text-align:center;height:auto;padding:10px 16px}
+dialog.tv-poz menu small{font-weight:400;color:inherit;opacity:.85}
 .tv-scuro .tv-sch .pv .pt,.tv-scuro .tv-sch .ris .rn{color:#e8a0a6}
 .tv-scuro .tv-sch .vec{background:#3a2f1a;border-color:#8a6d2a}
 .tv-sch .sez{border:2px solid var(--lin);border-radius:0;background:var(--box);padding:6px 7px 5px;min-width:0}
@@ -739,7 +740,7 @@ dialog.tv-pag .tv-sch .at .riga.az .tp{flex:1 1 0}
 .tv-sr .pp{display:flex;flex-wrap:wrap;gap:4px;max-width:110px;justify-content:flex-end}
 .tv-sr .pp i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--gold);display:block}.tv-sr .pp i.on{background:var(--gold);border-color:var(--gold)}
 .tv-sr[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(90deg,#d6aa5733,#d6aa570a);box-shadow:inset 3px 0 0 var(--gold)}
-.tv-sr:disabled{opacity:.45;cursor:not-allowed}.tv-sr:disabled .ef small{color:var(--wine);opacity:1}
+.tv-sr:disabled{opacity:.45;cursor:not-allowed}.tv-sr:disabled .ef small{color:var(--bad);opacity:1}
 .tv-sr:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .tv-go{display:block;width:100%;padding:12px;font-size:1.02rem;height:auto}
 @media (max-width:600px){dialog.dlg.tv-livd{margin:auto 0 0;width:100%;max-width:100%;border-radius:0;padding-bottom:env(safe-area-inset-bottom,0px)}dialog.dlg.tv-livd form{padding:16px}dialog.dlg.tv-livd menu{display:flex}dialog.dlg.tv-livd menu .btn{flex:1}}
@@ -1061,7 +1062,7 @@ dialog.dlg.tv-side.tv-sw.tv-scuro{background:#17151b;color:#edebf2;border-color:
 .effc.on{background:#2f5f8a;color:#eaf5ff}
 @media (max-width:760px){#tv-strip .ac [data-k=rit]{display:none}}
 #tv-strip [data-rit]{opacity:.55;outline:2px dashed #d6aa57;outline-offset:1px}.ora.rit{color:#d6aa57}
-.tv-rit{display:grid;gap:6px;margin:10px 0}.tv-rit button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:0;border:1px solid #0002;background:#fff8;text-align:left;font:inherit;cursor:pointer;min-height:44px}.tv-rit button:hover{background:#fff}
+.tv-rit{display:grid;gap:6px;margin:10px 0}.tv-rit button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:0;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:44px}.tv-rit button:hover{background:var(--scelto);border-color:var(--gold)}
 .tv-rit i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c) center/cover;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.8rem}.tv-rit span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tv-rit em{font-style:normal;opacity:.6}
 .tv-pop .fine{display:flex;gap:6px;flex-wrap:wrap}.tv-pop .fine .tv-b{flex:1 1 auto;width:auto}
 @media (prefers-reduced-motion:reduce){.tv-isp{animation:none}}
@@ -1327,7 +1328,7 @@ body:has(.tv-wrap.con-hud) #toasts{bottom:var(--tv-avvisi,110px)}
 .tv-tdp .go .tv-b.pri{flex:1}
 
 /* menu del token */
-.tv-pop.nuovo{z-index:12;background:var(--pan);color:var(--pan-ink);border:1px solid var(--pan-b);border-radius:0;padding:0;width:290px;max-width:calc(100% - 12px);gap:0;overflow:hidden auto;max-height:calc(100% - 12px);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-sizing:border-box}
+.tv-pop.nuovo{z-index:15;background:var(--pan);color:var(--pan-ink);border:1px solid var(--pan-b);border-radius:0;padding:0;width:290px;max-width:calc(100% - 12px);gap:0;overflow:hidden auto;max-height:calc(100% - 12px);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-sizing:border-box}
 .tv-pop.nuovo .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#00000040;border-bottom:1px solid #ffffff14}
 .tv-pop.nuovo .hd>i{width:44px;height:44px;border-radius:50%;background:var(--c) center/cover no-repeat;border:2px solid var(--gold2);display:flex;align-items:center;justify-content:center;font:700 .95rem var(--display);font-style:normal;color:#fff;flex:none;box-sizing:border-box}
 .tv-pop.nuovo .hd .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -1360,7 +1361,7 @@ body:has(.tv-wrap.con-hud) #toasts{bottom:var(--tv-avvisi,110px)}
 .tv-pop.nuovo .tzp .c:focus-visible,.tv-pop.nuovo .tzp .az:focus-visible{outline:2px solid var(--gold2)}
 .tv-pop.nuovo .gr button:hover,.tv-pop.nuovo .gr button:focus-visible{background:#8a2f3d88;border-color:#e6c27455;outline:none}
 .tv-pop.nuovo .gr button.via{color:#ff9d93}
-.tv-pop.tv-anello{width:0;height:0;min-width:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible;pointer-events:none;z-index:12;display:block}
+.tv-pop.tv-anello{width:0;height:0;min-width:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible;pointer-events:none;z-index:15;display:block}
 .tv-anello>*{pointer-events:auto}
 .tv-anello .rb{all:unset;pointer-events:auto;box-sizing:border-box;color:#f1ece2;font-weight:700;position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#121116ee;border:1px solid #e6c27466;box-shadow:0 6px 16px #000b;animation:tvRb .16s ease-out both}
 .tv-anello .rb span{font-size:1.25rem;line-height:1}
@@ -2400,7 +2401,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
   function strumento(t) {
     const prima = T.tool; T.tool = t; if (T.mira && t !== 'muovi') fineMira();
     // le barre degli strumenti del DM stanno in alto a sinistra: chiudo i pannelli che le coprirebbero
-    if (t === 'maschera' || t === 'allinea' || t === 'muri' || t === 'griglia' || t === 'difficile' || t === 'effetti' || t === 'segni') { const p = $('#tv-tdp'), sp = $('#tv-sp'); if (p) p.hidden = true; if (sp && !sp.hidden) apriSchede(false); }
+    if (t === 'maschera' || t === 'allinea' || t === 'muri' || t === 'griglia' || t === 'difficile' || t === 'effetti' || t === 'segni') { liberaMappa(); const p = $('#tv-tdp'), sp = $('#tv-sp'); if (p) p.hidden = true; if (sp && !sp.hidden) apriSchede(false); }
     const st = $('#tv-stage'); if (st) { st.classList.toggle('rul', ['righello', 'maschera', 'allinea', 'muri', 'difficile', 'effetti', 'segni'].includes(t)); st.classList.toggle('segni', t === 'segni'); st.classList.toggle('mano', t === 'mano'); st.classList.toggle('muri', t === 'muri'); st.classList.toggle('gmano', t === 'griglia'); }
     if (prima === 'griglia' && t !== 'griglia' && T.gm) annullaGriglia();
     if (prima === 'muri' && t !== 'muri') { T.mu = T.mdown = T.mhov = T.mgom = null; if (T.provaNebbia) programmaMaschera(); }
@@ -3267,7 +3268,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
   }
   function menuSegnalino(id, e) {
     const x = T.segn?.find(y => y.id === id), st = $('#tv-stage'); if (!x || !st) return;
-    chiudiPop();
+    chiudiPop(); liberaMappa();
     const [ic, l] = SEGNI[x.tipo] || SEGNI.punto, r = st.getBoundingClientRect(), pop = document.createElement('div'); pop.className = 'tv-pop';
     pop.innerHTML = `<b>${ic} ${esc(x.nome || l)}</b><button class="btn sm" data-k="nasc">${x.nascosto ? '👁 Rivela ai giocatori' : '🙈 Nascondi ai giocatori'}</button><button class="btn sm" data-k="mod">✏️ Modifica</button><button class="btn sm danger" data-k="via">Togli il segnalino</button>`;
     st.append(pop);
@@ -3435,6 +3436,8 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
 
   /* ---------- menu del token (DM) ---------- */
   function chiudiPop() { document.querySelectorAll('.tv-pop,.tv-porta-sf').forEach(p => p.remove()); }
+  // sul telefono la chat (con scheda, scaletta e assistente) copre la mappa: si chiude quando si apre un comando che sta sulla mappa
+  const liberaMappa = () => { if (matchMedia('(max-width:820px),(max-height:500px)').matches && $('#tv-dice') && !$('#tv-dice').hidden) apriChat(false); };
   // i menu sulla mappa restano dentro lo schermo: se si allungano (grandezza, chi lo muove…) risalgono, e se non c'è posto scorrono
   function adattaPop(pop) {
     const st = pop.parentElement; if (!st) return;
@@ -3444,7 +3447,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
   // le opzioni rapide del tasto destro
   function popRapido(e, testa, voci) {
     const st = $('#tv-stage'); if (!st || !voci.length) return;
-    chiudiPop();
+    chiudiPop(); liberaMappa();
     const r = st.getBoundingClientRect(), pop = document.createElement('div'); pop.className = 'tv-pop tv-ctx';
     pop.innerHTML = (testa ? `<b class="tt">${testa}</b>` : '') + voci.map((v, i) => v === '-' ? '<hr>' : `<button type="button" class="btn sm${v[2] ? ' danger' : ''}" data-i="${i}">${v[0]}</button>`).join('');
     st.append(pop);
@@ -3484,7 +3487,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     const t = T.tok.get(id), st = $('#tv-stage'); if (!t || !st) return;
     // anche il DM ha l'anello: il pannello completo (nome, misura, copia, elimina…) si apre da «Altro»
     if (isDM() && !pieno) return anello(t, e);
-    chiudiPop();
+    chiudiPop(); liberaMappa();
     const r = st.getBoundingClientRect(), pop = document.createElement('div'); pop.className = 'tv-pop nuovo';
     const giaIn = T.turno.find(x => x.token === t.id);
     const ft = haFoto(t), sch = schedaDi(t), imod = sch ? modC(sch.dati?.des) : 0, pf = (isDM() || puoMuovere(t)) && pfDi(t);
@@ -3602,7 +3605,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     return [q >= 1 ? 'Sembra illesa' : q > 0.5 ? 'Ferita' : q > 0.25 ? 'Gravemente ferita' : q > 0 ? 'In fin di vita' : 'A terra', q];
   }
   function popIgnoto(t, e) {
-    const st = $('#tv-stage'); if (!st) return; chiudiPop();
+    const st = $('#tv-stage'); if (!st) return; chiudiPop(); liberaMappa();
     const ig = t.ignoto, r = st.getBoundingClientRect(), sal = ig.salute ? saluteParole(t) : null;
     const pop = document.createElement('div'); pop.className = 'tv-pop nuovo tv-ign';
     const note = ig.note || [], ignote = [!ig.ca && 'CA', 'resistenze', 'attacchi'].filter(Boolean);
@@ -3668,17 +3671,17 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
   function legaChip(box, t) { box.querySelectorAll('.chip [data-z]').forEach(b => b.onclick = ev => { ev.stopPropagation(); cambiaAz(t, b.dataset.z); }); }
   function anello(t, e) {
     const st = $('#tv-stage'), el = tokEl(t.id); if (!st) return;
-    chiudiPop();
+    chiudiPop(); liberaMappa();
     const r = st.getBoundingClientRect(), tr = el ? el.getBoundingClientRect() : { left: e.clientX - 20, top: e.clientY - 20, width: 40, height: 40 };
     const tk = Math.max(16, tr.width / 2), cx = tr.left - r.left + tr.width / 2, cy = tr.top - r.top + tr.height / 2;
-    const R = Math.max(86, tk + 50), giu = cy - R - 34 < 0; // troppo in alto: l'arco va sotto
+    const R = Math.max(106, tk + 58), giu = cy - R - 34 < 0; // troppo in alto: l'arco va sotto
     const s = schedaDi(t), d = s?.dati || {}, haInc = (d.incantesimi || []).some(x => x?.nome);
     const V = [['att', 'spada', 'Attacca', 'Attacchi e azioni: poi tocca il bersaglio'], ['mag', 'stella', 'Magie', haInc ? 'Gli incantesimi della scheda' : 'Nessun incantesimo nella scheda'], ['pf', 'cuore', 'PF', 'Danni e cure'], ['sch', 'sch', 'Scheda', isDM() ? (s ? 'La sua scheda' : 'Crea la scheda') : 'La tua scheda'], ['alt', 'altro', 'Altro', isDM() ? 'Nome, misura, chi lo muove, condizioni, foto, copia, elimina…' : 'Condizioni, foto, iniziativa, nascondersi']];
     const ax = clamp(cx, R + 28, r.width - R - 28);
     const pop = document.createElement('div'); pop.className = 'tv-pop tv-anello'; pop.dataset.id = t.id;
     pop.style.left = cx + 'px'; pop.style.top = cy + 'px';
     pop.innerHTML = V.map(([k, ic, l, tit], i) => {
-      const a = (giu ? 162 - i * 36 : -162 + i * 36) * Math.PI / 180, x = ax - cx + R * Math.cos(a), y = R * Math.sin(a);
+      const a = (giu ? 180 - i * 45 : -180 + i * 45) * Math.PI / 180, x = ax - cx + R * Math.cos(a), y = R * Math.sin(a);
       const off = k === 'mag' && !haInc || k === 'sch' && !s && !isDM() || k === 'pf' && !pfDi(t);
       return `<button type="button" class="rb" data-k="${k}" style="left:${x}px;top:${y}px" title="${tit}"${off ? ' disabled' : ''}><span>${svg(ic)}</span><small>${l}</small></button>`;
     }).join('') + `<div class="sotto" style="top:${giu ? -(tk + 10) : tk + 8}px"${giu ? ' data-su' : ''}>${chipAnello(t)}${suoTurno(t) ? `<span class="fins">${puoRitardare() ? '<button type="button" class="fin rit" data-k="rit" title="Aspetta e agisci dopo un altro, in questo round">⏳ Ritarda</button>' : ''}<button type="button" class="fin" data-k="fine" title="Passa al prossimo nell'ordine del turno">Finisci il turno ▶</button></span>` : ''}</div>`;
@@ -3807,7 +3810,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     d.innerHTML = `<form method="dialog"><h3>Inquadra la foto</h3><p class="hint">Trascina la foto e usa lo zoom (o due dita) finché nel cerchio c'è la parte giusta.</p>
       <div class="vp"><img alt="" draggable="false"><i aria-hidden="true"></i><span class="vuoto">Nessuna foto: caricane una</span></div>
       <label class="zm">🔍<input type="range" min="1" max="6" step="0.01" value="1" aria-label="Zoom"></label>
-      <div class="pie"><label class="btn sm">Un'altra foto…<input type="file" accept="image/*" hidden></label><span class="sp"></span><button type="button" class="btn" value="no">Annulla</button><button type="button" class="btn prim" data-k="ok">Usa questa</button></div></form>`;
+      <div class="pie"><label class="btn sm">Altra foto…<input type="file" accept="image/*" hidden></label><span class="sp"></span><button type="button" class="btn" value="no">Annulla</button><button type="button" class="btn primary" data-k="ok">Usa questa</button></div></form>`;
     document.body.append(d); d.showModal();
     const chiudi = () => { d.close(); d.remove(); if (url) URL.revokeObjectURL(url); };
     d.addEventListener('cancel', ev => { ev.preventDefault(); chiudi(); });
@@ -5398,7 +5401,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
   }
   function menuPorta(id, e) {
     const m = T.muri?.find(x => x.id === id), st = $('#tv-stage'); if (!m || !st) return;
-    chiudiPop();
+    chiudiPop(); liberaMappa();
     const r = st.getBoundingClientRect(), pop = document.createElement('div'); pop.className = 'tv-pop';
     pop.innerHTML = `<b>🚪 Porta</b><button class="btn sm" data-k="ap">${m.aperta ? 'Chiudi' : 'Apri'}</button><button class="btn sm" data-k="bl">${m.bloccata ? '🔓 Togli la chiave' : '🔒 Chiudi a chiave'}</button><button class="btn sm danger" data-k="via">Elimina la porta</button>`;
     st.append(pop);
@@ -5870,8 +5873,8 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     const pa = portata(at); T.critico = null;
     T.mira = { sid: s.id, i: inc != null ? 0 : i, inc, liv: liv > (num(s.dati.incantesimi?.[inc]?.livello) || 0) ? liv : null, slot: liv || null, tok: tok.id, adv: sv?.adv || 0, seg: !!sv?.seg, area: pa.area, dist: pa.dist, col: pa.col, extra: new Set(inc != null ? [] : extraDi(s).filter(x => x.attivo && x.dadi).map(x => x.id)) };
     // la scheda coprirebbe la mappa: sul telefono si chiude, sul computer sparisce finché non si è scelto il bersaglio
-    if (sv?.d.open) { if (innerWidth <= 820) sv.d.close(); else { sv.d.style.visibility = 'hidden'; T.mira.d = sv.d; } }
-    strumento('muovi'); $('#tv-stage')?.classList.add('mira'); barraMira(at, tok); disegnaToken();
+    if (sv?.d.open) { if (innerWidth <= 820) sv.d.close(); else if (sv.modo !== 'chat') { sv.d.style.visibility = 'hidden'; T.mira.d = sv.d; } }
+    liberaMappa(); strumento('muovi'); $('#tv-stage')?.classList.add('mira'); barraMira(at, tok); disegnaToken();
   }
   function fineMira(dopo) {
     if (!T.mira) return; const d = T.mira.d; T.mira = null; T.copv = null; disegnaRighelli(); $('#tv-fx .area-mira')?.remove();
@@ -6540,8 +6543,8 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     if (!vedo) { h.innerHTML = ''; h._html = ''; return; }
     tokEl(t.id)?.classList.add('in-barra');
     const s = schedaDi(t), d = s?.dati || {}, comb = inCombattimento() && T.turno.some(x => x.token === t.id), a = azioniDi(t), mv = movimentoDi(t), q = mv.tot > 0 ? clamp(mv.resta / mv.tot, 0, 1) : 0;
-    const pf = pfDi(t), pq = pf ? clamp(pf.pf / Math.max(1, pf.max), 0, 1) : 0, ca = num(d.ca), W = h.clientWidth || w.clientWidth, tel = W < 700;
-    const n = tel ? 5 : clamp(Math.floor((W - 560) / 96), 4, 9), C = caselleBarra(t, n, comb, mio);
+    const pf = pfDi(t), pq = pf ? clamp(pf.pf / Math.max(1, pf.max), 0, 1) : 0, ca = num(d.ca), W = h.clientWidth || w.clientWidth, tel = W < 700 && innerWidth <= 820, micro = W < 700 && !tel;
+    const n = tel ? 5 : micro ? clamp(Math.floor((W - 330) / 68), 2, 5) : clamp(Math.floor((W - 560) / 96), 4, 9), C = caselleBarra(t, n, comb, mio);
     const az = azioniTok(t), rombo = (k, l, u, off) => `<button type="button" class="rm ${k}${u ? ' u' : ''}" data-z="${k}" title="${l}: ${off ? 'solo nel tuo turno' : u ? 'usata' : 'disponibile'}"${off ? ' disabled' : ''}><i></i>${l}</button>`;
     const rombi = comb ? Array.from({ length: az }, (_, j) => rombo('az', az > 1 ? `Azione ${j + 1}` : 'Azione', mio && (j === 0 ? !!a.az : j <= (a.azx || 0)), !mio)).join('') + rombo('bon', 'Bonus', mio && usata(t, 'bon'), !mio) + rombo('rea', 'Reazione', usata(t, 'rea'), false) : '';
     // a chi tocca, e se dopo tocca a questo personaggio
@@ -6557,7 +6560,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
       ${mio ? `<div class="mv${mv.resta < 0 ? ' ko' : ''}" title="Movimento: ${metri(Math.max(0, mv.resta))} di ${metri(mv.tot)}">${svg('vento')}<span class="ba"><s style="width:${q * 100}%"></s></span><b>${mv.resta > 0 ? 'ancora ' + metri(mv.resta) : 'movimento finito'}</b></div>` : ''}
       ${rombi ? `<div class="su">${rombi}${mio && puoRitardare() ? `<button type="button" class="rm rit" data-k="rit" title="Aspetta e agisci dopo un altro, in questo round">${svg('attesa')}Ritarda</button>` : ''}${mio && (a.fatte || []).length ? `<span class="fzr">${fatteHtml(t, 'fz', 'fz')}</span>` : ''}</div>` : ''}
       <div class="sl">${C.map((c, i) => `<button type="button" class="cs ${c.c}${c.on ? ' on' : ''}${c.off ? ' off' : ''}" data-c="${i}" title="${esc(c.tit || '')}"${c.off ? ' disabled' : ''}><span class="es">${svg(c.ic)}</span><b>${esc(tel && c.l.length > 9 ? c.l.split(/[\s']+/)[0] : c.l)}</b><small>${esc(c.d)}</small></button>`).join('')}</div>${fin}`;
-    h.className = 'tv-hud' + (mio ? ' mio' : '') + (comb ? '' : ' fuori') + (tel ? ' tel' : W < 1120 ? ' stretta' + (W < 860 ? ' mini' : '') : '') + (T.mira ? ' mira' : '');
+    h.className = 'tv-hud' + (mio ? ' mio' : '') + (comb ? '' : ' fuori') + (tel ? ' tel' : W < 1120 ? ' stretta' + (W < 960 ? ' mini' : '') + (micro ? ' micro' + (W < 500 ? ' nano' : '') : '') : '') + (T.mira ? ' mira' : '');
     requestAnimationFrame(alzaAvvisi);
     h._c = C; h._t = t.id;
     if (h._html === html) return; // niente ridisegni inutili: il pulsante sotto il dito resta lo stesso
