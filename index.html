@@ -1317,6 +1317,15 @@ document.addEventListener('click', e => {
   if (document.documentElement.classList.contains('altro') && (e.target.closest('#altro-foglio button') || e.target.closest('#altro-foglio a') || !e.target.closest('#altro-foglio>div'))) chiudiAltro();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') chiudiAltro(); });
+// una pagina aperta da un link parte dall'alto; tornando indietro si riprende da dove si era
+const POSTI = new Map(); let suLink = false, paginaOra = location.hash;
+addEventListener('scroll', () => { if (location.hash === paginaOra) POSTI.set(paginaOra, scrollY); }, { passive: true });
+addEventListener('click', e => { suLink = !!e.target.closest?.('a[href^="#/"]'); if (suLink) setTimeout(() => { suLink = false; }, 1000); }, true);
+async function cambiaPagina() {
+  const prima = paginaOra.split('?')[0], link = suLink; suLink = false; paginaOra = location.hash; const qui = paginaOra;
+  await navigate();
+  if (location.hash === qui && qui.split('?')[0] !== prima) scrollTo({ top: link ? 0 : POSTI.get(qui) || 0, behavior: 'instant' });
+}
 async function rerender() { const y = scrollY; await navigate(); scrollTo(0, y); }
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
@@ -3238,7 +3247,7 @@ async function checkAccess(PERM) {
   } catch (e) {
     setView(`<div class="card"><h2>Impossibile aprire i dati</h2><p>${esc(e.message || e)}</p><p class="hint">Ricarica la pagina; se il problema resta, apri il sito almeno una volta con internet attivo.</p></div>`); return;
   }
-  setupQuickSearch(); addEventListener('hashchange', navigate); navigate();
+  setupQuickSearch(); addEventListener('hashchange', cambiaPagina); navigate();
   if (document.documentElement.classList.contains('adm')) slimOldPhotos().catch(() => { });
   window.__cronache = { S, planImport, applyImport, buildContext, runBatch, dbAll, dbGet, loadCaches, processImage, rerender, dmTool };
 })();

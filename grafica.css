@@ -258,7 +258,7 @@ header.top{background:var(--side);color:var(--sideink);border:0;box-shadow:none}
   header.top #tools .ttog.due{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:0;align-content:center;text-align:left}
   header.top #tools .ttog.due>:first-child{grid-row:1/3}
   header.top #tools .ttog.due .tr{align-self:end}header.top #tools .ttog.due .tl{align-self:start}
-  header.top #themeBtn{position:absolute;right:12px;bottom:24px;width:42px;height:42px;border:0;border-radius:0;color:#a39faf;font-size:1.15rem}
+  header.top #themeBtn{position:absolute;z-index:90;right:12px;bottom:24px;width:42px;height:42px;border:0;border-radius:0;color:#a39faf;font-size:1.15rem}
   header.top #themeBtn:hover{color:#f0cd80;background:#ffffff0a}
   header.top #online{position:static;margin-top:auto;padding:0 4px;flex:none}
   header.top #online+#tools{margin-top:8px}
