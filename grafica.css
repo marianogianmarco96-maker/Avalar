@@ -1077,3 +1077,8 @@ dialog.dlg.tv-cons .tvc .dx .btn{color:#f3e3bd}
   .tv-mbar{left:calc((100% - var(--dx,0px)) / 2);max-width:min(880px,calc(100% - var(--dx,0px) - 24px))}
   .tv.gio .tv-mbar{left:calc((100% - var(--dx,0px) + 92px) / 2);max-width:min(880px,calc(100% - var(--dx,0px) - 116px))}
 }
+.sc-fmt .btn small{color:inherit;opacity:.85}
+.sc-fmt .btn:focus-visible,.sc-fmt .btn:hover,dialog.tv-poz .btn:not(.ghost):is(:focus-visible,:hover){background:#d6aa57!important;color:#1d1508!important}
+.sc-fmt .btn:is(:focus-visible,:hover)::before,dialog.tv-poz .btn:not(.ghost):is(:focus-visible,:hover)::before{display:none}
+/* telefono col turno in corso: gli avvisi del DM (livello Master, nebbia) vanno sotto le facce, non dietro */
+@media (max-width:820px){.tv:not(.gio) .tv-wrap.con-turno .tv-top .tv-liv{position:absolute;left:0;top:62px;padding:8px 10px;font-size:.86rem}.tv:not(.gio) .tv-wrap.con-turno .tv-top .tv-liv~.tv-mneb{top:100px}}
