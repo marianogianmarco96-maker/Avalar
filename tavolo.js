@@ -1870,6 +1870,14 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:16px}
     try { await entraUnaVolta(info); } catch (e) { throw e.tv && ERR[e.tv] ? new Error(ERR[e.tv][0] + '. ' + ERR[e.tv][1].replace(/<[^>]+>/g, '')) : e; }
     return { sb: SB, ruolo: info.ruolo, giocatore: info.ruolo === 'dm' ? null : info.id, nome: info.ruolo === 'dm' ? 'DM' : info.nome, pg: info.pg || null };
   };
+  // punti ferita del party e classe armatura del proprio personaggio, per la Home del giocatore
+  window.__gruppo = async () => {
+    const { sb, giocatore } = await window.__sbIo();
+    const [g, s] = await Promise.all([sb.from('tavolo_pf_gruppo').select('*'), giocatore ? sb.from('tavolo_schede').select('tipo,giocatore,dati').eq('giocatore', giocatore) : { data: [] }]);
+    if (g.error) throw g.error;
+    const mia = (s.data || []).find(x => x.tipo === 'pg');
+    return { pf: Object.fromEntries(g.data.map(x => [x.giocatore, { pf: x.pf, max: x.pf_max, temp: x.pf_temp }])), ca: num(mia?.dati?.ca) || null };
+  };
 
   // razza, classe e livello dei personaggi del party, dalle schede del Tavolo (solo il DM le legge tutte): per la Home e le carte delle razze
   let partyP = null;

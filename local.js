@@ -169,53 +169,69 @@
   }
 
   /* ---------- schermata di accesso ---------- */
-  const LOGIN_CSS = `#login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 20%,#7d2530cc 0%,#561820e6 55%,#2d0d12 100%),url(login-mappa.jpg) center/cover #2d0d12;color:#f5e6c4;font-family:'Crimson Pro',Georgia,serif}
-#login .grp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px}
-#login .grp button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-family:'Alegreya SC',Georgia,serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;color:#561820}
-#login .grp span{display:block;width:100%;aspect-ratio:3/4;border-radius:6px;border:2px solid #a98334;background:url(login-gruppo.jpg) 0 0/400% 100% no-repeat #2b1d14;box-shadow:0 2px 8px #0004;transition:transform .15s,box-shadow .15s}
-#login .grp button:nth-child(2) span{background-position:33.333% 0}#login .grp button:nth-child(3) span{background-position:66.666% 0}#login .grp button:nth-child(4) span{background-position:100% 0}
-#login .grp button:hover span,#login .grp button:focus-visible span{transform:translateY(-2px);box-shadow:0 4px 12px #0006}
-#login .grp button[aria-pressed=true] span{border-color:#7d2530;box-shadow:0 0 0 3px #7d253066,0 4px 12px #0006}
-#login .grp button[aria-pressed=true]{color:#7d2530;text-decoration:underline;text-underline-offset:3px}
-#login .pick{text-align:center;margin:0 0 8px;color:#3b2a1e;font-size:1.05rem}
-@media (prefers-color-scheme:dark){#login .box{background:#241b16;color:#ecdfc6;border-color:#55402f}#login h1{color:#e0c071}#login .sub,#login small,#login .or{color:#94806a}#login label{color:#c5b193}#login .btn{background:#2b211b;color:#e0c071;border-color:#55402f}#login .btn.p{background:#8c2c38;color:#fbeccb;border-color:#c4494f}#login .or:before,#login .or:after{border-color:#3a2d24}}
-#login .box{width:min(420px,100%);background:#fbf5e3;color:#2b1d14;border:1px solid #d4b06a;border-radius:12px;padding:28px 26px;box-shadow:0 12px 40px #0008}
-#login h1{margin:0 0 2px;font-family:'Grenze Gotisch',Georgia,serif;font-size:1.35rem;letter-spacing:.06em;color:#561820;text-align:center}
-#login .sub{text-align:center;color:#8a7560;margin:0 0 20px}
-#login button,#login input[type=password]{font:inherit;width:100%;box-sizing:border-box;border-radius:8px;padding:11px 14px}
-#login .btn{cursor:pointer;border:1px solid #a98334;background:#f3e8cc;color:#561820;font-family:'Alegreya SC',Georgia,serif;letter-spacing:.05em;font-size:.9rem}
-#login .btn.p{background:#7d2530;color:#fbf5e3;border-color:#561820}
+  // la mappa nella nebbia: colori fissi, perché l'accesso arriva prima del tema (i caratteri li carica index.html)
+  const LOGIN_CSS = `#login{--esa:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);--lt:'Cinzel',Georgia,serif;position:fixed;inset:0;z-index:99999;overflow:auto;background:#0f0e13;color:#edebf2;font:400 1.0625rem/1.45 'Alegreya Sans','Segoe UI',sans-serif}
+#login .fondo{position:fixed;inset:0;background:radial-gradient(52rem 42rem at 50% 50%,#0f0e13f7,#0f0e13e6 40%,#0f0e1366 82%,#0f0e13d9),url(login-mappa.jpg) center/cover;filter:saturate(.85)}
+#login .velo{position:fixed;inset:0 -90px 0 0;background:radial-gradient(520px 260px at 18% 82%,#bec4d638,transparent),radial-gradient(620px 240px at 78% 12%,#bec4d62e,transparent),radial-gradient(460px 200px at 88% 78%,#bec4d624,transparent);animation:lgvelo 24s ease-in-out infinite alternate;pointer-events:none}
+@keyframes lgvelo{to{transform:translateX(-90px)}}
+#login .box{position:relative;box-sizing:border-box;min-height:100%;width:min(30rem,100%);margin:0 auto;padding:max(28px,env(safe-area-inset-top,0px)) 20px max(28px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#login .logo{width:92px;height:106px;clip-path:var(--esa);background:#d6aa57;display:grid;place-items:center}
+#login .logo i{width:88px;height:102px;clip-path:var(--esa);background:url(icon-192.png) center/106% no-repeat #5a1420}
+#login h1{margin:18px 0 4px;font:500 clamp(3.4rem,2rem + 6vw,5.6rem)/1 var(--lt);letter-spacing:.01em;color:#f3e3bd;background:none;filter:none}
+#login .sub{margin:0 0 30px;font:italic 400 1.2rem/1.4 'Spectral',Georgia,serif;color:#d9d5e2}
+#login .pick{margin:0 0 14px;font-size:1.12rem;color:#d9d5e2}
+#login .grp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;margin:0 0 22px}
+#login .grp button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:1.08rem;color:#d0ccd9}
+#login .grp .es{display:grid;place-items:center;width:min(92px,100%);aspect-ratio:1/1.155;clip-path:var(--esa);background:#5b5140;transition:transform .18s,background .18s}
+#login .grp .es i{display:block;width:calc(100% - 4px);height:calc(100% - 4px);clip-path:var(--esa);background:url(login-gruppo.jpg) 5% 7%/600% auto no-repeat #1c1a21;filter:brightness(.82);transition:filter .18s}
+#login .grp button:nth-child(2) i{background-position-x:35%}#login .grp button:nth-child(3) i{background-position-x:65%}#login .grp button:nth-child(4) i{background-position-x:95%}
+#login .grp button:hover .es,#login .grp button:focus-visible .es,#login .grp button[aria-pressed=true] .es{background:#f0cd80;transform:translateY(-3px)}
+#login .grp button:hover i,#login .grp button:focus-visible i,#login .grp button[aria-pressed=true] i{filter:none}
+#login .grp button[aria-pressed=true]{color:#f0cd80;font-weight:700}
+#login form{width:min(380px,100%);animation:lgsu .25s ease-out}
+@keyframes lgsu{from{opacity:0;transform:translateY(8px)}}
+#login input[type=password]{width:100%;box-sizing:border-box;height:54px;padding:0 18px;border:1px solid #6a5c3f;border-radius:0;background:#0f0e13db;color:#edebf2;font:400 1.15rem/1.2 'Alegreya Sans',sans-serif;outline:0}
+#login input[type=password]:focus{border-color:#f0cd80;box-shadow:0 0 0 2px #d6aa5744}
+#login input[type=password]:not(:placeholder-shown){letter-spacing:.14em}
+#login input[type=password]::placeholder{color:#aaa6b6;opacity:1}
+#login label{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;margin:4px 0;font-size:1.02rem;color:#d0ccd9;cursor:pointer}
+#login label input{width:19px;height:19px;accent-color:#d6aa57}
+#login .btn{width:100%;height:56px;box-sizing:border-box;border:0;cursor:pointer;font:700 1.16rem/1 'Alegreya Sans',sans-serif;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);background:linear-gradient(#f0cd80,#cf9f45)!important;color:#1d1508!important}
+#login .btn::before{display:none}
+#login .btn:hover,#login .btn:focus-visible{filter:brightness(1.08)}
 #login .btn:disabled{opacity:.6;cursor:wait}
-#login input[type=password]{border:1px solid #a98334;background:#fffdf4;color:#2b1d14;margin-bottom:8px}
-#login input[type=password]:not(:placeholder-shown){font-family:Verdana,sans-serif;font-size:1.3rem;letter-spacing:.18em;padding:7px 14px}
-#login input[type=password]::placeholder{color:#7a6550;opacity:1}
-#login .or{display:flex;align-items:center;gap:10px;color:#8a7560;margin:16px 0;font-size:.9rem}#login .or:before,#login .or:after{content:"";flex:1;border-top:1px solid #dccaa0}
-#login label{display:flex;align-items:center;gap:8px;font-size:.95rem;color:#5a4636;margin:2px 0 10px}
-#login .err{color:#a3262f;min-height:1.2em;margin:6px 0 0;font-size:.95rem}
-#login small{display:block;color:#8a7560;margin-top:6px}`;
+#login .dm{all:unset;cursor:pointer;margin-top:20px;min-height:44px;display:flex;align-items:center;color:#aaa6b6;font-size:1.04rem}
+#login .dm:hover,#login .dm:focus-visible{color:#f0cd80;text-decoration:underline;text-underline-offset:4px}
+#login .err{color:#f09aa0;min-height:1.5em;margin:10px 0 0;font-size:1.04rem}
+#login [hidden]{display:none!important}
+@media (max-width:420px){#login .sub{margin-bottom:22px}#login .grp{gap:8px}}
+@media (max-height:720px){#login .logo{width:64px;height:74px}#login .logo i{width:61px;height:71px}#login h1{font-size:3.2rem;margin-top:12px}#login .sub{margin-bottom:18px}}
+@media (prefers-reduced-motion:reduce){#login .velo,#login form{animation:none}}`;
   function loginUI(msg) {
     return new Promise(resolve => {
       const st = document.createElement('style'); st.textContent = LOGIN_CSS; document.head.append(st);
       const el = document.createElement('div'); el.id = 'login';
-      el.innerHTML = `<div class="box"><h1>CAMPAGNA D&amp;D</h1><p class="sub">Diario di campagna di Avalar</p><p class="pick">Chi sei?</p>
-        <div class="grp">${PLAYERS.map(([id, n]) => `<button type="button" data-pl="${id}" aria-pressed="false"><span></span>${n}</button>`).join('')}</div>
-        <form id="lg-pl" autocomplete="off" hidden><input type="password" id="lg-pcode" autocomplete="current-password" spellcheck="false">
+      el.innerHTML = `<div class="fondo"></div><div class="velo"></div><div class="box"><span class="logo" aria-hidden="true"><i></i></span><h1>Avalar</h1><p class="sub">Il grimorio della nostra campagna</p><p class="pick">Chi sei?</p>
+        <div class="grp">${PLAYERS.map(([id, n]) => `<button type="button" data-pl="${id}" aria-pressed="false"><span class="es"><i></i></span>${n}</button>`).join('')}</div>
+        <form id="lg-pl" autocomplete="off" hidden><input type="password" id="lg-pcode" autocomplete="current-password" spellcheck="false" aria-label="La tua password">
         <label><input type="checkbox" id="lg-prem" checked> Ricordami su questo dispositivo</label>
         <button class="btn p" id="lg-pgo" type="submit">Entra</button></form>
-        <div class="or">oppure</div>
-        <form id="lg-form" autocomplete="off"><input type="password" id="lg-code" placeholder="Codice del Dungeon Master" autocomplete="current-password" spellcheck="false">
+        <form id="lg-form" autocomplete="off" hidden><input type="password" id="lg-code" placeholder="Codice del Dungeon Master" aria-label="Codice del Dungeon Master" autocomplete="current-password" spellcheck="false">
         <label><input type="checkbox" id="lg-rem" checked> Ricordami su questo dispositivo</label>
         <button class="btn" id="lg-adm" type="submit">Entra come Dungeon Master</button></form>
-        <p class="err" id="lg-err">${msg || ''}</p></div>`;
+        <p class="err" id="lg-err" role="alert">${msg || ''}</p><button type="button" class="dm" id="lg-dm">Sono il Dungeon Master</button></div>`;
       document.body.append(el);
       const err = t => { el.querySelector('#lg-err').textContent = t || ''; };
       const finish = () => { el.remove(); st.remove(); resolve(); };
       // giocatore: si tocca il proprio ritratto e si scrive la propria password
       let who = null; const pf = el.querySelector('#lg-pl'), pc = el.querySelector('#lg-pcode'), pg = el.querySelector('#lg-pgo');
+      // il DM ha la sua casella, che si apre solo quando serve
+      const df = el.querySelector('#lg-form'), dm = el.querySelector('#lg-dm');
+      dm.onclick = () => { who = null; pf.hidden = true; df.hidden = false; dm.hidden = true; err(''); el.querySelectorAll('[data-pl]').forEach(x => x.setAttribute('aria-pressed', 'false')); el.querySelector('#lg-code').focus(); };
       el.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => {
         who = b.dataset.pl; const n = PLAYERS.find(p => p[0] === who)[1];
         el.querySelectorAll('[data-pl]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-        pf.hidden = false; pc.placeholder = 'Password di ' + n; pg.textContent = 'Entra come ' + n; err(''); pc.focus();
+        df.hidden = true; dm.hidden = false; pf.hidden = false; pc.placeholder = 'Password di ' + n; pg.textContent = 'Entra come ' + n; err(''); pc.focus();
       });
       pf.onsubmit = async e => {
         e.preventDefault(); if (!who) return; const code = pc.value; if (!code) { err('Inserisci la password.'); return; }
@@ -327,11 +343,11 @@
   };
 
   /* ---------- interfaccia per ruolo ---------- */
-  const HIDE_ACTS = ['selmode', 'selall', 'selnone', 'selmove', 'edit', 'up', 'rensess', 'reimg', 'delRel', 'dmRel', 'del', 'copyctx', 'wipe', 'vedit', 'vdm', 'vpl', 'undo', 'toggleDisc', 'subup', 'rename', 'renSec', 'redraw', 'portrait', 'newsess', 'newent', 'merge', 'histgen', 'editreg', 'editpin', 'editmap', 'editgen', 'editEntry', 'drawundo', 'drawok', 'drawcancel', 'delreg', 'delpin', 'delphoto', 'delmap', 'delSec', 'delEntry', 'delDoc', 'cpDoc', 'copyEnt', 'bkFull', 'bkData', 'attach', 'analyze', 'addreg', 'addpin', 'addphotos', 'addSec', 'addRel', 'addEntry', 'addEv', 'editEv', 'delEv', 'demo', 'addArc', 'editArc', 'editApp'];
+  const HIDE_ACTS = ['prossima', 'selmode', 'selall', 'selnone', 'selmove', 'edit', 'up', 'rensess', 'reimg', 'delRel', 'dmRel', 'del', 'copyctx', 'wipe', 'vedit', 'vdm', 'vpl', 'undo', 'toggleDisc', 'subup', 'rename', 'renSec', 'redraw', 'portrait', 'newsess', 'newent', 'merge', 'histgen', 'editreg', 'editpin', 'editmap', 'editgen', 'editEntry', 'drawundo', 'drawok', 'drawcancel', 'delreg', 'delpin', 'delphoto', 'delmap', 'delSec', 'delEntry', 'delDoc', 'cpDoc', 'copyEnt', 'bkFull', 'bkData', 'attach', 'analyze', 'addreg', 'addpin', 'addphotos', 'addSec', 'addRel', 'addEntry', 'addEv', 'editEv', 'delEv', 'demo', 'addArc', 'editArc', 'editApp'];
   const GUEST_CSS = HIDE_ACTS.map(a => `html.ro [data-act="${a}"]`).join(',') + `,html.ro a[href="#/import"],html.ro a[href="#/backup"],html.ro #b-edit,html.ro #b-add,html.ro #b-addreg,html.ro #seg,html.ro #access,html.ro input[type=file]:not(.segdlg *),html.ro label:has(input[type=file]):not(.segdlg *){display:none!important}`;
   // strumenti: un ingranaggio nella barra in alto, accanto alla ricerca, con il menu a tendina (non copre più il testo)
-  const ROLE_CSS = `#tools{position:relative;flex:none;z-index:45;font:600 .7rem/1 Georgia,serif}
-#tools .tlist{display:none;position:absolute;right:0;top:calc(100% + 12px);flex-direction:column;align-items:stretch;gap:6px;padding:8px;border-radius:12px;background:var(--wine-d,#561820);border:1px solid #e7cf9a80;box-shadow:0 6px 20px #0007;min-width:210px}
+  const ROLE_CSS = `#tools{position:relative;flex:none;z-index:45;font:600 .7rem/1 var(--body)}
+#tools .tlist{display:none;position:absolute;right:0;top:calc(100% + 12px);flex-direction:column;align-items:stretch;gap:6px;padding:8px;border-radius:12px;background:#17151b;border:1px solid #e7cf9a80;box-shadow:0 6px 20px #0007;min-width:210px}
 #tools.open .tlist{display:flex}
 .tbtn{display:flex;align-items:center;gap:9px;height:36px;padding:0 12px 0 9px;border-radius:18px;border:1px solid #e7cf9a66;background:#00000030;color:#f5e6c4;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font:inherit;white-space:nowrap;text-align:left}
 .tbtn:hover,.tbtn:focus-visible{background:#a7343b;border-color:#e7cf9a;outline:none}
@@ -344,7 +360,7 @@
 #tools .trole{padding:4px 6px 6px;color:#e7cf9a;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #e7cf9a40;margin-bottom:2px}
 #tools .ttog.hasav{position:relative;padding-left:3px}
 #tools .ttog .tav{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:1.5px solid #e7cf9a;flex:none;box-sizing:border-box}
-#tools .ttog .tgear{position:absolute;left:19px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:var(--wine-d,#561820);border:1px solid #e7cf9a99;display:flex;align-items:center;justify-content:center;font-size:.6rem;line-height:1}
+#tools .ttog .tgear{position:absolute;left:19px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:#17151b;border:1px solid #e7cf9a99;display:flex;align-items:center;justify-content:center;font-size:.6rem;line-height:1}
 #themeBtn{flex:none;font-size:1.05rem}
 @media (max-width:1280px){#tools .ttog .tl{display:none}}
 @media (max-width:620px){#tools .ttog{width:34px;padding:0;justify-content:center}#tools .ttog .tr{display:none}#tools .ttog .tav{width:32px;height:32px}#tools .ttog .tgear{left:auto;right:-4px}}`;
@@ -359,7 +375,7 @@
     const st2 = document.createElement('style'); st2.textContent = ROLE_CSS; document.head.append(st2);
     const adm = ROLE === 'admin';
     const box = document.createElement('aside'); box.id = 'tools'; box.setAttribute('aria-label', 'Strumenti');
-    const tog = document.createElement('button'); tog.type = 'button'; tog.className = 'tbtn ttog'; tog.setAttribute('aria-expanded', 'false');
+    const tog = document.createElement('button'); tog.type = 'button'; tog.className = 'tbtn ttog due'; tog.setAttribute('aria-expanded', 'false');
     const chi = adm ? 'DM' : PLAYER ? PLAYER.name : 'Ospite';
     // il giocatore vede in alto il ritratto del suo personaggio (dalla sua scheda), con l'ingranaggio in piccolo
     const foto = PLAYER?.pg ? MEM.entities?.get(PLAYER.pg)?.portrait?.thumb : null;
@@ -409,11 +425,11 @@
   };
   function askClaude() {
     let d = document.getElementById('askdlg'); if (d) d.remove();
-    d = document.createElement('dialog'); d.id = 'askdlg'; d.style.cssText = 'border:1px solid #a98334;border-radius:12px;background:#fbf5e3;color:#2b1d14;padding:20px;width:min(560px,92vw);font:16px/1.4 Georgia,serif';
-    d.innerHTML = `<h3 style="margin:0 0 6px;font-family:'Alegreya SC',Georgia,serif;color:#561820">Chiedi una modifica a Claude</h3>
-      <p style="margin:0 0 10px;color:#5a4636">Scrivi cosa vuoi cambiare e premi «Invia a Claude»: si apre GitHub con la richiesta già compilata, tu confermi con «Create». Claude la studia e prepara la modifica, che resta in attesa finché non la approvi tu.</p>
-      <textarea id="ask-t" rows="6" style="width:100%;box-sizing:border-box;border:1px solid #c4ae80;border-radius:8px;padding:10px;font:inherit;background:#fffdf4" placeholder="Es.: nella scheda di Robin aggiungi che…"></textarea>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button id="ask-s" class="btn primary">Invia a Claude</button><button id="ask-c" class="btn">Copia richiesta</button><button id="ask-x" class="btn">Copia richiesta + contesto</button><button id="ask-k" class="btn ghost" style="margin-left:auto">Chiudi</button></div><p id="ask-m" style="min-height:1.2em;color:#3f6b46;margin:8px 0 0"></p>`;
+    d = document.createElement('dialog'); d.id = 'askdlg'; d.style.cssText = 'border:1px solid var(--gold);border-radius:0;background:var(--paper);color:var(--ink);padding:20px;width:min(560px,92vw);font:16px/1.4 var(--body)';
+    d.innerHTML = `<h3 style="margin:0 0 6px;font-family:var(--title);color:var(--oro)">Chiedi una modifica a Claude</h3>
+      <p style="margin:0 0 10px;color:var(--ink2)">Scrivi cosa vuoi cambiare e premi «Invia a Claude»: si apre GitHub con la richiesta già compilata, tu confermi con «Create». Claude la studia e prepara la modifica, che resta in attesa finché non la approvi tu.</p>
+      <textarea id="ask-t" rows="6" style="width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:8px;padding:10px;font:inherit;background:var(--bg2)" placeholder="Es.: nella scheda di Robin aggiungi che…"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button id="ask-s" class="btn primary">Invia a Claude</button><button id="ask-c" class="btn">Copia richiesta</button><button id="ask-x" class="btn">Copia richiesta + contesto</button><button id="ask-k" class="btn ghost" style="margin-left:auto">Chiudi</button></div><p id="ask-m" style="min-height:1.2em;color:var(--ok);margin:8px 0 0"></p>`;
     document.body.append(d); d.showModal();
     const text = async ctx => { const body = d.querySelector('#ask-t').value.trim(); if (!body) { d.querySelector('#ask-m').textContent = 'Scrivi prima la richiesta.'; return null; } let t = 'Richiesta di modifica per la campagna D&D:\n\n' + body + '\n'; if (ctx && window.__cronache?.buildContext) { try { t += '\n--- Contesto della campagna ---\n' + await window.__cronache.buildContext({ full: false }); } catch { } } return t; };
     const copy = async t => { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } d.querySelector('#ask-m').textContent = 'Copiato: incollalo nella chat con Claude.'; };
@@ -433,7 +449,7 @@
   function notice(t) {
     let n = document.getElementById('upnote'); if (n) n.remove();
     n = document.createElement('div'); n.id = 'upnote'; n.setAttribute('role', 'status'); n.textContent = t;
-    n.style.cssText = 'position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9999;max-width:min(520px,92vw);background:#561820;color:#f5e6c4;padding:10px 16px;border-radius:8px;font:15px/1.35 Georgia,serif;box-shadow:0 4px 16px #0006;text-align:center';
+    n.style.cssText = 'position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9999;max-width:min(520px,92vw);background:#1a181f;color:#f5e6c4;padding:10px 16px;border-radius:8px;font:15px/1.35 var(--body);box-shadow:0 4px 16px #0006;text-align:center';
     document.body.append(n); setTimeout(() => n.remove(), 7000);
   }
   async function checkUpdate(btn) {
@@ -441,7 +457,7 @@
     try {
       // i dati salvati dal DM su Supabase: è cambiato qualcosa se c'è una cartella nuova
       const prima = FONTE && FONTE.base, ora = (await fonte(true)).base;
-      const files = ['index.html', 'local.js', 'copie.js', 'sw.js'].concat(ora ? [] : [ROLE === 'admin' ? 'data.enc' : 'giocatori/' + PLAYER.id + '.enc']);
+      const files = ['index.html', 'grafica.css', 'local.js', 'copie.js', 'sw.js'].concat(ora ? [] : [ROLE === 'admin' ? 'data.enc' : 'giocatori/' + PLAYER.id + '.enc']);
       const fresh = await Promise.all(files.map(async f => { const r = await fetch(f + '?v=' + Date.now(), { cache: 'reload' }); if (!r.ok) throw new Error(); return r.text(); }));
       const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
       if (reg) await reg.update().catch(() => { });
@@ -485,8 +501,8 @@
   function mostraAvviso(t) {
     if (AVVISO) return; AVVISO = t;
     const n = document.createElement('div'); n.id = 'newver'; n.setAttribute('role', 'alert');
-    n.style.cssText = 'position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:10000;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:min(560px,94vw);background:#561820;color:#f5e6c4;padding:10px 12px 10px 16px;border-radius:10px;border:1px solid #c9a24b;font:15px/1.35 Georgia,serif;box-shadow:0 8px 28px #0008';
-    n.innerHTML = `<span style="flex:1 1 220px">${t}</span><button type="button" data-r style="font:600 13px/1 'Alegreya SC',Georgia,serif;letter-spacing:.06em;text-transform:uppercase;background:#e0c071;color:#2c0f14;border:0;border-radius:6px;padding:9px 14px;cursor:pointer">Ricarica pagina</button><button type="button" data-x aria-label="Più tardi" title="Più tardi" style="background:none;border:0;color:#f5e6c4;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer;opacity:.75">×</button>`;
+    n.style.cssText = 'position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:10000;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:min(560px,94vw);background:#1a181f;color:#f5e6c4;padding:10px 12px 10px 16px;border-radius:10px;border:1px solid #c9a24b;font:15px/1.35 var(--body);box-shadow:0 8px 28px #0008';
+    n.innerHTML = `<span style="flex:1 1 220px">${t}</span><button type="button" data-r style="font:600 13px/1 var(--title);letter-spacing:.06em;text-transform:uppercase;background:#e0c071;color:#2c0f14;border:0;border-radius:6px;padding:9px 14px;cursor:pointer">Ricarica pagina</button><button type="button" data-x aria-label="Più tardi" title="Più tardi" style="background:none;border:0;color:#f5e6c4;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer;opacity:.75">×</button>`;
     n.querySelector('[data-r]').onclick = () => { ls.set('cdnd_updated', '1'); location.reload(); };
     n.querySelector('[data-x]').onclick = () => { n.remove(); setTimeout(() => { if (AVVISO === t) { AVVISO = ''; mostraAvviso(t); } }, 20 * 60000); };
     document.body.append(n);
@@ -720,7 +736,7 @@
       const r = await sb.from('sito_versioni').select('id,versione,cartella,nota,creata').order('versione', { ascending: false });
       if (r.error) throw new Error(r.error.message);
       if (!r.data.length) { body.innerHTML = '<p class="sd">Nessun salvataggio ancora: i dati in uso sono quelli pubblicati da Claude su GitHub.</p>'; return; }
-      body.innerHTML = r.data.map(v => `<div class="bugi" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:180px"><b style="color:#561820">${esc(new Date(v.creata).toLocaleString('it-IT', { dateStyle: 'medium', timeStyle: 'short' }))}</b><br><span class="sd">${esc(v.nota || '')}</span></span>${f.cartella === v.cartella ? '<span class="sd"><b>In uso</b></span>' : `<button type="button" class="btn sm" data-id="${v.id}">Torna a questa</button>`}</div>`).join('')
+      body.innerHTML = r.data.map(v => `<div class="bugi" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:180px"><b style="color:var(--oro)">${esc(new Date(v.creata).toLocaleString('it-IT', { dateStyle: 'medium', timeStyle: 'short' }))}</b><br><span class="sd">${esc(v.nota || '')}</span></span>${f.cartella === v.cartella ? '<span class="sd"><b>In uso</b></span>' : `<button type="button" class="btn sm" data-id="${v.id}">Torna a questa</button>`}</div>`).join('')
         + (f.base ? '' : '<p class="sd">Adesso è in uso la versione pubblicata da Claude su GitHub, più recente di questi salvataggi.</p>');
       body.querySelectorAll('[data-id]').forEach(b => b.onclick = async () => {
         if (datiDaSalvare() && !confirm('Hai modifiche non salvate: tornando a una versione precedente le perdi. Continuare?')) return;
@@ -732,10 +748,10 @@
       });
     } catch (x) { body.textContent = 'Non riesco a leggere le versioni: ' + (x && x.message || 'riprova.'); }
   }
-  const OB_CSS = `#outbox{position:fixed;z-index:44;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 92px));box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:11px 12px;border-radius:12px;background:#561820;color:#f5e6c4;border:1px solid #e7cf9a;box-shadow:0 6px 20px #0007;font:15px/1.35 Georgia,serif}
+  const OB_CSS = `#outbox{position:fixed;z-index:44;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 92px));box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:11px 12px;border-radius:12px;background:#1a181f;color:#f5e6c4;border:1px solid #e7cf9a;box-shadow:0 6px 20px #0007;font:15px/1.35 var(--body)}
 #outbox .om{flex:1 1 100%}#outbox .om b{color:#f7e3ae;font-weight:600}
 #outbox button{padding:7px 12px;border-radius:7px;border:1px solid #f5e6c488;background:#00000030;color:inherit;cursor:pointer;font:inherit}
-#outbox button.p{background:#e7cf9a;color:#561820;border-color:#e7cf9a;font-weight:600}#outbox button:disabled{opacity:.6;cursor:wait}
+#outbox button.p{background:#e7cf9a;color:#1d1508;border-color:#e7cf9a;font-weight:600}#outbox button:disabled{opacity:.6;cursor:wait}
 @media (max-width:1280px){#outbox{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}`;
   let OB = null, PREP = null, PREPV = 0, JUST = false;
   function outbox() {
@@ -790,36 +806,36 @@
      «Modifica il contenuto» accende la modalità revisione: si tocca un testo qualsiasi, lo si corregge sul posto
      (o si lascia una nota) e tutto si accumula nel riquadro in basso, da inviare a Claude con un tasto. */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const H3 = 'margin:0 0 6px;font-family:Alegreya SC,Georgia,serif;color:#561820';
-  const SEG_CSS = `.segdlg{border:1px solid #a98334;border-radius:12px;background:#fbf5e3;color:#2b1d14;padding:20px;width:min(560px,92vw);max-height:88vh;font:16px/1.4 Georgia,serif}
-.segdlg .sd{color:#5a4636}
-.segc{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:14px;border-radius:10px;border:1px solid #c4ae80;background:#fffdf4;margin-top:10px;font:inherit;color:inherit;cursor:pointer}
-.segc:hover,.segc:focus-visible{border-color:#561820;background:#fff7e0;outline:none}
-.segc .si{flex:none;width:40px;height:40px;border-radius:50%;background:#561820;color:#f5e6c4;display:grid;place-items:center;font-size:20px}
-.seglink{border:0;background:none;padding:0;color:#7d2530;text-decoration:underline;font:inherit;font-size:.92rem;cursor:pointer}
-.segta{width:100%;box-sizing:border-box;border:1px solid #c4ae80;border-radius:8px;padding:8px 10px;font:inherit;background:#fffdf4;color:#2b1d14}
-.bugi{border:1px solid #d9c79c;border-radius:10px;padding:10px;margin-top:10px;background:#fffaf0}
-.bugi .bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.bugi .bh b{color:#561820}
-.bugi .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.bugi .ph img{width:84px;height:56px;object-fit:cover;border-radius:6px;border:1px solid #c4ae80}
-.segx{border:0;background:none;color:#8a6d4a;cursor:pointer;font:inherit;font-size:.9rem;padding:2px 4px}
+  const H3 = 'margin:0 0 6px;font-family:var(--title);color:var(--oro)';
+  const SEG_CSS = `.segdlg{border:1px solid var(--gold);border-radius:0;background:var(--paper);color:var(--ink);padding:20px;width:min(560px,92vw);max-height:88vh;font:16px/1.4 var(--body)}
+.segdlg .sd{color:var(--ink2)}
+.segc{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);margin-top:10px;font:inherit;color:inherit;cursor:pointer}
+.segc:hover,.segc:focus-visible{border-color:var(--gold);background:var(--scelto);outline:none}
+.segc .si{flex:none;width:40px;height:40px;border-radius:50%;background:#1a181f;color:#f5e6c4;display:grid;place-items:center;font-size:20px}
+.seglink{border:0;background:none;padding:0;color:var(--oro);text-decoration:underline;font:inherit;font-size:.92rem;cursor:pointer}
+.segta{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font:inherit;background:var(--bg2);color:var(--ink)}
+.bugi{border:1px solid var(--line2);padding:10px;margin-top:10px;background:var(--bg2)}
+.bugi .bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.bugi .bh b{color:var(--oro)}
+.bugi .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.bugi .ph img{width:84px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--line2)}
+.segx{border:0;background:none;color:var(--mute);cursor:pointer;font:inherit;font-size:.9rem;padding:2px 4px}
 html.review main{padding-top:40px}
 html.review .toc{top:calc(98px + env(safe-area-inset-top,0px))}
 html.review #view :is(p,li,h1,h2,h3,h4,h5,dd,dt,td,th,figcaption,blockquote):hover{outline:1px dashed #b89a5a;outline-offset:3px;border-radius:3px;cursor:text}
-#revbar{position:fixed;left:0;right:0;top:calc(58px + env(safe-area-inset-top,0px));z-index:29;min-height:40px;box-sizing:border-box;background:#3f6b46;color:#f5f0dc;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));font:15px/1.3 Georgia,serif;display:flex;gap:12px;align-items:center;box-shadow:0 2px 8px #0004}
+#revbar{position:fixed;left:0;right:0;top:calc(58px + env(safe-area-inset-top,0px));z-index:29;min-height:40px;box-sizing:border-box;background:#3f6b46;color:#f5f0dc;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));font:15px/1.3 var(--body);display:flex;gap:12px;align-items:center;box-shadow:0 2px 8px #0004}
 #revbar span{flex:1;min-width:0}#revbar button{flex:none;padding:5px 12px;border-radius:7px;border:1px solid #f5f0dc99;background:#00000030;color:inherit;cursor:pointer;font:inherit}
 @media (max-width:620px){#revbar .rh{display:none}}
-.revbox{border:2px solid #561820;border-radius:8px;padding:10px;background:#fffdf4;color:#2b1d14;margin:10px 0;font:16px/1.45 Georgia,serif;list-style:none;text-align:left;text-transform:none;letter-spacing:normal}
-.revbox .rl{font-size:.85rem;color:#7a5c12;margin-bottom:6px}.revbox .rhint{font-size:.85rem;color:#8a7560;margin:4px 0 0}
+.revbox{border:2px solid var(--gold);border-radius:8px;padding:10px;background:var(--bg2);color:var(--ink);margin:10px 0;font:16px/1.45 var(--body);list-style:none;text-align:left;text-transform:none;letter-spacing:normal}
+.revbox .rl{font-size:.85rem;color:var(--mute);margin-bottom:6px}.revbox .rhint{font-size:.85rem;color:var(--mute);margin:4px 0 0}
 .revbox .rb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .revbox .rc{display:block;width:100%;text-align:left;margin-top:6px}
-.rvl{margin-top:10px;overflow:auto;max-height:62vh}.rvl .it{border-top:1px solid #dccaa0;padding:10px 0}.rvl .it:first-child{border-top:0}
-.rvl .ih{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.rvl .ih b{flex:1 1 220px;color:#561820}
-.rvl .df{white-space:pre-wrap;font-size:.95rem;margin:4px 0 0;color:#3b2a1e}.rvl .df i{color:#8a7560;font-style:normal;font-size:.85rem;display:block}
+.rvl{margin-top:10px;overflow:auto;max-height:62vh}.rvl .it{border-top:1px solid var(--line);padding:10px 0}.rvl .it:first-child{border-top:0}
+.rvl .ih{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.rvl .ih b{flex:1 1 220px;color:var(--oro)}
+.rvl .df{white-space:pre-wrap;font-size:.95rem;margin:4px 0 0;color:var(--ink)}.rvl .df i{color:var(--mute);font-style:normal;font-size:.85rem;display:block}
 .rvl del{background:#f4c7c3;color:#7d1f1a}.rvl ins{background:#cfe8c9;color:#1f5a26;text-decoration:none}
-.rvl .ih .btn{text-decoration:none}.rvl .it.warn{background:#fbe3dc;margin:0 -10px;padding:10px;border-radius:6px}
-.rvl .vis{display:inline-block;margin-left:6px;padding:0 7px;border-radius:9px;font-size:.78rem;background:#efe2c2;color:#5a4636}.rvl .vis.dm{background:#e4dcef;color:#4a3570}.rvl .vis.all{background:#dcebd6;color:#2c5a23}
+.rvl .ih .btn{text-decoration:none}.rvl .it.warn{background:color-mix(in srgb,var(--bad) 16%,var(--paper));margin:0 -10px;padding:10px;border-radius:6px}
+.rvl .vis{display:inline-block;margin-left:6px;padding:0 7px;border-radius:9px;font-size:.78rem;background:#efe2c2;color:var(--ink2)}.rvl .vis.dm{background:#e4dcef;color:#4a3570}.rvl .vis.all{background:#dcebd6;color:#2c5a23}
 .rvl .dmt{background:#e4dcef;color:#4a3570;border-radius:3px;padding:0 2px}.rvl .dmt:before{content:'🔒 '}
-.avv{display:block;color:#a3262f;font-size:.88rem;margin:2px 0}.rvsum .avv{display:inline}`;
+.avv{display:block;color:var(--bad);font-size:.88rem;margin:2px 0}.rvsum .avv{display:inline}`;
   const segCss = () => { if (!document.getElementById('segcss')) { const st = document.createElement('style'); st.id = 'segcss'; st.textContent = SEG_CSS; document.head.append(st); } };
   function dlg(id, html) {
     segCss(); let d = document.getElementById(id); if (d) d.remove();
@@ -853,7 +869,7 @@ html.review #view :is(p,li,h1,h2,h3,h4,h5,dd,dt,td,th,figcaption,blockquote):hov
     return JSON.parse(new TextDecoder().decode(pt));
   }
   // «**1. Domanda**\nrisposta» → domanda in grassetto e risposta sotto
-  const testoQz = t => t.split(/\n{2,}/).map(par => `<p style="margin:0 0 10px;white-space:pre-wrap">${esc(par).replace(/\*\*(.+?)\*\*/g, '<b style="color:#561820">$1</b>')}</p>`).join('');
+  const testoQz = t => t.split(/\n{2,}/).map(par => `<p style="margin:0 0 10px;white-space:pre-wrap">${esc(par).replace(/\*\*(.+?)\*\*/g, '<b style="color:var(--oro)">$1</b>')}</p>`).join('');
   // tutti i questionari inviati: id del giocatore → invii, dal più recente ({ i: segnalazione, s: contenuto, err })
   let QZ_CACHE = null;
   function questionariInviati(fresca) {
@@ -913,7 +929,7 @@ html.review #view :is(p,li,h1,h2,h3,h4,h5,dd,dt,td,th,figcaption,blockquote):hov
       <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" data-a="close">Chiudi</button></div>`);
     const draw = () => {
       const G = cur();
-      d.querySelector('#acc-l').innerHTML = G.length ? G.map((g, i) => `<div class="bugi" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="color:#561820;min-width:70px">${esc(g.name)}</b><code style="flex:1;font-size:1.05rem;letter-spacing:.06em">${esc(g.code)}</code><button class="btn sm" data-c="${i}">Copia</button><button class="btn sm" data-n="${i}">Nuova password</button></div>`).join('')
+      d.querySelector('#acc-l').innerHTML = G.length ? G.map((g, i) => `<div class="bugi" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="color:var(--oro);min-width:70px">${esc(g.name)}</b><code style="flex:1;font-size:1.05rem;letter-spacing:.06em">${esc(g.code)}</code><button class="btn sm" data-c="${i}">Copia</button><button class="btn sm" data-n="${i}">Nuova password</button></div>`).join('')
         : '<p class="sd">Gli account non sono ancora stati creati: chiedilo a Claude.</p>';
       d.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(cur()[+b.dataset.c].code); d.querySelector('#acc-m').textContent = 'Password copiata.'; } catch { } });
       d.querySelectorAll('[data-n]').forEach(b => b.onclick = async () => {
@@ -950,7 +966,7 @@ html.review #view :is(p,li,h1,h2,h3,h4,h5,dd,dt,td,th,figcaption,blockquote):hov
     const items = [{ text: '', photos: [] }];
     const d = dlg('bugdlg', `<h3 style="${H3}">Segnala un bug</h3><p class="sd" style="margin:0">Descrivi cosa succede. Il sito aggiunge da solo la pagina in cui ti trovi e il dispositivo che usi.</p>
       <div class="bl" style="overflow:auto;max-height:55vh"></div><button type="button" class="btn" data-a="add" style="margin-top:10px">+ Aggiungi un altro errore</button>
-      <div style="display:flex;gap:8px;margin-top:14px"><button type="button" class="btn primary" data-a="send"></button><button type="button" class="btn ghost" style="margin-left:auto" data-a="close">Chiudi</button></div><p class="m" style="min-height:1.2em;color:#a3262f;margin:8px 0 0"></p>`);
+      <div style="display:flex;gap:8px;margin-top:14px"><button type="button" class="btn primary" data-a="send"></button><button type="button" class="btn ghost" style="margin-left:auto" data-a="close">Chiudi</button></div><p class="m" style="min-height:1.2em;color:var(--bad);margin:8px 0 0"></p>`);
     d.addEventListener('close', () => items.forEach(it => it.photos.forEach(p => URL.revokeObjectURL(p.url))));
     const list = d.querySelector('.bl'), go = d.querySelector('[data-a=send]');
     const used = () => items.filter(it => it.text.trim() || it.photos.length);
@@ -1029,7 +1045,7 @@ html.review #view :is(p,li,h1,h2,h3,h4,h5,dd,dt,td,th,figcaption,blockquote):hov
     const d = dlg('pldlg', `<h3 style="${H3}">${ic} ${tit}</h3><p class="sd" style="margin:0">${sub}</p>
       <div class="bugi"><textarea class="segta" rows="5" placeholder="${esc(ph)}"></textarea><div class="ph"></div></div>
       <p class="sd" style="margin:10px 0 0;font-size:.92rem">Arriva al DM e a Claude, che la valutano prima di cambiare qualcosa. ${PTOKEN ? 'Basta premere «Invia».' : 'Premendo «Invia» si apre GitHub (serve un account, anche gratuito): lì premi «Create».'}</p>
-      <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn primary" data-a="send">Invia</button><button type="button" class="btn ghost" style="margin-left:auto" data-a="close">Chiudi</button></div><p class="m" style="min-height:1.2em;color:#a3262f;margin:8px 0 0"></p>`);
+      <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn primary" data-a="send">Invia</button><button type="button" class="btn ghost" style="margin-left:auto" data-a="close">Chiudi</button></div><p class="m" style="min-height:1.2em;color:var(--bad);margin:8px 0 0"></p>`);
     d.addEventListener('close', () => photos.forEach(p => URL.revokeObjectURL(p.url)));
     const ta = d.querySelector('textarea'), box = d.querySelector('.ph'), go = d.querySelector('[data-a=send]'), m = d.querySelector('.m');
     const draw = () => {
