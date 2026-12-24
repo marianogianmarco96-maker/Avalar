@@ -16,7 +16,7 @@
 :root[data-theme=dark] .dr-side h2,:root[data-theme=dark] .dr-aside h3{color:var(--gold2)}
 .dr-tabs{display:flex;gap:3px;background:var(--paper2);border:1px solid var(--line);border-radius:0;padding:3px;margin:0 0 12px}
 .dr-tabs button{flex:1;border:0;background:none;border-radius:0;padding:6px 4px;font:600 .86rem var(--body);color:var(--ink2);cursor:pointer}
-.dr-tabs button.on{background:var(--wine);color:#fbeccb}
+.dr-tabs button.on{background:var(--scelto);color:var(--oro)}
 .dr-new{width:100%;justify-content:center;margin:0 0 6px}
 .dr-grp{font:500 .95rem var(--display);letter-spacing:0;text-transform:none;color:var(--mute);margin:14px 4px 6px}
 .dr-it{display:flex;gap:9px;align-items:flex-start;padding:8px;border-radius:0;margin:0 0 3px;cursor:pointer;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit}
@@ -40,7 +40,7 @@
 .dr-seg{display:flex;border:1px solid var(--line2);border-radius:0;overflow:hidden}
 .dr-seg button{border:0;background:var(--paper);padding:6px 12px;font:.88rem var(--body);color:var(--ink2);cursor:pointer;white-space:nowrap}
 .dr-seg button+button{border-left:1px solid var(--line)}
-.dr-seg button.on{background:var(--wine);color:#fbeccb}
+.dr-seg button.on{background:var(--scelto);color:var(--oro)}
 .dr-tb{display:flex;gap:4px;padding:7px 18px;background:var(--paper2);border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap;font-size:.9rem}
 .dr-tb .f{width:32px;height:30px;border:0;background:none;border-radius:0;cursor:pointer;color:var(--ink2);font:600 1rem var(--body)}
 .dr-tb .f:hover{background:var(--paper)}

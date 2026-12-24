@@ -133,7 +133,7 @@ dialog.dlg.cp-sheet form{padding:18px 22px}
   dialog.dlg.cp-sheet::before{content:"";display:block;width:44px;height:4px;border-radius:0;background:var(--line2);margin:8px auto 0}
 }
 /* --- Compendio più vivo (novembre 2026) --- */
-:root[data-theme=dark] .cp-list,:root[data-theme=dark] .cp-spw{background:linear-gradient(180deg,#2c2119 0,#231a14 100%);border-color:#4a3828;box-shadow:inset 0 1px 0 #f5dca812,0 1px 0 #0006,0 10px 28px #0007}
+:root[data-theme=dark] .cp-list,:root[data-theme=dark] .cp-spw{background:var(--paper);border-color:var(--line2);box-shadow:var(--shadow)}
 .cp-sec{display:flex;align-items:center;gap:14px;margin:26px 0 12px}
 .cp-sec::before{content:"◆";font-size:.6em;color:var(--gold)}
 .cp-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}

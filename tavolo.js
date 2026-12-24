@@ -6530,7 +6530,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
       ${mio ? `<div class="mv${mv.resta < 0 ? ' ko' : ''}" title="Movimento: ${metri(Math.max(0, mv.resta))} di ${metri(mv.tot)}">${svg('vento')}<span class="ba"><s style="width:${q * 100}%"></s></span><b>${mv.resta > 0 ? 'ancora ' + metri(mv.resta) : 'movimento finito'}</b></div>` : ''}
       ${rombi ? `<div class="su">${rombi}${mio && puoRitardare() ? `<button type="button" class="rm rit" data-k="rit" title="Aspetta e agisci dopo un altro, in questo round">${svg('attesa')}Ritarda</button>` : ''}${mio && (a.fatte || []).length ? `<span class="fzr">${fatteHtml(t, 'fz', 'fz')}</span>` : ''}</div>` : ''}
       <div class="sl">${C.map((c, i) => `<button type="button" class="cs ${c.c}${c.on ? ' on' : ''}${c.off ? ' off' : ''}" data-c="${i}" title="${esc(c.tit || '')}"${c.off ? ' disabled' : ''}><span class="es">${svg(c.ic)}</span><b>${esc(tel && c.l.length > 9 ? c.l.split(/[\s']+/)[0] : c.l)}</b><small>${esc(c.d)}</small></button>`).join('')}</div>${fin}`;
-    h.className = 'tv-hud' + (mio ? ' mio' : '') + (comb ? '' : ' fuori') + (tel ? ' tel' : W < 1120 ? ' stretta' : '') + (T.mira ? ' mira' : '');
+    h.className = 'tv-hud' + (mio ? ' mio' : '') + (comb ? '' : ' fuori') + (tel ? ' tel' : W < 1120 ? ' stretta' + (W < 860 ? ' mini' : '') : '') + (T.mira ? ' mira' : '');
     requestAnimationFrame(alzaAvvisi);
     h._c = C; h._t = t.id;
     if (h._html === html) return; // niente ridisegni inutili: il pulsante sotto il dito resta lo stesso

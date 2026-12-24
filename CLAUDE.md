@@ -38,3 +38,11 @@
   (supabase/functions/, risponde solo al DM e sceglie da sola il Gemini Pro più recente). La chiave di Google AI Studio
   sta in tavolo_ai (tavolo/tappa-23.sql), che il browser non può leggere: il DM la incolla in «Collega l'assistente».
   Con una chiave sk-ant-… salvata nel browser si torna a Claude.
+- Aspetto del sito: `grafica.css` si carica dopo gli stili di index.html e degli altri file e vince su quelli. Colori, caratteri
+  (Cinzel, Alegreya Sans, Spectral), esagono `--esa` e pulsante a punta `--punta` stanno in cima. Tema scuro predefinito, chiaro
+  a scelta. Da computer il menu è a sinistra (`--sbw`: niente misure prese dall'altezza di `header.top`), da telefono in basso.
+- Home: il giocatore vede il ritratto del suo PG, il DM la serata in quattro passi (`homeDM` in index.html). La data è il meta
+  `prossima`; PF e CA arrivano da `window.__gruppo()` (tavolo.js), che ai giocatori non dà la CA degli altri.
+- Tavolo: la barra in basso è `disegnaHud()`; `caselleBarra()` sceglie gli attacchi (prima quelli con ★ Pronte nella scheda).
+  Il finale di combattimento (`dlgFine`, `apriFinale`) si ricava dal messaggio in chat con ⟦voto:…⟧: se ne cambi il testo,
+  aggiorna anche l'espressione in `finaleDi`.

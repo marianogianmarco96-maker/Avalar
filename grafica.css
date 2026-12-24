@@ -995,5 +995,20 @@ dialog.tvf-p::before,dialog.tvf-p::after{display:none}
   .tvf dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.tvf dl div{flex-direction:column-reverse;justify-content:flex-end;gap:0;border:0;padding:0;text-align:center;font-size:1rem;line-height:1.25}.tvf dd{font:500 1.8rem/1.2 var(--title);color:#f6d998}
   .tvf footer{display:contents}.tvf .vo{grid-area:v}
   .tvf .vo{width:100%;gap:8px}.tvf .vo>div,.tvf .vo>span{width:100%}.tvf .tv-voto :is(button,.vv){flex:1;justify-content:center;padding:6px 4px;white-space:nowrap;font-size:1rem}
-  .tvf footer .btn.primary{grid-area:f;width:100%;position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));margin-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .tvf footer .btn.primary{grid-area:f;width:100%;margin-bottom:calc(14px + env(safe-area-inset-bottom))}
 }
+.hm-row3>:only-child{grid-column:1/-1}
+.spread>a{white-space:nowrap}
+.tv-hud.mini .rm{font-size:0;gap:0}.tv-hud.mini .mv .ba{width:44px}
+/* telefono girato in orizzontale: niente barra del sito, strumenti sotto il pulsante per uscire */
+@media (max-height:500px) and (min-width:560px){
+  html.in-tavolo header.top{display:none!important}
+  html.in-tavolo .tv{top:0!important}
+  .tv.gio .tv-rail{top:62px!important;transform:none!important}.tv.gio .tv-rail button span{display:none}
+  .tv-zoom{display:none!important}
+}
+.pagehead .acts .pill{align-self:center;flex:none;white-space:nowrap}
+input[type=time]{padding:8px 10px;border:1px solid var(--line2);background:var(--paper2);color:var(--ink);font:inherit;min-width:9rem;min-height:42px}
+:root[data-theme=dark] :is(input[type=time],input[type=date]){color-scheme:dark}
+@media (min-width:821px){.man-full{left:var(--sbw);top:0!important;bottom:0!important}html.man-open #tools{display:block}}
+@media (min-width:821px){#access{margin-left:calc(var(--sbw) + 16px)!important;margin-right:16px!important}}
