@@ -2003,9 +2003,10 @@ route(/^\/$/, async () => {
       dove = `<a class="card hm-dove" data-fy="${qui ? qui.p.y : 50}" href="#/mappe/${encodeURIComponent(bgMap.id)}"><span class="hm-map"><img src="${bgMap.thumb}" alt="${esc(bgMap.name)}">${tappe.length > 1 ? `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${tappe.map(x => x.p.x + ',' + x.p.y).join(' ')}"/></svg>` : ''}${tappe.map((x, i) => `<span class="hm-pin${x === qui ? ' qui' : ''}" style="${pl(x)}"><i></i><b>${esc(x.e.name)}</b></span>`).join('')}</span>
         <span class="hm-dl">Dove siamo</span>${qui ? `<span class="hm-dc"><b>${esc(qui.e.name)}</b>${da.length ? `<small>${da.length > 1 ? 'sessioni ' + da[0] + '–' + da.at(-1) : 'sessione ' + da[0]}</small>` : ''}</span>${tappe.length > 1 ? `<span class="hm-via">Il viaggio: ${tappe.map(x => esc(x.e.name)).join(' → ')}</span>` : ''}` : `<span class="hm-dc"><b>${esc(bgMap.name)}</b><small>Apri la mappa</small></span>`}</a>`;
     }
+    const pgLine = e => { const x = pinfo[e.id]; return x ? [x.razza, x.classe, x.livello ? 'liv. ' + x.livello : ''].filter(Boolean).join(' · ') : ''; };
+    if (!io && !window.__RO) h = (stale ? h.slice(h.indexOf('<div class="banner">')) : '') + homeDM(camp, last, party, pgLine);
     if (!io && (hero || dove)) h += `<div class="hm-top${dove && hero ? '' : ' uno'}">${hero}${dove}</div>`;
     // seconda riga: il party, le missioni aperte, le ultime scoperte
-    const pgLine = e => { const x = pinfo[e.id]; return x ? [x.razza, x.classe, x.livello ? 'liv. ' + x.livello : ''].filter(Boolean).join(' · ') : ''; };
     const cpar = party.length ? `<div class="card party hm-c"><h2>Il Party</h2><div class="pgs">${party.map(e => `<a href="#/scheda/${encodeURIComponent(e.id)}">${e.portrait ? `<img src="${e.portrait.thumb}" data-pid="${esc(e.portrait.id)}" alt="">` : `<span class="noimg">${esc(e.name[0])}</span>`}<b>${esc(e.name)}</b>${pgLine(e) ? `<small>${esc(pgLine(e))}</small>` : ''}</a>`).join('')}</div></div>` : '';
     const CHIUSA = /complet|fallit|abbandon|conclus|chius|risolt/i;
     const mis = E.filter(e => e.type === 'missione'), aperte = mis.filter(e => !CHIUSA.test(e.status || '')).sort((a, c) => (/urgent/i.test(c.status || '') - /urgent/i.test(a.status || '')) || Math.max(...(c.sessions || [0])) - Math.max(...(a.sessions || [0])));
@@ -2023,7 +2024,7 @@ route(/^\/$/, async () => {
           ${aperte.length ? `<div class="hr-mis"><h2>Le vostre missioni</h2>${aperte.slice(0, 3).map(e => `<a class="hm-row" href="#/scheda/${encodeURIComponent(e.id)}"><i class="dot${/urgent/i.test(e.status || '') ? ' urg' : ''}"></i><span><b>${esc(e.name)}</b>${e.brief ? `<small class="clamp2">${esc(e.brief)}</small>` : ''}</span></a>`).join('')}</div>` : ''}</aside>
         ${altri.length ? `<div class="hr-party">${altri.map(e => `<a class="hr-p" href="#/scheda/${encodeURIComponent(e.id)}"><span class="es">${e.portrait ? `<img src="${e.portrait.thumb}" alt="">` : `<span>${esc(e.name[0])}</span>`}</span><span class="tx"><b>${esc(e.name)}</b><span data-pf="${esc(gidPg(e))}"><small>${esc(pgLine(e))}</small></span></span></a>`).join('')}</div>` : ''}</section><div class="hr-giu">`;
       if (dove || csco) h += `<div class="hm-row3">${csco}${dove}</div>`;
-    } else if (cpar || cmis || csco) h += `<div class="hm-row3">${cpar}${cmis}${csco}</div>`;
+    } else if (cpar || cmis || csco) h += `<div class="hm-row3${window.__RO ? '' : ' due'}">${window.__RO ? cpar : ''}${cmis}${csco}</div>`;
     // la campagna in numeri e gli archi narrativi in fila
     const tile = (n, t, href) => `<a class="hm-n" href="${href}"><b class="num">${n}</b><span>${t}</span></a>`;
     const arcBar = arcs.filter(a => a.from != null).sort((a, c) => a.from - c.from), fine = lastSessionN() ?? 1;
@@ -2038,17 +2039,21 @@ route(/^\/$/, async () => {
     if (S.sess.length) h += `<p class="homelinks"><a href="#/sessioni">Tutte le sessioni →</a><a href="#/cronologia">Cronologia completa →</a></p>`;
     if (arcs.length || !window.__RO) h += `<div class="card"><div class="spread"><h2>Archi narrativi</h2><button class="btn sm" data-act="addArc">+ Nuovo arco</button></div>${arcs.length ? arcs.map((a, i) => `<details class="arc"><summary>${esc(a.title)}<small>${a.from != null ? 'sessioni ' + a.from + '–' + (a.to ?? '…') : ''}</small></summary>${prose(a.summary)}<button type="button" class="btn sm" data-act="editArc" data-i="${i}">Modifica arco</button></details>`).join('') : '<p class="hint">Nessun arco narrativo, per ora.</p>'}</div>`;
   }
-  if (io) { setView(h + '</div>', 'hr'); pfGruppo(io); } else setView(h, 'home');
+  if (io) { setView(h + '</div>', 'hr'); pfGruppo(io); } else { setView(h, 'home'); if (!window.__RO) pfGruppo(null); }
   // il DM tiene aggiornati razza, classe e livello del party (dalle schede del Tavolo): arrivano ai giocatori con il prossimo «Salva»
   if (!window.__RO && window.__party && party0().length) window.__party().then(async L => { const nuovo = {}; for (const x of L) if (x.entita) nuovo[x.entita] = { razza: x.razza, razza_id: x.razza_id, classe: x.classe, livello: x.livello }; if (Object.keys(nuovo).length && JSON.stringify(nuovo) !== JSON.stringify(getMeta('party', null))) { await setMeta('party', nuovo); if (location.hash === '' || location.hash === '#/') rerender(); } }).catch(() => { });
   // la mappa di «Dove siamo» si centra sul luogo in cui si trova il gruppo
   const dv = $('.hm-dove'), dimg = dv?.querySelector('.hm-map img');
   if (dimg) { const metti = () => { const H = dv.clientHeight, h = dimg.clientHeight; if (!h) return; dv.querySelector('.hm-map').style.top = clamp(H / 2 - (+dv.dataset.fy / 100) * h, H - h, 0) + 'px'; }; if (dimg.complete) metti(); else dimg.onload = metti; addEventListener('resize', metti); onCleanup(() => removeEventListener('resize', metti)); }
   // ritratti del gruppo a piena risoluzione
-  document.querySelectorAll('.party img[data-pid],.hr-top [data-pid]').forEach(im => dbGet('blobs', im.dataset.pid).then(rec => { if (!rec?.blob) return; const u = URL.createObjectURL(rec.blob); if (im.tagName === 'IMG') im.src = u; else im.style.backgroundImage = `url('${u}')`; onCleanup(() => URL.revokeObjectURL(u)); }).catch(() => { }));
+  document.querySelectorAll('.party img[data-pid],.hr-top [data-pid],.hd-scene [data-pid]').forEach(im => dbGet('blobs', im.dataset.pid).then(rec => { if (!rec?.blob) return; const u = URL.createObjectURL(rec.blob); if (im.tagName === 'IMG') im.src = u; else if (im.closest('.hd-scene')) im.style.setProperty('--im', `url('${u}')`); else im.style.backgroundImage = `url('${u}')`; onCleanup(() => URL.revokeObjectURL(u)); }).catch(() => { }));
   setActs({
     rename: async () => { const r = await formDlg({ title: 'Nome della campagna', fields: [{ k: 'name', label: 'Nome', value: camp.name, req: true }] }); if (r) { await setMeta('campaign', { ...camp, name: r.name.trim() }); $('#campName').textContent = r.name.trim(); rerender(); } },
     copyctx: copyContextFlow,
+    hdscaletta: () => window.__scaletta?.nuova(),
+    hdbozza: () => window.__bozza?.apri(),
+    hdquest: () => window.__questionari?.(),
+    hdinvito: () => { const p = prossimaTxt(); copyText(`Prossima sessione di ${camp.name}: ${p.quando}${p.nota ? ' (' + p.nota + ')' : ''}. Ci siete?`, 'Invito copiato: incollalo nel gruppo'); },
     prossima: async () => {
       const p = getMeta('prossima', null) || {};
       const r = await formDlg({ title: 'Prossima sessione', intro: 'I giocatori la vedono nella loro Home dopo il prossimo «Salva». Lascia vuota la data per toglierla.', fields: [{ k: 'data', label: 'Giorno', type: 'date', value: p.data || '' }, { k: 'ora', label: 'Ora', type: 'time', value: p.ora || '21:00' }, { k: 'nota', label: 'Nota (facoltativa)', value: p.nota || '', placeholder: 'Da Livion, o online' }] });
@@ -2065,6 +2070,40 @@ route(/^\/$/, async () => {
     demo: async () => { const P = await planImport(JSON.stringify(DEMO_JSON)); await applyImport(P); toast('Dati di esempio caricati'); rerender(); }
   });
 });
+/* la Home del DM: la prossima sessione in quattro passi, la scaletta, il party e le cose da sbrigare.
+   Il passo acceso è il primo che manca: scaletta → data e invito → Tavolo → fine sessione */
+function homeDM(camp, last, party, pgLine) {
+  const c = window.__scaletta?.corrente?.() || null, giocata = c && S.sess.some(s => s.n === c.n && !s.ongoing), sc = c && !giocata ? c : null;
+  const n = sc?.n ?? (last ? last.n + (last.ongoing ? 0 : 1) : 1), pr = prossimaTxt(), fatte = sc ? sc.scene.filter(x => x.fatta).length : 0, tot = sc?.scene.length || 0;
+  const passo = !sc ? 1 : fatte ? (fatte < tot ? 3 : 4) : !pr ? 2 : 3;
+  const P = [
+    ['Prepara', sc ? (tot ? `Scaletta pronta, ${tot} scen${tot === 1 ? 'a' : 'e'}` : 'Scaletta pronta') : 'Manca la scaletta', !!sc],
+    ['Chiama i giocatori', pr ? pr.quando : 'Scegli il giorno', !!pr || passo > 2],
+    ['Apri il Tavolo', fatte ? `${fatte} scen${fatte === 1 ? 'a giocata' : 'e giocate'} su ${tot}` : 'Mappe, token e dadi', passo > 3],
+    ['Chiudi la serata', 'Riassunto e schede', false]];
+  const btn = { 1: '<button class="btn primary" data-act="hdscaletta">Prepara la scaletta</button>', 2: '<button class="btn primary" data-act="prossima">Scegli il giorno</button>',
+    3: `<a class="btn primary" href="#/tavolo">Apri il Tavolo</a>${pr && !fatte ? '<button class="btn" data-act="hdinvito">Copia l\'invito</button>' : ''}`, 4: '<a class="btn primary" href="#/fine-sessione">Chiudi la serata</a>' }[passo];
+  const nic = d => `<svg class="nic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const passi = `<section class="hd-passi"><ol>${P.map(([t, d, ok], i) => `<li class="${i + 1 === passo ? 'ora' : ok ? 'ok' : ''}"><span class="es"><span>${ok && i + 1 !== passo ? nic('<path d="M5 12.5 10 17 19 7"/>') : i + 1}</span></span><b>${t}</b><small>${esc(d)}</small></li>`).join('')}</ol><div class="row">${btn}</div></section>`;
+  // le scene, con l'immagine del luogo di cui parlano quando il sito ne ha una
+  const luoghi = [...S.ents.values()].filter(e => e.type === 'luogo' && e.portrait).sort((a, b) => b.name.length - a.name.length);
+  const analisi = sc ? window.__scaletta.analizza(sc.text).scene : [], ora = sc ? sc.scene.findIndex(x => !x.fatta) : -1, da = Math.max(0, Math.min(ora < 0 ? 0 : ora, tot - 3)), usati = new Set();
+  const imm = i => { const x = analisi[i] || {}, t = norm([x.t, x.pre, x.obiettivo].filter(Boolean).join(' ')), l = luoghi.find(e => !usati.has(e.id) && t.includes(norm(e.name))); if (l) usati.add(l.id); return l; };
+  const scal = sc && tot ? `<section class="hd-sc"><div class="spread"><h2>La scaletta</h2><a href="#/scaletta/${sc.n}">Tutte le scene →</a></div><div class="hd-scene">${sc.scene.slice(da, da + 3).map((x, k) => { const i = da + k, l = imm(i); return `<a class="${x.fatta ? 'ok' : i === ora ? 'ora' : ''}" href="#/scaletta/${sc.n}"${l ? ` data-pid="${esc(l.portrait.id)}" style="--im:url('${l.portrait.thumb}')"` : ''}><span class="n">${i + 1}</span><small>${x.fatta ? 'Giocata' : i === ora ? (fatte ? 'Siete qui' : 'Si comincia da qui') : 'Scena ' + (i + 1)}</small><b>${esc(x.t)}</b></a>`; }).join('')}</div></section>` : '';
+  // chi manca nella scaletta: un controllo sul testo, senza chiedere niente all'assistente
+  const tx = sc ? norm(sc.text) : '', fuori = sc && tx.length > 400 ? party.filter(e => !tx.includes(norm(e.name).split(' ')[0])) : [];
+  const nomi = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' e ' + L.at(-1) : L[0];
+  const idea = window.__assistente || window.__idee ? `<section class="hd-idea"><span class="es"><span>${nic('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 11c.500.400.500 1 .500 1.500h6c0-.500 0-1.100.500-1.500A6 6 0 0 0 12 3z"/>')}</span></span><div><b>${fuori.length && fuori.length < party.length ? 'Un momento per ' + esc(nomi(fuori.map(e => e.name))) : 'Un\'idea per la serata'}</b><span>${fuori.length && fuori.length < party.length ? `Nella scaletta ${fuori.length > 1 ? 'non sono mai nominati' : 'non c\'è mai il suo nome'}.` : 'Chiedi all\'assistente un colpo di scena, un PNG o un incontro.'}</span></div><a class="btn" href="#/idee">Parliamone</a></section>` : '';
+  const gr = `<section class="card hd-party party"><h2>Il party</h2>${party.map(e => `<a class="hr-p" href="#/scheda/${encodeURIComponent(e.id)}"><span class="es">${e.portrait ? `<img src="${e.portrait.thumb}" alt="">` : `<span>${esc(e.name[0])}</span>`}</span><span class="tx"><b>${esc(e.name)}</b><span data-pf="${esc(gidPg(e))}"><small>${esc(pgLine(e) || e.brief || '')}</small></span></span><span class="ca" data-ca="${esc(gidPg(e))}"></span></a>`).join('')}</section>`;
+  const bz = window.__bozza?.c(), bt = window.__bottino?.tutte?.().filter(v => !v.consegne?.length) || [], ogg = bt.filter(v => v.tipo === 'oggetto').length, dis = bt.length - ogg;
+  const riga = (ic, t, d, b) => `<div class="hd-r"><span class="es"><span>${nic(ic)}</span></span><div><b>${t}</b><small>${d}</small></div>${b}</div>`;
+  const att = [bz && riga('<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14.500h7M9 18h4"/>', esc(bz.titolo || 'Bozza di Claude'), `Bozza da controllare, ${bz.n} modific${bz.n === 1 ? 'a' : 'he'}`, '<button class="btn sm" data-act="hdbozza">Leggi</button>'),
+    window.__bottino && riga('<path d="M7 8h10l3 13H4zM9 8V6a3 3 0 0 1 6 0v2"/>', 'Bottino pronto', bt.length ? [ogg && `${ogg} oggett${ogg > 1 ? 'i' : 'o'}`, dis && `${dis} dispens${dis > 1 ? 'e' : 'a'}`].filter(Boolean).join(', ') : 'Niente da consegnare', '<a class="btn sm" href="#/bottino">Apri</a>'),
+    window.__questionari && riga('<path d="M20 3c-7 0-13 5-14 13l-2 5M6 16c5 1 9-1 11-5M10 11l5-1"/>', 'Questionari', 'Le risposte dei giocatori', '<button class="btn sm" data-act="hdquest">Apri</button>')].filter(Boolean).join('');
+  return `<div class="pagehead hd-testa"><div><h1>Sessione <span class="num">${n}</span></h1><p>${pr ? esc([pr.quando, pr.fra, pr.nota].filter(Boolean).join(' · ')) : 'Il giorno non è ancora scelto'} <button type="button" class="hd-cambia" data-act="prossima">${pr ? 'Cambia' : 'Sceglilo'}</button></p></div>
+    <div class="acts"><a class="btn" href="#/import">Importa aggiornamento</a>${moreActs('<button class="btn" data-act="copyctx">Copia contesto per Claude</button><button class="btn" data-act="rename">Rinomina la campagna</button>')}</div></div>
+    <div class="hd"><div class="hd-a">${passi}${scal}${idea}</div><div class="hd-b">${gr}${att ? `<section class="card hd-att"><h2>Ti aspettano</h2>${att}</section>` : ''}</div></div>`;
+}
 // la prossima sessione (meta «prossima», la scrive il DM): sparisce da sola qualche ora dopo l'inizio
 function prossimaTxt() {
   const p = getMeta('prossima', null); if (!p?.data) return null;
@@ -2081,6 +2120,7 @@ function pfGruppo(io) {
     const barra = p => { const q = clamp(Math.round(100 * (p.pf ?? p.max) / p.max), 0, 100); return `<span class="hr-b${q <= 30 ? ' poco' : ''}"><i style="width:${q}%"></i></span>`; };
     const mio = G.pf[window.__player?.()?.id], b = $('#hr-pf');
     if (b && mio?.max) { b.innerHTML = `<div class="l"><span><b>${mio.pf ?? mio.max}</b> di ${mio.max} PF</span>${G.ca ? `<span>CA ${esc(G.ca)}</span>` : ''}</div>${barra(mio)}`; b.hidden = false; }
+    $$('.hd-party [data-ca]').forEach(x => { const c = G.cas?.[x.dataset.ca]; x.innerHTML = c ? `<b>${esc(c)}</b><small>CA</small>` : ''; });
     $$('.hr-p [data-pf]').forEach(x => { const p = G.pf[x.dataset.pf]; if (p?.max) x.innerHTML = `${barra(p)}<small>${p.pf ?? p.max} di ${p.max} PF</small>`; });
   };
   if (PFG) metti(PFG);

@@ -1229,6 +1229,9 @@ html.review #view :is(p,li,h1,h2,h3,h4,h5,dd,dt,td,th,figcaption,blockquote):hov
      per ogni testo nuovo o cambiato dice chi lo vedrà e avvisa se una nota per il DM finirebbe sotto gli occhi dei
      giocatori. Online va solo con «Salva». */
   const bozza = () => { const b = MEM.meta && MEM.meta.get('bozza'); return b && b.v && b.v.ops && b.v.ops.length ? b.v : null; };
+  // la Home del DM segnala la bozza da controllare e i questionari
+  window.__bozza = { c: () => { const b = bozza(); return b ? { n: b.ops.length, titolo: b.titolo || '' } : null; }, apri: () => applicaBozza() };
+  window.__questionari = () => questionariDlg();
   async function applicaBozza(btn) {
     const bz = bozza(); if (!bz) return reviewList();
     if (btn) btn.disabled = true;

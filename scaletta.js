@@ -133,7 +133,7 @@ dialog .sc-txt{width:100%;min-height:200px;font:13px/1.45 ui-monospace,SFMono-Re
   .sc-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 10px;scrollbar-width:none;position:sticky;top:56px;z-index:5;background:var(--bg);margin:0 -2px 6px}
   .sc-chips::-webkit-scrollbar{display:none}
   .sc-chips a{flex:none;padding:5px 11px;border-radius:0;border:1px solid var(--line2);background:var(--paper);font-size:.88rem;white-space:nowrap;color:var(--ink);text-decoration:none}
-  .sc-chips a.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+  .sc-chips a.on{background:var(--gold);color:#1d1508;border-color:var(--gold);font-weight:700}
   .sc-chips a.ok{color:var(--ok);border-color:var(--ok)}
   .sc-dl{grid-template-columns:1fr;gap:0}.sc-dl dt{margin-top:4px}
   .sc-box{padding:12px 14px}
