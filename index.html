@@ -2120,7 +2120,7 @@ function homeDM(camp, last, party, pgLine) {
     <div class="hd-ti"><small>${sc?.title ? `Sessione ${n}` : esc(camp.name)}</small><h1${(sc?.title || '').length > 28 ? ' class="lu"' : ''}>${sc?.title ? esc(sc.title) : 'Sessione ' + n}</h1>
       <p>${pr ? esc([pr.quando, pr.fra, pr.nota].filter(Boolean).join(' · ')) : 'Il giorno non è ancora scelto'} <button type="button" class="hd-cambia" data-act="prossima">${pr ? 'Cambia' : 'Sceglilo'}</button></p></div>
     ${sfondo ? `<a class="hd-luogo" href="#/scheda/${encodeURIComponent(sfondo.l.id)}"><small>${dove}</small><b>${esc(sfondo.l.name)}</b></a>` : ''}${passi}</section>
-  <div class="hd"><div class="hd-a">${scal}${idea}${att ? `<section class="card hd-att"><h2>Ti aspettano</h2>${att}</section>` : ''}</div><div class="hd-b">${gr}</div></div>`;
+  <div class="hd-corpo"><div class="hd-a">${scal}${idea}${att ? `<section class="card hd-att"><h2>Ti aspettano</h2>${att}</section>` : ''}</div><div class="hd-b">${gr}</div></div>`;
 }
 // la prossima sessione (meta «prossima», la scrive il DM): sparisce da sola qualche ora dopo l'inizio
 function prossimaTxt() {
@@ -3260,6 +3260,7 @@ async function checkAccess(PERM) {
 <script src="bottino.js"></script>
 <script src="manuali.js"></script>
 <script src="compendio.js"></script>
+<script src="dadi.js"></script>
 <script src="tavolo.js"></script>
 
 </body></html>

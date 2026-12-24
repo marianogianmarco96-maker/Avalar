@@ -46,3 +46,6 @@
 - Tavolo: la barra in basso è `disegnaHud()`; `caselleBarra()` sceglie gli attacchi (prima quelli con ★ Pronte nella scheda).
   Il finale di combattimento (`dlgFine`, `apriFinale`) si ricava dal messaggio in chat con ⟦voto:…⟧: se ne cambi il testo,
   aggiorna anche l'espressione in `finaleDi`.
+- Dadi del Tavolo: `dadi.js` li disegna in 3D (WebGL, nessuna libreria). `lancia()` in tavolo.js gli passa il risultato del server: la
+  simulazione gira prima e il dado parte ruotato perché resti in alto la faccia giusta. Gli stili stanno in `STILI_DADI` (tavolo.js), i materiali
+  nello shader `FS` (una variante per effetto, tabella `FX`). Senza WebGL tornano i dadi disegnati di `svgDado`.

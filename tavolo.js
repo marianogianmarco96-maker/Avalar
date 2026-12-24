@@ -101,7 +101,8 @@
 .tv-tdp .sws button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;padding:3px;border-radius:0;border:2px solid transparent}
 .tv-tdp .sws button:hover{background:#ffffff14}
 .tv-tdp .sws button.on{border-color:var(--gold2);background:#8a2f3d66}
-.tv-tdp .sws svg{width:100%;max-width:34px;height:auto}
+.tv-tdp .sws svg,.tv-tdp .sws .d3d{width:100%;max-width:38px;height:auto;display:block}
+.tv-tdp .mio .d3d{width:22px;height:22px;vertical-align:-6px;margin-right:5px}.tv-tdp .pv .d3d{display:block;width:100%;height:auto}
 .tv-tdp .nm{margin:0 12px 6px;font-weight:400;font-size:.84rem;color:#edebf2}.tv-tdp .nm b{color:var(--gold2);font-weight:600}
 .tv-tdp .pv{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:2px 10px 6px;padding:12px 6px;border-radius:0;background:radial-gradient(ellipse at 50% 80%,#221f28,#0d0c11)}
 .tv-tdp .pv span{display:block;filter:drop-shadow(0 5px 5px #0009)}.tv-tdp .pv svg{width:100%;height:auto;overflow:visible}
@@ -4212,7 +4213,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     const mod = p.querySelector('[data-k=mod]')?.value || '', mot = p.querySelector('[data-k=mot]')?.value || '';
     const c = T.tdc || (T.tdc = {}), adv = T.tdadv || '', f = formulaTdp(Math.trunc(+mod || 0));
     if (T.tdmio) return disegnaMioDado(p);
-    p.innerHTML = `<div class="hd"><b>Dadi</b><span class="hdx"><button type="button" class="mio" data-k="mio" title="Scegli lo stile e la misura dei tuoi dadi">${svgDado(20, '', coloreDi(T.me?.uid), mioDado().s === 'auto' ? null : mioDado().s)}Il mio dado</button><button type="button" data-act="tv-tiradadi" aria-label="Chiudi">✕</button></span></div>
+    p.innerHTML = `<div class="hd"><b>Dadi</b><span class="hdx"><button type="button" class="mio" data-k="mio" title="Scegli lo stile e la misura dei tuoi dadi">${imgDado(20, 20, coloreDi(T.me?.uid), mioDado().s === 'auto' ? null : mioDado().s, 24)}Il mio dado</button><button type="button" data-act="tv-tiradadi" aria-label="Chiudi">✕</button></span></div>
       <div class="tabs"><button type="button" data-v="0" class="${T.tdpriv ? '' : 'on'}">Tutti</button><button type="button" data-v="1" class="${T.tdpriv ? 'on' : ''}">${isDM() ? '🙈 Solo io' : '🙈 Solo al DM'}</button></div>
       <div class="dz">${DADI.map(n => `<button type="button" data-f="${n}" class="${c[n] ? 'on' : ''}" title="Aggiungi 1d${n}">${dado(n)}d${n}${c[n] ? `<em>${c[n]}</em><span class="meno" data-meno="${n}" role="button" aria-label="Togli 1d${n}">−</span>` : ''}</button>`).join('')}</div>
       <div class="fx"><code class="${f ? '' : 'vuota'}">${f ? esc(f.replace(/\+/g, ' + ').replace(/kh1/g, ' vant.').replace(/kl1/g, ' svant.')) : 'Tocca i dadi per comporre il tiro'}</code><span>+</span><input type="number" data-k="mod" placeholder="0" aria-label="Modificatore" value="${esc(mod)}"></div>
@@ -4242,12 +4243,14 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
   function disegnaMioDado(p) {
     const md = mioDado(), col = coloreDi(T.me?.uid), k = md.s === 'auto' ? null : md.s, st = stileDado(md.s);
     p.innerHTML = `<div class="hd"><b>Il mio dado</b><span class="hdx"><button type="button" class="mio" data-k="torna">‹ Tira</button><button type="button" data-act="tv-tiradadi" aria-label="Chiudi">✕</button></span></div>
-      <div class="lb">Stile</div><div class="sws">${STILI_DADI.map(([key, nome, desc]) => `<button type="button" data-s="${key}" class="${key === md.s ? 'on' : ''}" title="${esc(nome)}: ${esc(desc)}" aria-label="${esc(nome)}" aria-pressed="${key === md.s}">${svgDado(20, '', col, key === 'auto' ? null : key)}</button>`).join('')}</div>
+      <div class="lb">Stile</div><div class="sws">${STILI_DADI.map(([key, nome, desc]) => `<button type="button" data-s="${key}" class="${key === md.s ? 'on' : ''}" title="${esc(nome)}: ${esc(desc)}" aria-label="${esc(nome)}" aria-pressed="${key === md.s}">${imgDado(20, 20, col, key === 'auto' ? null : key, 40)}</button>`).join('')}</div>
       <div class="nm"><b>${esc(st[1])}</b> · ${esc(st[2])}</div>
       <div class="lb">Misura</div><div class="tabs">${Object.entries(MISURE_DADI).map(([d, [n]]) => `<button type="button" data-d="${d}" class="${d === md.d ? 'on' : ''}">${n}</button>`).join('')}</div>
-      <div class="pv">${[[20, 20], [8, 6], [6, 5]].map(([f, v], i) => `<span style="width:${Math.round(MISURE_DADI[md.d][1] * [0.85, 0.62, 0.55][i])}px">${svgDado(f, v, col, k)}</span>`).join('')}</div>
+      <div class="pv">${[[20, 20], [8, 6], [6, 5]].map(([f, v], i) => `<span style="width:${Math.round(MISURE_DADI[md.d][1] * [0.66, 0.56, 0.5][i])}px">${imgDado(f, v, col, k, 100)}</span>`).join('')}</div>
       <p class="nt">Gli altri al tavolo vedono rotolare i tuoi dadi così.</p>
       <div class="go"><button type="button" class="tv-b sec" data-k="prova">🎲 Prova sulla mappa</button></div>`;
+    // i ritratti si rifanno quando arriva il carattere dei numeri
+    if (window.__dadi && !T.dadiCar) __dadi.pronto().then(() => { T.dadiCar = true; if (p.isConnected && !p.hidden) disegnaTdp(); });
     const salva = v => { try { localStorage.setItem(DADO_K, JSON.stringify({ ...mioDado(), ...v })); } catch { } tracciaDado(); disegnaMioDado(p); };
     p.querySelector('[data-k=torna]').onclick = () => { T.tdmio = false; disegnaTdp(); };
     p.querySelectorAll('[data-s]').forEach(b => b.onclick = () => salva({ s: b.dataset.s }));
@@ -4280,6 +4283,8 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
   function disegnaDadi() {
     const box = $('#tv-dice'); if (!box) return;
     if (!T.diceInit) { let v = null; try { v = localStorage.getItem(chatChiave()); } catch { } apriChat(v ? v === '1' : isDM() && matchMedia('(min-width:821px)').matches); }
+    // i dadi 3D si preparano in sottofondo, così il primo tiro parte subito
+    if (!T.diceInit) setTimeout(() => window.__dadi?.pronto(), 1200);
     T.diceInit = true;
     const tabSc = isDM() && window.__scaletta, tabAs = isDM() && window.__assistente, tabSh = !isDM() && !!T.schede;
     box.innerHTML = `<i class="tv-crz" data-k="crz" title="Trascina per allargare o stringere la chat" aria-hidden="true"></i><div class="tv-dh">${tabSc || tabAs ? `<span class="tv-dtab" role="tablist"><button type="button" role="tab" data-act="tv-chatab">Chat</button>${tabSc ? '<button type="button" role="tab" data-act="tv-scaletta">Scaletta</button>' : ''}${tabAs ? '<button type="button" role="tab" data-act="tv-assist">✨ Assistente</button>' : ''}</span>` : tabSh ? '<span class="tv-dtab" role="tablist"><button type="button" role="tab" data-act="tv-chatab">Chat</button><button type="button" role="tab" data-act="tv-schtab">Scheda</button></span>' : '<span>Chat</span>'}<span class="dx"><button type="button" class="tv-cx tv-anim ${animazioni() ? 'on' : ''}" data-act="tv-anim" title="Animazioni degli attacchi: ${animazioni() ? 'accese' : 'spente'}" aria-label="Animazioni degli attacchi" aria-pressed="${animazioni()}">✨</button>${isDM() ? '<button type="button" class="tv-cx tv-svuota" data-act="tv-svuota" title="Svuota la chat: cancella tutti i messaggi e i tiri, per tutti" aria-label="Svuota la chat">🗑</button>' : '<button type="button" class="tv-cx" data-act="tv-dadi" title="Chiudi la chat" aria-label="Chiudi la chat">✕</button>'}</span></div><div class="tv-log" id="tv-log"></div>${tabSc ? '<div class="tv-scal" id="tv-scal"></div>' : ''}${tabAs ? '<div class="tv-asst" id="tv-asst"></div>' : ''}${tabSh ? '<div class="tv-schc" id="tv-schc"></div>' : ''}
@@ -4785,7 +4790,7 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     ['veleno', 'Veleno', 'verde acido che brilla', ['#e6ff8a', '#5fd11c', '#1d5e05', '#0f2a02', 'luce']],
     ['nebulosa', 'Nebulosa', 'galassia con stelle', ['#e08cff', '#4b2fb8', '#0b0730', '#ffffff', 'stelle']]
   ];
-  const MISURE_DADI = { p: ['Piccolo', 58], m: ['Medio', 78], g: ['Grande', 108] }, DADO_K = 'tavolo-dado';
+  const MISURE_DADI = { p: ['Piccolo', 84], m: ['Medio', 112], g: ['Grande', 150] }, DADO_K = 'tavolo-dado';
   const stileDado = k => STILI_DADI.find(x => x[0] === k) || STILI_DADI[0];
   function mioDado() {
     let v = null; try { v = JSON.parse(localStorage.getItem(DADO_K)); } catch { }
@@ -4820,8 +4825,27 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
       <g clip-path="url(#${id}c)"><g fill="url(#${id})"${fx === 'gemma' ? ' fill-opacity=".9"' : ''}>${forma}</g>${decori(fx, k)}${s.l ? `<path d="${s.l}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.8"/>` : ''}</g>
       <g fill="none" stroke="#0008" stroke-width="2.4">${forma}</g><text x="50" y="${s.y}" style="fill:${num};stroke:${scuro ? '#0008' : '#fff6'}">${v}</text></svg>`;
   }
+  // il dado 3D come immagine (dadi.js); senza WebGL resta quello disegnato qui sopra
+  function imgDado(f, v, col, k, px) {
+    const src = window.__dadi?.ritratto(f, v, k ? stileDado(k)[3] : col, k || '', px);
+    return src ? `<img class="d3d" src="${src}" alt="">` : svgDado(f, f === 20 && px <= 40 ? '' : v, col, k);
+  }
+  // i miei dadi arrivano dal basso a sinistra, quelli degli altri dagli altri angoli (sempre lo stesso per ognuno)
+  const daDove = uid => { if (!uid || uid === T.me?.uid) return Math.PI * 0.28; let h = 0; for (const c of String(uid)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.PI * [0.72, -0.28, -0.72][Math.abs(h) % 3]; };
+  // la parte di mappa libera da turni, comandi e chat: i dadi si fermano lì
+  function zonaDadi(st) {
+    const s = st.getBoundingClientRect(), z = { x0: 0, y0: 0, x1: s.width, y1: s.height }, r = id => { const e = $(id); if (!e || e.hidden || !e.offsetWidth) return null; const q = e.getBoundingClientRect(); return { x: q.left - s.left, y: q.top - s.top, b: q.bottom - s.top, w: q.width, h: q.height }; };
+    const su = r('#tv-strip') || r('#tv-top'), giu = r('#tv-hud'), chat = r('#tv-dice');
+    // da telefono, sotto la striscia dei turni c'è ancora una fila di pulsanti
+    if (su && su.b < s.height * 0.4) z.y0 = su.b + (s.width < 821 ? 50 : 0);
+    if (giu && giu.y > s.height * 0.3) z.y1 = Math.min(z.y1, giu.y);
+    if (chat && chat.w < s.width * 0.7 && chat.x > s.width * 0.3) z.x1 = Math.min(z.x1, chat.x);
+    else if (chat && chat.y > s.height * 0.25) z.y1 = Math.min(z.y1, chat.y);
+    if (s.width > 900) z.x0 += 84, z.x1 -= 84;
+    return z.y1 - z.y0 > 130 && z.x1 - z.x0 > 160 ? z : { x0: 0, y0: 0, x1: s.width, y1: s.height };
+  }
   // i dadi entrano da un angolo, rimbalzano e si fermano sul risultato vero (deciso dal server)
-  function lancia(t) {
+  function lancia(t, piatti) {
     const st = $('#tv-stage'); if (!st || !scena() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const dadi = [];
     String(t.dettaglio).replace(/(\d+)d(\d+)(k[hl]\d+)? \[([^\]]*)\]/g, (_, n, f, k, lista) => {
@@ -4834,7 +4858,10 @@ dialog.dlg.tv-guida{background:#efe4c9;border:0;border-radius:0}
     if (!dadi.length) return;
     let box = $('.tv-d3', st); if (!box) { box = document.createElement('div'); box.className = 'tv-d3'; st.append(box); }
     const W = st.clientWidth, H = st.clientHeight, col = coloreDi(t.autore), mostra = dadi.slice(0, 20);
-    const md = dadoDi(t.autore), k = md.s === 'auto' ? null : md.s, px = MISURE_DADI[md.d][1], sc = px / 78;
+    const md = dadoDi(t.autore), k = md.s === 'auto' ? null : md.s;
+    if (!piatti && window.__dadi?.lancia(box, mostra, { stile: k ? stileDado(k)[3] : col, chiave: k || '', px: MISURE_DADI[md.d][1], autore: String(t.autore), da: daDove(t.autore), zona: zonaDadi(st), riserva: () => lancia(t, true) })) return;
+    // senza WebGL: i dadi disegnati
+    const px = Math.round(MISURE_DADI[md.d][1] * 0.7), sc = px / 78;
     const da = { x: -40, y: H + 40 }, cx = W * (0.3 + Math.random() * 0.4), cy = H * (0.35 + Math.random() * 0.3);
     mostra.forEach((d, i) => {
       const el = document.createElement('div'); el.className = 'dd' + (d.via ? ' via' : ''); box.append(el);
