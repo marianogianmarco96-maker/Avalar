@@ -381,7 +381,7 @@ Se ti chiedo modifiche, rispondi con l'oggetto aggiornato nello stesso formato.`
 .idee-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
 .idee-turn{border-top:1px solid var(--line2);padding-top:12px;margin-top:12px}
 .idee-turn:first-child{border-top:0;margin-top:0;padding-top:0}
-.idee-q{background:var(--paper2);border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;white-space:pre-wrap}
+.idee-q{background:var(--paper2);border-left:3px solid var(--gold);padding:8px 12px;border-radius:0;white-space:pre-wrap}
 .idee-out .prose h4{margin-top:1.1em}
 .idee-live:after{content:"▍";animation:idee-b 1s steps(2) infinite;color:var(--gold)}
 @keyframes idee-b{50%{opacity:0}}
@@ -409,7 +409,7 @@ Se ti chiedo modifiche, rispondi con l'oggetto aggiornato nello stesso formato.`
     const io = loadItems(), pgs = [...S.ents.values()].filter(e => e.type === 'pg').sort((a, b) => a.name.localeCompare(b.name));
     io.pgs = io.pgs.filter(id => S.ents.has(id));
     const sel = (k, opts, v) => `<select id="i-${k}">${opts.map(([a, b]) => `<option value="${esc(a)}" ${String(a) === String(v) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>`;
-    setView(`<div class="pagehead"><h1>Idee per le sessioni</h1><div class="acts"><a class="btn" href="#/fine-sessione" title="Claude legge la serata al Tavolo e propone il riassunto e gli aggiornamenti alle schede">🏁 Fine sessione</a><a class="btn" href="#/bottino" title="Oggetti e dispense pronti da consegnare al Tavolo">🎁 Bottino pronto${window.__bottino?.tutte().filter(v => !v.consegne?.length).length ? ' · ' + window.__bottino.tutte().filter(v => !v.consegne?.length).length : ''}</a><button class="btn" data-act="ipaste">Salva una risposta di Claude</button><button class="btn" data-act="iset">${api ? AI + ' collegato ✓' : 'Collega l\'assistente'}</button></div></div><div class="orn"></div>
+    setView(`<div class="pagehead"><h1>Idee per le sessioni</h1><div class="acts"><a class="btn" href="#/fine-sessione" title="Claude legge la serata al Tavolo e propone il riassunto e gli aggiornamenti alle schede">Fine sessione</a><a class="btn" href="#/bottino" title="Oggetti e dispense pronti da consegnare al Tavolo">Bottino pronto${window.__bottino?.tutte().filter(v => !v.consegne?.length).length ? ' · ' + window.__bottino.tutte().filter(v => !v.consegne?.length).length : ''}</a><button class="btn" data-act="ipaste">Salva una risposta di Claude</button><button class="btn" data-act="iset">${api ? AI + ' collegato ✓' : 'Collega l\'assistente'}</button></div></div><div class="orn"></div>
       <div class="card"><p class="lead" style="margin-top:0">Chiedi a Claude di ideare oneshot, sessioni o missioni partendo da tutto quello che è successo nella campagna: riassunti, schede, PNG, luoghi e segreti. Lo vedi solo tu come DM.</p>
         <div class="idee-grid">
           <label class="f"><span>Cosa ti serve</span>${sel('kind', Object.entries(KINDS).filter(([k]) => k !== 'items').map(([k, v]) => [k, v[0]]), o.kind)}</label>
@@ -444,7 +444,7 @@ Se ti chiedo modifiche, rispondi con l'oggetto aggiornato nello stesso formato.`
 
     const read = () => ({ kind: $('#i-kind').value, count: +$('#i-count').value, length: $('#i-length').value, level: $('#i-level').value.trim(), note: $('#i-note').value, ctx: $('#i-ctx').value, docs: $('#i-docs').checked, tones: [...document.querySelectorAll('#i-tones .chip.on')].map(c => c.dataset.tone), extras: [...document.querySelectorAll('#i-extras .chip.on')].map(c => c.dataset.extra), focus: o.focus, v: 2 });
     let sizeT = null;
-    const size = () => { clearTimeout(sizeT); sizeT = setTimeout(async () => { const f = read(); saveForm(f); const p = await buildPrompt(f); const t = tokOf(p.system + p.user); const m = MODELS.find(x => x[0] === api?.model); const c = m ? (t * m[2] + 8000 * m[3]) / 1e6 : 0; const el = $('#i-size'); if (el) el.textContent = `Circa ${Math.round(t / 1000)} mila token di storia${(p.system + p.user).length > CHAT_MAX ? ' · «Copia» la accorcia per stare in un messaggio, «Scarica» la manda tutta' : ''}${m ? ` · circa ${c.toFixed(2).replace('.', ',')} $ a richiesta` : ''}`; }, 250); };
+    const size = () => { clearTimeout(sizeT); sizeT = setTimeout(async () => { if (!$('#i-kind')) return; const f = read(); saveForm(f); const p = await buildPrompt(f); const t = tokOf(p.system + p.user); const m = MODELS.find(x => x[0] === api?.model); const c = m ? (t * m[2] + 8000 * m[3]) / 1e6 : 0; const el = $('#i-size'); if (el) el.textContent = `Circa ${Math.round(t / 1000)} mila token di storia${(p.system + p.user).length > CHAT_MAX ? ' · «Copia» la accorcia per stare in un messaggio, «Scarica» la manda tutta' : ''}${m ? ` · circa ${c.toFixed(2).replace('.', ',')} $ a richiesta` : ''}`; }, 250); };
     const paintFocus = () => { $('#i-focus').innerHTML = o.focus.map(id => { const e = S.ents.get(id); return `<span class="chip">${badge(e.type)} ${esc(e.name)}<button type="button" data-unfocus="${esc(id)}" aria-label="Togli ${esc(e.name)}">×</button></span>`; }).join(''); size(); };
     paintFocus();
     const fadd = $('#i-fadd');
