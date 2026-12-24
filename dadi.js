@@ -507,5 +507,6 @@ float sf=1.-smoothstep(.80,1.,length(vQ-vec2(.32,-.36)*z)/(2.5+z*.6));a*=sf;gl_F
     for (let y = 0; y < K; y++) for (let z = 0; z < K; z++) { let r = 0, v2 = 0, bl = 0, al = 0; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const p = ((A - 1 - y * 3 - i) * A + z * 3 + j) * 4; r += b[p]; v2 += b[p + 1]; bl += b[p + 2]; al += b[p + 3]; } const p = (y * K + z) * 4, s = al ? 255 / al : 0; im.data[p] = r * s; im.data[p + 1] = v2 * s; im.data[p + 2] = bl * s; im.data[p + 3] = al / 9; }
     x.putImageData(im, 0, 0); const url = o.toDataURL(); ritratti.set(k, url); return url;
   }
-  window.__dadi = { lancia, ritratto, pronto: scalda, _: { forma, ordine, solidi, prepara, posa } };
+  // stato: per la prova di fluidità (scala 1 = qualità piena; spento = si torna ai dadi disegnati)
+  window.__dadi = { lancia, ritratto, pronto: scalda, stato: () => ({ scala: G?.scala ?? 1, spento }), _: { forma, ordine, solidi, prepara, posa } };
 })();
